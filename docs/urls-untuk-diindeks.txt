@@ -1,10 +1,10 @@
 DAFTAR URL UNTUK GOOGLE SEARCH CONSOLE — dmp.bio
-Total: 579 URL (sama dengan isi https://dmp.bio/sitemap.xml)
+Total: 589 URL (sama dengan isi https://dmp.bio/sitemap.xml)
 
 CARA PALING CEPAT: di Search Console > Sitemaps, masukkan "sitemap.xml" lalu Submit. Semua URL di bawah ikut terkirim sekaligus.
-URL Inspection > "Request indexing" dibatasi Google sekitar 10 URL per hari, jadi pakai hanya untuk PRIORITAS 1, dicicil 2 hari.
+URL Inspection > "Request indexing" dibatasi Google sekitar 10 URL per hari, jadi pakai hanya untuk PRIORITAS 1, dicicil 3 hari.
 
-== PRIORITAS 1: minta indeks manual (hari 1: no. 1–10, hari 2: no. 11–20) ==
+== PRIORITAS 1: minta indeks manual (hari 1: no. 1–10, hari 2: no. 11–20, hari 3: no. 21–30) ==
 1. https://dmp.bio
 2. https://dmp.bio/services/pembuatan-website
 3. https://dmp.bio/services/pembuatan-aplikasi
@@ -25,6 +25,16 @@ URL Inspection > "Request indexing" dibatasi Google sekitar 10 URL per hari, jad
 18. https://dmp.bio/solutions
 19. https://dmp.bio/artikel
 20. https://dmp.bio/artikel/biaya-pembuatan-website-medan
+21. https://dmp.bio/services/instalasi-jaringan
+22. https://dmp.bio/services/pemasangan-cctv
+23. https://dmp.bio/services/server-cloud
+24. https://dmp.bio/services/it-support
+25. https://dmp.bio/services/erp-crm
+26. https://dmp.bio/services/integrasi-api
+27. https://dmp.bio/services/jasa-seo
+28. https://dmp.bio/services/pelatihan-it
+29. https://dmp.bio/services/dashboard-analitik
+30. https://dmp.bio/services/internet-of-things
 
 == PRIORITAS 2: artikel (7) ==
 https://dmp.bio/artikel/cara-memilih-software-house

@@ -5,7 +5,7 @@ import { KABS, PROVINCES } from "./lib/regions";
 import { POSTS } from "./artikel/posts";
 
 // Tanggal pembaruan konten (bukan new Date(), agar Google tidak mengira semua halaman berubah tiap crawl).
-const UPDATED = new Date("2026-10-30");
+const UPDATED = new Date("2026-12-08");
 
 export default function sitemap() {
   const pages = [

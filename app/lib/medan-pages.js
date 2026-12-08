@@ -59,7 +59,7 @@ export const MEDAN_PAGES = [
     faqs: [
       { q: "Berapa biaya pembuatan website di Medan?", a: "Tergantung jenis dan fiturnya. Website company profile sederhana tentu jauh lebih murah dibanding toko online atau portal instansi. Kirim kebutuhan Anda lewat WhatsApp, kami balas dengan rincian biaya dan jadwal." },
       { q: "Berapa lama website selesai dibuat?", a: "Website company profile umumnya selesai dalam 2–4 minggu setelah materi lengkap. Toko online dan website custom biasanya 4–8 minggu." },
-      { q: "Apakah bisa bertemu langsung di Medan?", a: "Bisa. Kantor kami di Jln. Medan–Binjai Km 14,5, Diski, Sunggal. Silakan buat janji lewat WhatsApp agar tim yang tepat bisa menemui Anda." },
+      { q: "Apakah bisa bertemu langsung di Medan?", a: "Bisa. Kantor kami di Jl. Medan-Binjai, Km 14.5, Diski, Sunggal. Silakan buat janji lewat WhatsApp agar tim yang tepat bisa menemui Anda." },
       { q: "Apakah website saya pasti muncul di halaman 1 Google?", a: "Tidak ada pihak yang bisa menjamin posisi di Google. Yang kami pastikan adalah fondasi teknis SEO yang benar dan konten yang disusun untuk kata kunci bisnis Anda. Untuk persaingan ketat, kami juga menyediakan layanan optimasi SEO lanjutan." },
       { q: "Apakah saya bisa mengubah isi website sendiri?", a: "Bisa. Kami sediakan panel admin dan pelatihan singkat agar Anda bisa memperbarui berita, produk, atau foto tanpa harus menghubungi developer." },
       { q: "Website lama saya lambat, apakah bisa diperbaiki?", a: "Bisa. Kami audit dulu penyebabnya, lalu sarankan apakah cukup dioptimasi atau lebih hemat dibangun ulang." },

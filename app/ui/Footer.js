@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import { SITE, fullAddress } from "@/lib/site";
-import { SERVICE_PAGES } from "@/lib/service-pages";
+import { SIMRS, SITE, fullAddress } from "@/lib/site";
+import { LAYANAN_TEKNIS, LAYANAN_UTAMA } from "@/lib/service-pages";
 import { MEDAN_PAGES } from "@/lib/medan-pages";
 import { POPULAR, PROVINCES } from "@/lib/regions";
 
@@ -57,16 +57,39 @@ export default function Footer() {
           </address>
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:col-span-9 lg:grid-cols-4">
-          <Col title="Layanan" links={SERVICE_PAGES.map((s) => ({ name: s.name, href: `/services/${s.slug}` }))} />
-          <Col title="Kota populer" links={[...POPULAR.slice(0, 10).map((k) => ({ name: k.nama, href: k.href })), { name: "Semua 514 kab/kota", href: "/wilayah" }]} />
-          <Col
-            title="Provinsi"
-            links={["dki-jakarta", "jawa-barat", "jawa-timur", "jawa-tengah", "sumatera-utara", "sulawesi-selatan", "kalimantan-timur", "bali", "papua"].map((s) => {
-              const p = PROVINCES.find((x) => x.slug === s);
-              return { name: p.nama, href: `/wilayah/${s}` };
-            })}
-          />
+          <Col title="Layanan" links={LAYANAN_UTAMA.map((s) => ({ name: s.name, href: `/services/${s.slug}` }))} />
+          <Col title="Layanan teknis" links={LAYANAN_TEKNIS.map((s) => ({ name: s.name, href: `/services/${s.slug}` }))} />
           <div className="space-y-10">
+            <Col title="Kota populer" links={[...POPULAR.slice(0, 6).map((k) => ({ name: k.nama, href: k.href })), { name: "Semua 514 kab/kota", href: "/wilayah" }]} />
+            <Col
+              title="Provinsi"
+              links={["dki-jakarta", "jawa-barat", "jawa-timur", "sumatera-utara", "sulawesi-selatan"].map((s) => {
+                const p = PROVINCES.find((x) => x.slug === s);
+                return { name: p.nama, href: `/wilayah/${s}` };
+              })}
+            />
+          </div>
+          <div className="space-y-10">
+            <nav aria-label="Produk">
+              <h2 className="font-pixel text-[11px] uppercase tracking-wider text-brand-300">Produk</h2>
+              <ul className="mt-3 space-y-1 text-[14px] leading-snug sm:mt-4">
+                <li>
+                  <a href={SIMRS.url} className="inline-block py-1 font-semibold text-white hover:text-brand-300">
+                    {SIMRS.name}: aplikasi SIMRS rumah sakit
+                  </a>
+                </li>
+                <li>
+                  <a href={`${SIMRS.url}/bridging-bpjs`} className="inline-block py-1 text-ink-300 hover:text-white">
+                    SIMRS bridging BPJS
+                  </a>
+                </li>
+                <li>
+                  <a href={`${SIMRS.url}/satusehat`} className="inline-block py-1 text-ink-300 hover:text-white">
+                    SIMRS terintegrasi SATUSEHAT
+                  </a>
+                </li>
+              </ul>
+            </nav>
             <Col title="Perusahaan" links={COMPANY} />
             <Col title="Kantor Medan" links={MEDAN_PAGES.map((p) => ({ name: p.h1.replace(", Sejak 2017", ""), href: `/${p.slug}` }))} />
           </div>

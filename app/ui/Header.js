@@ -7,7 +7,7 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import PixelIcon from "./PixelIcon";
 import { NAV, waLink } from "@/lib/site";
-import { SERVICE_PAGES } from "@/lib/service-pages";
+import { LAYANAN_UTAMA } from "@/lib/service-pages";
 
 export default function Header({ popular = [] }) {
   const pathname = usePathname();
@@ -94,7 +94,7 @@ export default function Header({ popular = [] }) {
               <div className="col-span-8">
                 <p className="font-pixel text-[11px] uppercase tracking-wider text-ink-500">Layanan</p>
                 <ul className="mt-3 grid grid-cols-2 gap-1">
-                  {SERVICE_PAGES.map((s) => (
+                  {LAYANAN_UTAMA.map((s) => (
                     <li key={s.slug}>
                       <Link href={`/services/${s.slug}`} className="group flex gap-3 p-3 hover:bg-brand-100">
                         <span className="grid h-11 w-11 shrink-0 place-items-center bg-ink text-white group-hover:bg-brand-600">
@@ -150,7 +150,7 @@ export default function Header({ popular = [] }) {
                       </button>
                       {mobileServices && (
                         <ul className="space-y-1 pb-4">
-                          {[...SERVICE_PAGES.map((s) => ({ href: `/services/${s.slug}`, name: s.name })), { href: "/services", name: "Semua layanan" }, { href: "/wilayah", name: "Layanan di kota Anda" }].map((l) => (
+                          {[...LAYANAN_UTAMA.map((s) => ({ href: `/services/${s.slug}`, name: s.name })), { href: "/services", name: "Semua layanan" }, { href: "/wilayah", name: "Layanan di kota Anda" }].map((l) => (
                             <li key={l.href}>
                               <Link href={l.href} onClick={() => setDrawer(false)} className="block px-3 py-2 text-[15px] font-semibold text-ink-600 hover:bg-brand-100">
                                 {l.name}

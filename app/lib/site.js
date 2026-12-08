@@ -9,7 +9,7 @@ export const SITE = {
   email: "daniamultiprima@gmail.com",
   hours: "Senin–Sabtu, 09.00–17.00 WIB",
   address: {
-    street: "Jln. Medan–Binjai Km 14,5, Diski, Sunggal",
+    street: "Jl. Medan-Binjai, Km 14.5, Diski, Sunggal",
     locality: "Deli Serdang",
     region: "Sumatera Utara",
     postalCode: "20351",
@@ -22,6 +22,21 @@ export const SITE = {
     linkedin: "https://www.linkedin.com/company/dania-multi-prima",
   },
   ekatalog: "https://katalog.inaproc.id/gusfahmi-alghazali",
+};
+
+// Produk SIMRS punya situs sendiri; ditautkan dari beberapa halaman agar pengunjung & mesin pencari menemukannya
+export const SIMRS = {
+  name: "SIMRS DMP",
+  url: "https://simrs.dmp.bio",
+  tagline: "Aplikasi SIMRS lengkap, sudah terhubung BPJS & SATUSEHAT",
+  desc: "224 menu dari pendaftaran sampai akuntansi: rekam medis elektronik, bridging BPJS & antrean Mobile JKN, SATUSEHAT, telemedicine, pembayaran QRIS, dan jurnal akuntansi otomatis.",
+  links: [
+    { name: "Fitur lengkap SIMRS", path: "/fitur" },
+    { name: "Bridging BPJS", path: "/bridging-bpjs" },
+    { name: "Integrasi SATUSEHAT", path: "/satusehat" },
+    { name: "SIMRS di Medan", path: "/simrs-medan" },
+    { name: "Apa itu SIMRS?", path: "/artikel/apa-itu-simrs" },
+  ],
 };
 
 export const fullAddress = `${SITE.address.street}, ${SITE.address.locality}, ${SITE.address.region} ${SITE.address.postalCode}`;
@@ -87,17 +102,37 @@ export const organizationLd = {
   },
   slogan: "Software house & konsultan IT untuk seluruh Indonesia",
   identifier: [{ "@type": "PropertyValue", propertyID: "Tanda Daftar PSE Komdigi", value: "021471.01/DJAI.PSE/12/2025" }],
-  hasMap: `https://maps.google.com/?q=${encodeURIComponent("PT Dania Multi Prima, Jln. Medan-Binjai Km 14,5, Sunggal, Deli Serdang")}`,
+  hasMap: `https://maps.google.com/?q=${encodeURIComponent("PT Dania Multi Prima, Jl. Medan-Binjai Km 14.5, Diski, Sunggal, Deli Serdang")}`,
   knowsAbout: [
     "Konsultan IT",
     "Kecerdasan Buatan (AI)",
     "Pengembangan Aplikasi",
+    "Pembuatan Website",
     "SIMRS",
+    "Rekam Medis Elektronik",
+    "Bridging BPJS",
+    "SATUSEHAT",
     "SPBE",
     "Smart City",
     "Keamanan Siber",
+    "Jaringan Komputer",
+    "Cloud Computing",
+    "ERP",
+    "Search Engine Optimization",
     "Internet of Things",
   ],
+  // Produk SIMRS (situs terpisah) dikaitkan ke organisasi ini sebagai penawaran
+  makesOffer: {
+    "@type": "Offer",
+    itemOffered: {
+      "@type": "SoftwareApplication",
+      "@id": `${SIMRS.url}/#produk`,
+      name: SIMRS.name,
+      url: SIMRS.url,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+    },
+  },
   sameAs: [SITE.social.instagram, SITE.social.linkedin],
 };
 

@@ -4,6 +4,7 @@ import Hero from "./ui/Hero";
 import JsonLd from "./ui/JsonLd";
 import ChatMock from "./ui/ChatMock";
 import PixelIcon from "./ui/PixelIcon";
+import ProdukSimrs from "./ui/ProdukSimrs";
 import IndoMap from "./ui/IndoMap";
 import CityFinder from "./ui/CityFinder";
 import Journey from "./ui/Journey";
@@ -142,6 +143,9 @@ export default function Home() {
             </RevealItem>
           ))}
         </RevealGroup>
+        <Reveal className="mt-12 md:mt-16">
+          <ProdukSimrs />
+        </Reveal>
       </Section>
 
       <Section id="cara-kerja" tone="blue">

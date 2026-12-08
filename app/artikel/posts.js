@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { POSTS_2 } from "./posts-2";
+import { SIMRS } from "@/lib/site";
 
 // Artikel panduan. Tanggal = tanggal terbit/diperbarui; perbarui saat isi diubah.
 const POSTS_1 = [
@@ -193,7 +194,7 @@ const POSTS_1 = [
     seoTitle: "Rekam Medis Elektronik & SATUSEHAT: Panduan RS dan Klinik",
     description:
       "Penjelasan singkat kewajiban rekam medis elektronik (RME) menurut Permenkes 24/2022, integrasi SATUSEHAT, dan langkah praktis memilih SIMRS.",
-    date: "2026-10-30",
+    date: "2026-12-08",
     read: 6,
     category: "Kesehatan",
     related: "/services/simrs",
@@ -225,8 +226,12 @@ const POSTS_1 = [
           <li>Rekam medis rawat jalan, rawat inap, dan IGD</li>
           <li>Farmasi, laboratorium, dan radiologi</li>
           <li>Kasir dan billing</li>
-          <li>Bridging BPJS Kesehatan (V-Claim) untuk klaim dan rujukan</li>
-          <li>Pengiriman data ke SATUSEHAT</li>
+          <li>
+            Bridging BPJS Kesehatan (V-Claim) untuk klaim dan rujukan; lihat <a href={`${SIMRS.url}/bridging-bpjs`}>cara kerja bridging BPJS di SIMRS</a>
+          </li>
+          <li>
+            Pengiriman data ke SATUSEHAT; lihat <a href={`${SIMRS.url}/satusehat`}>integrasi SATUSEHAT otomatis</a>
+          </li>
           <li>Laporan manajemen untuk direksi</li>
         </ul>
 
@@ -262,6 +267,12 @@ const POSTS_1 = [
         <p>
           PT Dania Multi Prima terverifikasi sebagai penyedia sistem RME di platform SATUSEHAT, dan SIMRS kami dipakai di RSUD Drs. H. Amri
           Tambunan lengkap dengan bridging BPJS V-Claim. Lihat detailnya di halaman <Link href="/services/simrs">SIMRS & Rekam Medis Elektronik</Link>.
+        </p>
+        <p>
+          Ingin mencoba langsung? Produk kami, <a href={SIMRS.url}>SIMRS DMP</a>, memiliki situs sendiri berisi daftar{" "}
+          <a href={`${SIMRS.url}/fitur`}>224 menu fitur SIMRS</a> dan akun demo gratis. Untuk pemahaman dasar, baca juga{" "}
+          <a href={`${SIMRS.url}/artikel/apa-itu-simrs`}>apa itu SIMRS</a> dan{" "}
+          <a href={`${SIMRS.url}/artikel/rekam-medis-elektronik-permenkes-24-2022`}>penjelasan lengkap RME menurut Permenkes 24/2022</a>.
         </p>
         <p className="text-[14px] text-ink-400">
           Catatan: artikel ini adalah ringkasan umum, bukan nasihat hukum. Rujuk teks resmi Permenkes 24/2022 dan panduan Kemenkes untuk detail

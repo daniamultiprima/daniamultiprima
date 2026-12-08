@@ -4,7 +4,7 @@ import PixelIcon from "@/ui/PixelIcon";
 import { Reveal } from "@/ui/Motion";
 import { CheckList, CTA, PageHero, Section, Visual } from "@/ui/blocks";
 import { SECTORS } from "@/lib/content";
-import { SITE, pageMeta } from "@/lib/site";
+import { SITE, pageMeta, SIMRS } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Solusi IT untuk Pemerintah, Rumah Sakit & Kampus",
@@ -58,9 +58,16 @@ export default function SolutionsPage() {
                 <div className="mt-7">
                   <CheckList items={s.features} cols={1} />
                 </div>
-                <Link href={`/services/${s.slug}`} className="btn btn-light mt-9">
-                  Lihat detail →
-                </Link>
+                <div className="mt-9 flex flex-wrap gap-3">
+                  <Link href={`/services/${s.slug}`} className="btn btn-light">
+                    Lihat detail →
+                  </Link>
+                  {s.id === "health" && (
+                    <a href={SIMRS.url} className="btn btn-primary">
+                      Lihat produk SIMRS DMP
+                    </a>
+                  )}
+                </div>
               </Reveal>
               <Reveal delay={0.1} className={`px-box grid place-items-center bg-pixel-dots p-5 sm:p-8 md:p-12 ${flip ? "lg:order-1" : ""}`} style={{ "--bg": "#DCE8FF" }}>
                 <Visual type={VISUAL[s.id]} className="flex w-full max-w-[420px] justify-center" />

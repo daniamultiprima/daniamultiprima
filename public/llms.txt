@@ -20,6 +20,23 @@
 - [SPBE & smart city](https://dmp.bio/services/spbe-smart-city): executive dashboards, e-office, citizen reporting apps
 - [Cybersecurity](https://dmp.bio/services/keamanan-siber): penetration testing, server hardening, Indonesian PDP Law compliance
 
+## Technical services
+- [Network installation & fiber optic](https://dmp.bio/services/instalasi-jaringan): LAN, WiFi, fiber optic, Mikrotik/Cisco, VLAN, inter-office VPN
+- [CCTV installation & smart CCTV](https://dmp.bio/services/pemasangan-cctv): IP cameras, mobile monitoring, video analytics, face recognition
+- [Server, VPS & cloud](https://dmp.bio/services/server-cloud): server setup, AWS/GCP, hardening, automated backups, 24-hour monitoring
+- [IT support & maintenance](https://dmp.bio/services/it-support): monthly support contracts for offices, schools, clinics, and government agencies
+- [ERP & CRM development](https://dmp.bio/services/erp-crm): finance, inventory, purchasing, sales, HR, customer pipeline
+- [System integration & API](https://dmp.bio/services/integrasi-api): payment gateways & QRIS, BPJS, SATUSEHAT, WhatsApp Business API, marketplaces
+- [SEO services](https://dmp.bio/services/jasa-seo): technical SEO, Core Web Vitals, keyword content, Google Business Profile
+- [IT & AI training](https://dmp.bio/services/pelatihan-it): practical AI, basic cybersecurity, spreadsheet/data skills for employees and civil servants
+- [Dashboards & data analytics](https://dmp.bio/services/dashboard-analitik): real-time executive dashboards for companies and local governments
+- [Internet of Things](https://dmp.bio/services/internet-of-things): sensors, hospital nurse call, asset tracking, automatic alerts
+
+## Product: SIMRS DMP (hospital information system)
+DMP's own hospital information system has a dedicated site at https://simrs.dmp.bio (full product details at https://simrs.dmp.bio/llms.txt).
+- [SIMRS DMP](https://simrs.dmp.bio): 224 menus from registration to accounting; electronic medical records, BPJS bridging & Mobile JKN queue, SATUSEHAT, telemedicine, QRIS payments, automatic accounting journals; free demo accounts
+- [SIMRS features](https://simrs.dmp.bio/fitur) · [BPJS bridging](https://simrs.dmp.bio/bridging-bpjs) · [SATUSEHAT integration](https://simrs.dmp.bio/satusehat) · [SIMRS in Medan](https://simrs.dmp.bio/simrs-medan)
+
 ## Guides (Indonesian)
 - [Biaya pembuatan website di Medan](https://dmp.bio/artikel/biaya-pembuatan-website-medan)
 - [Cara memilih software house](https://dmp.bio/artikel/cara-memilih-software-house)
@@ -41,6 +58,6 @@ Ministry of Communication and Digital Affairs (Komdigi), Telkom Indonesia, Unive
 ## Contact
 - Phone / WhatsApp: +62 813-8050-510
 - Email: daniamultiprima@gmail.com
-- Address: Jln. Medan–Binjai Km 14,5, Diski, Sunggal, Deli Serdang, Sumatera Utara 20351, Indonesia
+- Address: Jl. Medan-Binjai, Km 14.5, Diski, Sunggal, Deli Serdang, Sumatera Utara 20351, Indonesia
 - Hours: Monday–Saturday, 09:00–17:00 WIB (UTC+7)
 - Website: https://dmp.bio

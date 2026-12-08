@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/ui/JsonLd";
 import PixelIcon from "@/ui/PixelIcon";
+import ProdukSimrs from "@/ui/ProdukSimrs";
 import Journey from "@/ui/Journey";
 import { Reveal, RevealGroup, RevealItem } from "@/ui/Motion";
 import { CaseGrid, CTA, CtaButtons, FAQ, PageHero, RelatedPosts, Section, SectionHead, Visual } from "@/ui/blocks";
@@ -32,6 +33,16 @@ const VISUAL = {
   simrs: "queue",
   "spbe-smart-city": "dashboard",
   "keamanan-siber": "security",
+  "instalasi-jaringan": "dashboard",
+  "pemasangan-cctv": "security",
+  "server-cloud": "security",
+  "it-support": "chat",
+  "erp-crm": "dashboard",
+  "integrasi-api": "phone",
+  "jasa-seo": "browser",
+  "pelatihan-it": "chat",
+  "dashboard-analitik": "dashboard",
+  "internet-of-things": "dashboard",
 };
 
 const STEPS = [
@@ -107,6 +118,14 @@ export default async function ServiceDetail({ params }) {
           </Reveal>
         </div>
       </Section>
+
+      {slug === "simrs" && (
+        <Section tone="white" className="!pb-0">
+          <Reveal>
+            <ProdukSimrs />
+          </Reveal>
+        </Section>
+      )}
 
       <Section tone="white">
         <SectionHead kicker="Cakupan" title={`Yang Anda dapatkan`} />

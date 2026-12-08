@@ -21,7 +21,7 @@ const ld = {
   mainEntity: { "@id": `${SITE.url}/#organization` },
 };
 
-const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent("Jl. Medan - Binjai Km 14,5 Diski Sunggal Deli Serdang")}&z=15&output=embed`;
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent("Jl. Medan-Binjai Km 14.5 Diski Sunggal Deli Serdang")}&z=15&output=embed`;
 
 export default function ContactPage() {
   const steps = [
