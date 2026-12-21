@@ -16,11 +16,6 @@ export const ISLANDS = Object.keys(PULAU);
 const pulauOf = (kode) => ISLANDS.find((i) => PULAU[i].includes(kode));
 
 const TZ = { 7: "WIB", 8: "WITA", 9: "WIT" };
-export const TZ_NOTE = {
-  WIB: "Jam kerja tim kami (WIB) sama dengan wilayah ini, jadi jadwal rapat online mudah diatur.",
-  WITA: "Selisih satu jam dari WIB. Jam kerja kami setara 10.00–18.00 WITA.",
-  WIT: "Selisih dua jam dari WIB. Jam kerja kami setara 11.00–19.00 WIT, dan rapat pagi bisa dijadwalkan khusus.",
-};
 
 // Proyek yang benar-benar dikerjakan di kab/kota tertentu
 const PROJECT_AT = {
@@ -43,6 +38,7 @@ export const KABS = DATA.kabs.map((k) => ({
   projects: projectsOf(PROJECT_AT[k.kode]),
 }));
 const KAB_BY_KODE = Object.fromEntries(KABS.map((k) => [k.kode, k]));
+export const getKabByKode = (kode) => KAB_BY_KODE[kode];
 
 export const PROVINCES = DATA.provinces.map((p) => {
   const kabs = KABS.filter((k) => k.prov === p.kode);
@@ -68,10 +64,24 @@ export const getProvince = (slug) => PROVINCES.find((p) => p.slug === slug);
 export const getKab = (provSlug, slug) => KABS.find((k) => k.province.slug === provSlug && k.slug === slug);
 export const kabByName = (label) => KABS.find((k) => k.label === label);
 
-// Kota-kota besar untuk tautan cepat
-export const POPULAR = [
-  "31.71", "35.78", "32.73", "12.71", "33.74", "73.71", "16.71", "21.71", "51.71", "34.71", "64.71", "14.71", "61.71", "71.71", "36.71", "18.71",
-].map((k) => KAB_BY_KODE[k]).filter(Boolean);
+// ── Kab/kota prioritas (audit SEO 21 Des 2026) ──
+// 1) Daerah tempat DMP punya proyek nyata (lihat PROJECT_AT di atas).
+export const PRIORITAS_KLIEN = ["12.71", "12.07", "12.75", "12.18", "12.74", "12.76", "13.06", "31.71"];
+// 2) Daerah yang sudah mendapat klik di Search Console (disebut di audit). Blitar & Semarang punya versi
+//    kabupaten dan kota; keduanya dipertahankan sampai daftar klik per URL dari Search Console dicek.
+export const PRIORITAS_DIKLIK = ["35.23", "36.72", "15.71", "35.72", "35.05", "73.71", "33.74", "33.22", "18.71", "71.71", "11.71"];
+// Tambahkan kode lain di sini bila setelah dicek di Search Console ternyata layak jadi prioritas (target 30–50).
+export const PRIORITAS_LAIN = [];
+
+export const PRIORITAS = [...PRIORITAS_KLIEN, ...PRIORITAS_DIKLIK, ...PRIORITAS_LAIN];
+export const isPrioritas = (k) => PRIORITAS.includes(k.kode);
+
+// Tautan cepat (header, beranda, 404): daerah klien dulu, lalu daerah yang sudah diklik.
+// Kabupaten Blitar & Kabupaten Semarang tidak ditampilkan di sini agar namanya tidak dobel dengan versi kotanya.
+export const POPULAR = [...PRIORITAS_KLIEN, ...PRIORITAS_DIKLIK.filter((k) => !["35.05", "33.22"].includes(k)), ...PRIORITAS_LAIN]
+  .map((k) => KAB_BY_KODE[k])
+  .filter(Boolean);
+export const KLIEN_REGIONS = PRIORITAS_KLIEN.map((k) => KAB_BY_KODE[k]).filter(Boolean);
 
 export const fmtNum = (n) => (n == null ? "–" : Math.round(n).toLocaleString("id-ID"));
 

@@ -1,27 +1,38 @@
 import { SITE } from "./lib/site";
 import { SERVICE_PAGES } from "./lib/service-pages";
 import { MEDAN_PAGES } from "./lib/medan-pages";
-import { KABS, PROVINCES } from "./lib/regions";
+import { PROVINCES } from "./lib/regions";
+import { INDEXED_KABS } from "./lib/wilayah-index";
+import { CASE_STUDIES } from "./lib/case-studies";
 import { POSTS } from "./artikel/posts";
 
-// Tanggal pembaruan konten (bukan new Date(), agar Google tidak mengira semua halaman berubah tiap crawl).
-const UPDATED = new Date("2026-12-08");
+// lastmod = tanggal isi halaman itu benar-benar berubah (audit SEO 21 Des 2026: jangan satu tanggal untuk semua URL).
+// Saat mengubah isi sebuah halaman, perbarui tanggalnya di sini, atau field `updated` di data
+// (layanan: service-pages.js · halaman Medan: medan-pages.js · artikel: posts.js · studi kasus: case-studies.js).
+const D = {
+  audit: "2026-12-21", // perombakan sesuai audit SEO (beranda, Medan, wilayah, kontak, dll.)
+  layanan: "2026-12-08", // terakhir isi halaman layanan diubah (commit b9dd404)
+};
 
+// Halaman kab/kota yang di-noindex tidak dimasukkan ke sitemap (lihat lib/wilayah-index.js)
 export default function sitemap() {
   const pages = [
-    { path: "", priority: 1, changeFrequency: "weekly" },
-    { path: "/services", priority: 0.9, changeFrequency: "monthly" },
-    ...SERVICE_PAGES.map((p) => ({ path: `/services/${p.slug}`, priority: 0.9, changeFrequency: "monthly" })),
-    ...MEDAN_PAGES.map((p) => ({ path: `/${p.slug}`, priority: 0.85, changeFrequency: "monthly" })),
-    { path: "/portfolio", priority: 0.8, changeFrequency: "monthly" },
-    { path: "/solutions", priority: 0.7, changeFrequency: "monthly" },
-    { path: "/wilayah", priority: 0.8, changeFrequency: "monthly" },
-    ...PROVINCES.map((p) => ({ path: `/wilayah/${p.slug}`, priority: 0.7, changeFrequency: "monthly" })),
-    ...KABS.map((k) => ({ path: k.href, priority: 0.6, changeFrequency: "monthly" })),
-    { path: "/artikel", priority: 0.6, changeFrequency: "weekly" },
-    ...POSTS.map((p) => ({ path: `/artikel/${p.slug}`, priority: 0.6, changeFrequency: "yearly", lastModified: new Date(p.date) })),
-    { path: "/about", priority: 0.5, changeFrequency: "yearly" },
-    { path: "/contacts", priority: 0.7, changeFrequency: "yearly" },
+    { path: "", priority: 1, changeFrequency: "weekly", date: D.audit },
+    { path: "/services", priority: 0.9, changeFrequency: "monthly", date: D.audit },
+    ...SERVICE_PAGES.map((p) => ({ path: `/services/${p.slug}`, priority: p.spesifik ? 0.8 : 0.9, changeFrequency: "monthly", date: p.updated || D.layanan })),
+    ...MEDAN_PAGES.map((p) => ({ path: `/${p.slug}`, priority: 0.85, changeFrequency: "monthly", date: p.updated || D.audit })),
+    { path: "/portfolio", priority: 0.8, changeFrequency: "monthly", date: D.audit },
+    ...CASE_STUDIES.map((c) => ({ path: `/portfolio/${c.id}`, priority: 0.7, changeFrequency: "yearly", date: c.updated || D.audit })),
+    { path: "/solutions", priority: 0.7, changeFrequency: "monthly", date: D.audit },
+    { path: "/wilayah", priority: 0.8, changeFrequency: "monthly", date: D.audit },
+    ...PROVINCES.map((p) => ({ path: `/wilayah/${p.slug}`, priority: 0.6, changeFrequency: "monthly", date: D.audit })),
+    ...INDEXED_KABS.map((k) => ({ path: k.href, priority: k.kode === "12.71" ? 0.7 : 0.5, changeFrequency: "monthly", date: D.audit })),
+    { path: "/artikel", priority: 0.6, changeFrequency: "weekly", date: D.audit },
+    ...POSTS.map((p) => ({ path: `/artikel/${p.slug}`, priority: 0.6, changeFrequency: "yearly", date: p.updated || p.date })),
+    { path: "/about", priority: 0.5, changeFrequency: "yearly", date: D.audit },
+    { path: "/contacts", priority: 0.7, changeFrequency: "yearly", date: D.audit },
+    { path: "/kebijakan-privasi", priority: 0.2, changeFrequency: "yearly", date: D.audit },
+    { path: "/syarat-ketentuan", priority: 0.2, changeFrequency: "yearly", date: D.audit },
   ];
-  return pages.map((p) => ({ url: `${SITE.url}${p.path}`, lastModified: p.lastModified || UPDATED, changeFrequency: p.changeFrequency, priority: p.priority }));
+  return pages.map((p) => ({ url: `${SITE.url}${p.path}`, lastModified: new Date(p.date), changeFrequency: p.changeFrequency, priority: p.priority }));
 }

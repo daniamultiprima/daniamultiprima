@@ -1,24 +1,39 @@
 # PT Dania Multi Prima (DMP)
 
-> IT consultant, AI consultant, and software house in Indonesia, founded in 2017 (head office: Deli Serdang, North Sumatra). Serves government agencies, hospitals, universities, and businesses across all 38 provinces and 514 regencies/cities of Indonesia.
+> IT consultant, AI consultant, and software house in Indonesia, founded in 2017 (head office: Deli Serdang, North Sumatra). Serves government agencies, hospitals, universities, and businesses across Indonesia; most clients are in North Sumatra (Medan, Deli Serdang, Binjai, Serdang Bedagai, Tanjung Balai), plus West Sumatra and Jakarta.
 
 ## Service areas
-- [All 38 provinces and 514 regencies/cities](https://dmp.bio/wilayah) — each with its own page, e.g. https://dmp.bio/wilayah/jawa-barat/kota-bandung
+- [Service areas across Indonesia](https://dmp.bio/wilayah) — provinces and regencies/cities, with client projects listed per region
+- [Projects and clients in Medan](https://dmp.bio/wilayah/sumatera-utara/kota-medan)
 
 ## Head-office pages (Medan)
+- [Software house in Medan](https://dmp.bio/) — the home page
 - [Website development in Medan](https://dmp.bio/jasa-pembuatan-website-medan)
 - [App development in Medan](https://dmp.bio/jasa-pembuatan-aplikasi-medan)
-- [Software house in Medan](https://dmp.bio/software-house-medan)
 - [IT consultant in Medan](https://dmp.bio/konsultan-it-medan)
+- [SEO services in Medan](https://dmp.bio/jasa-seo-medan)
+- [CCTV installation in Medan](https://dmp.bio/jasa-pemasangan-cctv-medan)
 
 ## Key services
 - [IT consulting](https://dmp.bio/services/konsultan-it): technology audits, digital transformation roadmaps, procurement documents (KAK/TOR)
 - [AI consulting](https://dmp.bio/services/konsultan-ai): WhatsApp AI chatbots, AI agents, RAG, ChatGPT/Gemini integration
 - [App development](https://dmp.bio/services/pembuatan-aplikasi): Android, iOS, web, ERP, POS, HRIS
 - [Website development](https://dmp.bio/services/pembuatan-website): company profiles, e-commerce, government portals
-- [SIMRS & electronic medical records](https://dmp.bio/services/simrs): SATUSEHAT-verified RME provider, BPJS V-Claim bridging
 - [SPBE & smart city](https://dmp.bio/services/spbe-smart-city): executive dashboards, e-office, citizen reporting apps
 - [Cybersecurity](https://dmp.bio/services/keamanan-siber): penetration testing, server hardening, Indonesian PDP Law compliance
+
+## Specific services
+- [Information system development](https://dmp.bio/services/pembuatan-sistem-informasi): data, approval workflows, and automatic reports for agencies and universities
+- [Civil servant attendance app (e-presensi)](https://dmp.bio/services/aplikasi-absensi-asn): GPS geofencing and face recognition
+- [E-office (TNDE)](https://dmp.bio/services/aplikasi-e-office): incoming/outgoing letters and digital dispositions
+- [School admission app (PPDB/SPMB)](https://dmp.bio/services/aplikasi-ppdb-spmb): online registration with automatic zoning distance
+- [LMS & e-learning](https://dmp.bio/services/pembuatan-lms): online classes, quizzes, computer-based tests, course payments
+- [Online store development](https://dmp.bio/services/pembuatan-toko-online): catalog, checkout, local and international payments, stock
+- [Website & app maintenance](https://dmp.bio/services/maintenance-website-aplikasi): security updates, backups, bug fixes
+- [UI/UX design](https://dmp.bio/services/desain-ui-ux): user research, wireframes, clickable prototypes
+- [Penetration testing](https://dmp.bio/services/jasa-pentest): web, mobile, API, and network, OWASP-based
+- [WhatsApp AI chatbot](https://dmp.bio/services/chatbot-whatsapp-ai): official WhatsApp Business API, answers from your own data (RAG)
+- [AI agents](https://dmp.bio/services/ai-agent): AI that runs repetitive tasks with human approval
 
 ## Technical services
 - [Network installation & fiber optic](https://dmp.bio/services/instalasi-jaringan): LAN, WiFi, fiber optic, Mikrotik/Cisco, VLAN, inter-office VPN
@@ -37,6 +52,18 @@ DMP's own hospital information system has a dedicated site at https://simrs.dmp.
 - [SIMRS DMP](https://simrs.dmp.bio): 224 menus from registration to accounting; electronic medical records, BPJS bridging & Mobile JKN queue, SATUSEHAT, telemedicine, QRIS payments, automatic accounting journals; free demo accounts
 - [SIMRS features](https://simrs.dmp.bio/fitur) · [BPJS bridging](https://simrs.dmp.bio/bridging-bpjs) · [SATUSEHAT integration](https://simrs.dmp.bio/satusehat) · [SIMRS in Medan](https://simrs.dmp.bio/simrs-medan)
 
+## Case studies
+- [Jare-AI: WhatsApp AI chatbot for Komdigi](https://dmp.bio/portfolio/jare-ai)
+- [Integrated SIMRS for RSUD Drs. H. Amri Tambunan](https://dmp.bio/portfolio/simrs-amri)
+- [Regional finance dashboard for Pemkab Serdang Bedagai](https://dmp.bio/portfolio/dashboard-sergai)
+- [Project management dashboard for Telkom Indonesia](https://dmp.bio/portfolio/telkom-pm)
+- [Lecturer credit & remuneration system for Universitas Sumatera Utara](https://dmp.bio/portfolio/usu-pak)
+- [Online course platform (LMS) for AJ ThinkLab](https://dmp.bio/portfolio/ajthinklab)
+- [Online school admission for Pemko Tanjung Balai](https://dmp.bio/portfolio/spmb-tjb)
+- [E-Mas smart city app for Pemko Binjai](https://dmp.bio/portfolio/emas-binjai)
+- [Civil servant attendance app for Pemko Binjai](https://dmp.bio/portfolio/absensi-binjai)
+- [Si-Kakakade e-office for DPRD Deli Serdang](https://dmp.bio/portfolio/dprd-eoffice)
+
 ## Guides (Indonesian)
 - [Biaya pembuatan website di Medan](https://dmp.bio/artikel/biaya-pembuatan-website-medan)
 - [Cara memilih software house](https://dmp.bio/artikel/cara-memilih-software-house)
@@ -44,7 +71,6 @@ DMP's own hospital information system has a dedicated site at https://simrs.dmp.
 - [Website atau aplikasi](https://dmp.bio/artikel/website-atau-aplikasi)
 - [Apa itu SPBE](https://dmp.bio/artikel/apa-itu-spbe)
 - [UU PDP untuk perusahaan](https://dmp.bio/artikel/uu-pdp-untuk-perusahaan)
-- [Rekam medis elektronik & SATUSEHAT](https://dmp.bio/artikel/rekam-medis-elektronik-satusehat)
 - [Chatbot WhatsApp AI untuk bisnis](https://dmp.bio/artikel/chatbot-whatsapp-ai-untuk-bisnis)
 
 ## Credentials
@@ -57,7 +83,8 @@ Ministry of Communication and Digital Affairs (Komdigi), Telkom Indonesia, Unive
 
 ## Contact
 - Phone / WhatsApp: +62 813-8050-510
-- Email: daniamultiprima@gmail.com
+- Email: company@dmp.bio
 - Address: Jl. Medan-Binjai, Km 14.5, Diski, Sunggal, Deli Serdang, Sumatera Utara 20351, Indonesia
 - Hours: Monday–Saturday, 09:00–17:00 WIB (UTC+7)
 - Website: https://dmp.bio
+- Privacy policy: https://dmp.bio/kebijakan-privasi · Terms: https://dmp.bio/syarat-ketentuan

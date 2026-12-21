@@ -10,5 +10,6 @@ export const alt = "Layanan IT per kabupaten/kota";
 export default async function Image({ params }) {
   const { prov, kota } = await params;
   const k = getKab(prov, kota);
-  return ogImage({ kicker: `${k.province.nama} · ${k.tz}`, title: `Website, aplikasi & konsultan IT di ${k.label}` });
+  if (k.kode === "12.71") return ogImage({ kicker: k.province.nama, title: "Proyek dan klien DMP di Medan" });
+  return ogImage({ kicker: k.province.nama, title: `Website, aplikasi & konsultan IT di ${k.label}` });
 }

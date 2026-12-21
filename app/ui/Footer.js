@@ -1,9 +1,9 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import { SIMRS, SITE, fullAddress } from "@/lib/site";
+import { SIMRS, SITE, fullAddress, socialLinks } from "@/lib/site";
 import { LAYANAN_TEKNIS, LAYANAN_UTAMA } from "@/lib/service-pages";
 import { MEDAN_PAGES } from "@/lib/medan-pages";
-import { POPULAR, PROVINCES } from "@/lib/regions";
+import { KLIEN_REGIONS } from "@/lib/regions";
 
 const COMPANY = [
   { name: "Tentang kami", href: "/about" },
@@ -60,14 +60,9 @@ export default function Footer() {
           <Col title="Layanan" links={LAYANAN_UTAMA.map((s) => ({ name: s.name, href: `/services/${s.slug}` }))} />
           <Col title="Layanan teknis" links={LAYANAN_TEKNIS.map((s) => ({ name: s.name, href: `/services/${s.slug}` }))} />
           <div className="space-y-10">
-            <Col title="Kota populer" links={[...POPULAR.slice(0, 6).map((k) => ({ name: k.nama, href: k.href })), { name: "Semua 514 kab/kota", href: "/wilayah" }]} />
-            <Col
-              title="Provinsi"
-              links={["dki-jakarta", "jawa-barat", "jawa-timur", "sumatera-utara", "sulawesi-selatan"].map((s) => {
-                const p = PROVINCES.find((x) => x.slug === s);
-                return { name: p.nama, href: `/wilayah/${s}` };
-              })}
-            />
+            {/* Audit SEO 21 Des 2026: tautan kota di footer dikurangi, cukup daerah tempat klien kami berada + halaman /wilayah */}
+            <Col title="Medan & sekitarnya" links={MEDAN_PAGES.map((p) => ({ name: p.h1, href: `/${p.slug}` }))} />
+            <Col title="Wilayah klien" links={[...KLIEN_REGIONS.map((k) => ({ name: k.nama, href: k.href })), { name: "Semua wilayah", href: "/wilayah" }]} />
           </div>
           <div className="space-y-10">
             <nav aria-label="Produk">
@@ -91,20 +86,27 @@ export default function Footer() {
               </ul>
             </nav>
             <Col title="Perusahaan" links={COMPANY} />
-            <Col title="Kantor Medan" links={MEDAN_PAGES.map((p) => ({ name: p.h1.replace(", Sejak 2017", ""), href: `/${p.slug}` }))} />
           </div>
         </div>
       </div>
       <div className="border-t-2 border-ink-700">
         <div className="container-site flex flex-col gap-3 py-6 text-[13px] md:flex-row md:items-center md:justify-between">
-          <p>© {year} PT Dania Multi Prima. Hak cipta dilindungi.</p>
-          <p className="flex gap-5 font-pixel text-[11px] uppercase tracking-wider">
-            <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-white">
-              Instagram
-            </a>
-            <a href={SITE.social.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white">
-              LinkedIn
-            </a>
+          <p>
+            © {year} PT Dania Multi Prima. Hak cipta dilindungi. ·{" "}
+            <Link href="/kebijakan-privasi" className="hover:text-white">
+              Kebijakan Privasi
+            </Link>{" "}
+            ·{" "}
+            <Link href="/syarat-ketentuan" className="hover:text-white">
+              Syarat &amp; Ketentuan
+            </Link>
+          </p>
+          <p className="flex flex-wrap gap-5 font-pixel text-[11px] uppercase tracking-wider">
+            {socialLinks().map((l) => (
+              <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                {l.name}
+              </a>
+            ))}
           </p>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import JsonLd from "@/ui/JsonLd";
 import PixelIcon from "@/ui/PixelIcon";
 import ContactForm from "./ContactForm";
@@ -21,8 +22,6 @@ const ld = {
   mainEntity: { "@id": `${SITE.url}/#organization` },
 };
 
-const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent("Jl. Medan-Binjai Km 14.5 Diski Sunggal Deli Serdang")}&z=15&output=embed`;
-
 export default function ContactPage() {
   const steps = [
     { t: "Kirim pesan", d: "Ceritakan kebutuhan lewat WhatsApp, telepon, email, atau formulir di halaman ini.", time: "1 menit" },
@@ -32,7 +31,7 @@ export default function ContactPage() {
   ];
   const faqs = [
     { q: "Apakah konsultasi pertama dikenakan biaya?", a: "Tidak. Sesi konsultasi pertama gratis dan tanpa kewajiban. Anda bebas memutuskan setelah menerima proposal." },
-    { q: "Saya di luar Sumatera Utara, apakah bisa dilayani?", a: "Bisa. Kami melayani klien di 514 kabupaten/kota. Konsultasi dan rapat dilakukan online, dan tim kami datang ke lokasi saat implementasi bila diperlukan." },
+    { q: "Saya di luar Sumatera Utara, apakah bisa dilayani?", a: "Bisa. Kami melayani klien dari seluruh Indonesia. Konsultasi dan rapat dilakukan online, dan tim kami datang ke lokasi saat implementasi bila diperlukan." },
     { q: "Apa saja yang perlu disiapkan sebelum menghubungi?", a: "Cukup gambaran masalah atau tujuan Anda. Bila ada, sertakan contoh website/aplikasi yang Anda suka, perkiraan jumlah pengguna, dan tenggat waktu." },
     { q: "Apakah instansi bisa meminta penawaran resmi?", a: "Bisa. Kirim permintaan lewat email untuk penawaran resmi bermeterai, atau pesan langsung melalui E-Katalog LKPP." },
     { q: "Kapan jam layanan tim DMP?", a: "Senin–Sabtu pukul 09.00–17.00 WIB. Pesan yang masuk di luar jam kerja akan dibalas pada hari kerja berikutnya." },
@@ -48,7 +47,7 @@ export default function ContactPage() {
       <PageHero
         crumbs={[{ name: "Kontak", href: "/contacts" }]}
         title="Mari bicara soal kebutuhan Anda"
-        lead="Konsultasi pertama gratis. Ngobrol online dari kota mana pun di Indonesia, atau datang langsung ke kantor pusat kami."
+        lead="Konsultasi pertama gratis. Ngobrol online dari kota mana pun di Indonesia, atau bertemu tatap muka di lokasi Anda dengan janji terlebih dahulu."
       />
       <Section dots>
         <div className="grid gap-10 lg:grid-cols-12">
@@ -68,12 +67,15 @@ export default function ContactPage() {
               </Reveal>
             ))}
             <Reveal delay={0.2} className="px-box">
-              <div className="bg-ink px-3 py-2 font-pixel text-[11px] uppercase tracking-wider text-white">kantor pusat</div>
-              <iframe title="Lokasi kantor pusat PT Dania Multi Prima" src={mapSrc} className="block h-60 w-full" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />
-              <p className="border-t-[3px] border-ink p-4 text-[15px] text-ink-600">
+              <div className="bg-ink px-3 py-2 font-pixel text-[11px] uppercase tracking-wider text-white">alamat kantor pusat</div>
+              <p className="p-4 text-[15px] text-ink-600">
                 {fullAddress}
                 <br />
                 {SITE.hours}
+              </p>
+              <p className="border-t-[3px] border-ink p-4 text-[14px] text-ink-500">
+                Pertemuan tatap muka diatur dengan janji terlebih dahulu. Untuk klien di Medan dan sekitarnya, tim kami yang datang ke kantor
+                Anda. Lihat juga <Link href="/wilayah/sumatera-utara/kota-medan" className="font-bold text-brand-800 hover:underline">proyek kami di Medan</Link>.
               </p>
             </Reveal>
           </div>

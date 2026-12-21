@@ -59,18 +59,24 @@ export default function Header({ popular = [] }) {
                     aria-expanded={mega}
                     aria-controls="mega-layanan"
                     onClick={() => setMega((v) => !v)}
-                    className={`flex items-center gap-1 px-3.5 py-2 text-[15px] font-semibold ${active(item.href) || mega ? "text-ink" : "text-ink-500 hover:text-ink"}`}
+                    className={`flex items-center gap-1 px-2.5 py-2 text-[15px] xl:px-3.5 font-semibold ${active(item.href) || mega ? "text-ink" : "text-ink-500 hover:text-ink"}`}
                   >
                     {item.name}
                     <ChevronDown size={16} strokeWidth={2.5} className={`transition-transform ${mega ? "rotate-180" : ""}`} />
                   </button>
+                </li>
+              ) : item.external ? (
+                <li key={item.href}>
+                  <a href={item.href} className="nav-link relative block px-2.5 py-2 text-[15px] xl:px-3.5 font-semibold text-ink-500 hover:text-ink">
+                    {item.name}
+                  </a>
                 </li>
               ) : (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={active(item.href) ? "page" : undefined}
-                    className={`nav-link relative block px-3.5 py-2 text-[15px] font-semibold ${active(item.href) ? "is-active text-ink" : "text-ink-500 hover:text-ink"}`}
+                    className={`nav-link relative block px-2.5 py-2 text-[15px] xl:px-3.5 font-semibold ${active(item.href) ? "is-active text-ink" : "text-ink-500 hover:text-ink"}`}
                   >
                     {item.name}
                   </Link>
@@ -110,7 +116,7 @@ export default function Header({ popular = [] }) {
                 </ul>
               </div>
               <div className="col-span-4 bg-sand p-5">
-                <p className="font-pixel text-[11px] uppercase tracking-wider text-ink-500">Layanan di kota Anda</p>
+                <p className="font-pixel text-[11px] uppercase tracking-wider text-ink-500">Wilayah klien kami</p>
                 <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1">
                   {popular.slice(0, 12).map((p) => (
                     <li key={p.href}>
@@ -121,7 +127,7 @@ export default function Header({ popular = [] }) {
                   ))}
                 </ul>
                 <Link href="/wilayah" className="mt-4 inline-flex items-center gap-1 text-[14px] font-bold text-brand-700 hover:underline">
-                  Cari 514 kabupaten/kota <ArrowRight size={15} strokeWidth={2.5} />
+                  Cari kabupaten/kota Anda <ArrowRight size={15} strokeWidth={2.5} />
                 </Link>
               </div>
             </div>
@@ -159,6 +165,12 @@ export default function Header({ popular = [] }) {
                           ))}
                         </ul>
                       )}
+                    </li>
+                  ) : item.external ? (
+                    <li key={item.href} className="anim-item border-b-2 border-line" style={{ "--i": i }}>
+                      <a href={item.href} className="block py-4 font-pixel text-[22px] text-ink">
+                        {item.name}
+                      </a>
                     </li>
                   ) : (
                     <li key={item.href} className="anim-item border-b-2 border-line" style={{ "--i": i }}>

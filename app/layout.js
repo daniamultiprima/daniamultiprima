@@ -3,11 +3,12 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import Header from "./ui/Header";
 import { POPULAR } from "./lib/regions";
+import Conversions from "./ui/Conversions";
 import Footer from "./ui/Footer";
 import WhatsAppFloat from "./ui/WhatsApp";
 import JsonLd from "./ui/JsonLd";
 import Effects from "./ui/Effects";
-import { SITE, organizationLd } from "./lib/site";
+import { HOME_TITLE, SITE, TITLE_SUFFIX, organizationLd } from "./lib/site";
 import "./globals.css";
 
 // Plus Jakarta Sans: dirancang oleh foundry Indonesia (Tokotype), selaras dengan wordmark logo DMP
@@ -25,11 +26,11 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Jasa Pembuatan Website, Aplikasi & Konsultan IT Indonesia | DMP",
-    template: "%s | DMP",
+    default: HOME_TITLE,
+    template: `%s${TITLE_SUFFIX}`,
   },
   description:
-    "Software house & konsultan IT sejak 2017. Jasa pembuatan website, aplikasi, chatbot AI, SIMRS, dan SPBE untuk bisnis dan instansi di 514 kabupaten/kota Indonesia.",
+    "PT Dania Multi Prima (DMP), software house & konsultan IT Medan sejak 2017: pembuatan website, aplikasi, dan chatbot AI untuk bisnis dan instansi di seluruh Indonesia.",
   applicationName: SITE.name,
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
@@ -49,7 +50,7 @@ export const metadata = {
   twitter: { card: "summary_large_image" },
   other: {
     "geo.region": "ID-SU",
-    "geo.placename": "Medan",
+    "geo.placename": "Deli Serdang",
     "geo.position": `${SITE.geo.lat};${SITE.geo.lng}`,
     ICBM: `${SITE.geo.lat}, ${SITE.geo.lng}`,
   },
@@ -75,6 +76,7 @@ export default function RootLayout({ children }) {
         <WhatsAppFloat />
         {GA_ID && /^G-[A-Z0-9]+$/.test(GA_ID) && (
           <>
+            <Conversions />
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
             <Script id="ga" strategy="afterInteractive">
               {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}

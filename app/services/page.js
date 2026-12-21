@@ -1,13 +1,16 @@
+import Link from "next/link";
 import JsonLd from "@/ui/JsonLd";
+import PixelIcon from "@/ui/PixelIcon";
+import { RevealGroup, RevealItem } from "@/ui/Motion";
 import ServicesExplorer from "./ServicesExplorer";
 import { CTA, CtaButtons, PageHero, Section, SectionHead, ServiceShowcase } from "@/ui/blocks";
 import { SERVICES } from "@/lib/content";
+import { LAYANAN_SPESIFIK, getServicePage } from "@/lib/service-pages";
 import { SITE, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Layanan IT: Website, Aplikasi, AI, SIMRS & SPBE",
-  description:
-    "24 layanan IT: pembuatan website & aplikasi, chatbot AI, SIMRS, SPBE, jaringan, server, keamanan siber, dan pengadaan perangkat IT untuk seluruh Indonesia.",
+  title: "Layanan IT: Website, Aplikasi, AI, SPBE & Keamanan Siber",
+  description: `${SERVICES.length} layanan IT: pembuatan website & aplikasi, sistem informasi, chatbot AI, SPBE, jaringan, server, keamanan siber, dan pengadaan perangkat IT untuk seluruh Indonesia.`,
   path: "/services",
 });
 
@@ -18,7 +21,14 @@ const catalogLd = {
   url: `${SITE.url}/services`,
   itemListElement: SERVICES.map((s) => ({
     "@type": "Offer",
-    itemOffered: { "@type": "Service", name: s.title, description: s.desc, provider: { "@id": `${SITE.url}/#organization` }, areaServed: "Indonesia" },
+    itemOffered: {
+      "@type": "Service",
+      name: s.title,
+      description: s.desc,
+      ...(s.href ? { url: s.href } : s.slug ? { url: `${SITE.url}/services/${s.slug}` } : {}),
+      provider: { "@id": `${SITE.url}/#organization` },
+      areaServed: "Indonesia",
+    },
   })),
 };
 
@@ -40,10 +50,36 @@ export default function ServicesPage() {
         </div>
       </Section>
       <Section tone="white">
-        <SectionHead kicker="Katalog lengkap" title="Semua 24 layanan" lead="Pilih kategori untuk menyaring." />
+        <SectionHead kicker="Katalog lengkap" title={`Semua ${SERVICES.length} layanan`} lead="Pilih kategori untuk menyaring." />
         <div className="mt-10">
           <ServicesExplorer />
         </div>
+      </Section>
+      <Section>
+        <SectionHead
+          kicker="Lebih spesifik"
+          title="Solusi untuk kebutuhan tertentu"
+          lead="Halaman khusus untuk kebutuhan yang paling sering ditanyakan, masing-masing bagian dari salah satu layanan utama."
+        />
+        <RevealGroup className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
+          {LAYANAN_SPESIFIK.map((r) => {
+            const parent = r.parent ? getServicePage(r.parent) : null;
+            return (
+              <RevealItem key={r.slug} className="h-full">
+                <Link href={`/services/${r.slug}`} className="px-box px-drop px-lift group flex h-full gap-4 p-5 md:p-6" style={{ "--bg": "#fff" }}>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center bg-ink text-white group-hover:bg-brand-600">
+                    <PixelIcon name={r.icon} size={24} />
+                  </span>
+                  <span>
+                    {parent && <span className="block font-pixel text-[11px] uppercase tracking-wider text-ink-500">{parent.name}</span>}
+                    <span className="mt-1 block font-bold text-ink group-hover:text-brand-700">{r.name}</span>
+                    <span className="mt-1 block text-[14px] leading-relaxed text-ink-500">{r.lead}</span>
+                  </span>
+                </Link>
+              </RevealItem>
+            );
+          })}
+        </RevealGroup>
       </Section>
       <CTA title="Belum yakin butuh yang mana?" lead="Ceritakan masalahnya saja. Kami bantu menentukan solusi yang paling masuk akal untuk anggaran Anda." />
     </>

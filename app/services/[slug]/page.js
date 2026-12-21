@@ -2,14 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/ui/JsonLd";
 import PixelIcon from "@/ui/PixelIcon";
-import ProdukSimrs from "@/ui/ProdukSimrs";
 import Journey from "@/ui/Journey";
 import { Reveal, RevealGroup, RevealItem } from "@/ui/Motion";
-import { CaseGrid, CTA, CtaButtons, FAQ, PageHero, RelatedPosts, Section, SectionHead, Visual } from "@/ui/blocks";
+import { CaseGrid, CheckList, CTA, CtaButtons, FAQ, PageHero, PriceFrom, RelatedPosts, Section, SectionHead, Testimonials, Visual, priceOffer } from "@/ui/blocks";
 import { POSTS, postsFor } from "../../artikel/posts";
-import { SERVICE_PAGES, getServicePage } from "@/lib/service-pages";
+import { LAYANAN_TEKNIS, LAYANAN_UTAMA, SERVICE_PAGES, getServicePage } from "@/lib/service-pages";
 import { PROJECTS } from "@/lib/content";
-import { POPULAR } from "@/lib/regions";
+import { CASE_STUDIES } from "@/lib/case-studies";
+import { KLIEN_REGIONS } from "@/lib/regions";
 import { SITE, faqLd, pageMeta } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -30,7 +30,6 @@ const VISUAL = {
   "konsultan-ai": "chat",
   "pembuatan-aplikasi": "phone",
   "pembuatan-website": "browser",
-  simrs: "queue",
   "spbe-smart-city": "dashboard",
   "keamanan-siber": "security",
   "instalasi-jaringan": "dashboard",
@@ -43,6 +42,17 @@ const VISUAL = {
   "pelatihan-it": "chat",
   "dashboard-analitik": "dashboard",
   "internet-of-things": "dashboard",
+  "pembuatan-sistem-informasi": "dashboard",
+  "aplikasi-absensi-asn": "phone",
+  "aplikasi-e-office": "dashboard",
+  "aplikasi-ppdb-spmb": "browser",
+  "pembuatan-lms": "browser",
+  "pembuatan-toko-online": "browser",
+  "maintenance-website-aplikasi": "security",
+  "desain-ui-ux": "phone",
+  "jasa-pentest": "security",
+  "chatbot-whatsapp-ai": "chat",
+  "ai-agent": "chat",
 };
 
 const STEPS = [
@@ -58,7 +68,12 @@ export default async function ServiceDetail({ params }) {
   if (!page) notFound();
 
   const projects = page.projects.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean);
-  const others = SERVICE_PAGES.filter((p) => p.slug !== slug);
+  const others = [...LAYANAN_UTAMA, ...LAYANAN_TEKNIS].filter((p) => p.slug !== slug);
+  const related = (page.related || []).map(getServicePage).filter(Boolean);
+  const parent = page.parent ? getServicePage(page.parent) : null;
+  const siblings = parent ? SERVICE_PAGES.filter((p) => p.parent === parent.slug && p.slug !== slug) : [];
+  const highlight = page.highlight ? PROJECTS.find((p) => p.id === page.highlight) : null;
+  const highlightCase = highlight && CASE_STUDIES.find((c) => c.id === highlight.id);
   const url = `${SITE.url}/services/${slug}`;
   const type = VISUAL[slug];
 
@@ -72,6 +87,7 @@ export default async function ServiceDetail({ params }) {
     url,
     provider: { "@id": `${SITE.url}/#organization` },
     areaServed: { "@type": "Country", name: "Indonesia" },
+    ...(page.hargaMulai ? { offers: priceOffer(url) } : {}),
   };
 
   return (
@@ -80,6 +96,7 @@ export default async function ServiceDetail({ params }) {
       <PageHero
         crumbs={[
           { name: "Layanan", href: "/services" },
+          ...(parent ? [{ name: parent.name, href: `/services/${parent.slug}` }] : []),
           { name: page.name, href: `/services/${slug}` },
         ]}
         kicker={page.name}
@@ -88,6 +105,7 @@ export default async function ServiceDetail({ params }) {
         visual={<Visual type={type} className={type === "browser" ? "" : "flex justify-center"} />}
       >
         <CtaButtons message={`Halo DMP, saya ingin konsultasi tentang ${page.name}.`} />
+        {page.hargaMulai && <PriceFrom />}
       </PageHero>
 
       <Section>
@@ -119,10 +137,29 @@ export default async function ServiceDetail({ params }) {
         </div>
       </Section>
 
-      {slug === "simrs" && (
+      {highlight && (
         <Section tone="white" className="!pb-0">
-          <Reveal>
-            <ProdukSimrs />
+          <Reveal className="px-box px-drop grid gap-8 p-6 sm:p-8 md:p-10 lg:grid-cols-12" style={{ "--bg": "#DCE8FF", "--sh": "#1E3A8A" }}>
+            <div className="lg:col-span-7">
+              <p className="font-pixel text-[11px] uppercase tracking-wider text-brand-800">Studi kasus · {highlight.client}</p>
+              <h2 className="t-h2 mt-3 max-sm:!text-[26px]">{highlight.title}</h2>
+              <p className="mt-4 text-[16px] leading-relaxed text-ink-600">{highlight.desc}</p>
+              {highlightCase && (
+                <Link href={`/portfolio/${highlight.id}`} className="mt-6 inline-flex items-center gap-1.5 py-1.5 text-[15px] font-bold text-brand-800 hover:underline">
+                  Baca studi kasus lengkap →
+                </Link>
+              )}
+            </div>
+            <div className="lg:col-span-5">
+              {highlightCase ? <CheckList items={highlightCase.solution.slice(0, 4)} cols={1} /> : null}
+              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Teknologi">
+                {highlight.tech.map((t) => (
+                  <li key={t} className="bg-white px-2 py-1 font-pixel text-[11px] text-ink-700">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </Reveal>
         </Section>
       )}
@@ -147,7 +184,7 @@ export default async function ServiceDetail({ params }) {
       <Section tone="blue">
         <SectionHead kicker="Prosesnya" title="Sederhana dan terbuka" />
         <div className="mt-12">
-          <Journey steps={STEPS} />
+          <Journey steps={page.process || STEPS} />
         </div>
       </Section>
 
@@ -160,15 +197,38 @@ export default async function ServiceDetail({ params }) {
         </Section>
       )}
 
+      <Testimonials page={`/services/${slug}`} />
+
+      {(related.length > 0 || parent) && (
+        <Section tone="blue">
+          <SectionHead kicker={parent ? `Bagian dari ${parent.name}` : "Layanan spesifik"} title={parent ? "Layanan terkait" : `Lebih spesifik soal ${page.name}`} />
+          <RevealGroup className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
+            {(parent ? [parent, ...siblings] : related).map((r) => (
+              <RevealItem key={r.slug} className="h-full">
+                <Link href={`/services/${r.slug}`} className="px-box px-drop px-lift group flex h-full gap-4 p-5 md:p-6" style={{ "--bg": "#fff" }}>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center bg-ink text-white group-hover:bg-brand-600">
+                    <PixelIcon name={r.icon} size={24} />
+                  </span>
+                  <span>
+                    <span className="block font-bold text-ink group-hover:text-brand-700">{r.name}</span>
+                    <span className="mt-1 block text-[14px] leading-relaxed text-ink-500">{r.lead}</span>
+                  </span>
+                </Link>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </Section>
+      )}
+
       <Section tone="white" narrow>
         <SectionHead kicker="Tanya jawab" title={`Seputar ${page.name}`} />
         <div className="mt-10">
           <FAQ items={page.faqs} />
         </div>
         <div className="mt-14">
-          <h2 className="text-[15px] font-bold text-ink">{page.name} di kota Anda</h2>
+          <h2 className="text-[15px] font-bold text-ink">Wilayah klien kami</h2>
           <ul className="mt-4 flex flex-wrap gap-3">
-            {POPULAR.slice(0, 12).map((k) => (
+            {KLIEN_REGIONS.map((k) => (
               <li key={k.kode}>
                 <Link href={k.href} className="chip">
                   {k.nama}
@@ -177,7 +237,7 @@ export default async function ServiceDetail({ params }) {
             ))}
             <li>
               <Link href="/wilayah" className="chip">
-                Semua 514 kab/kota →
+                Cari daerah Anda →
               </Link>
             </li>
           </ul>

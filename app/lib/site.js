@@ -6,7 +6,7 @@ export const SITE = {
   phoneDisplay: "+62 813-8050-510",
   phoneE164: "+628138050510",
   waNumber: "628138050510",
-  email: "daniamultiprima@gmail.com",
+  email: "company@dmp.bio",
   hours: "Senin–Sabtu, 09.00–17.00 WIB",
   address: {
     street: "Jl. Medan-Binjai, Km 14.5, Diski, Sunggal",
@@ -15,14 +15,40 @@ export const SITE = {
     postalCode: "20351",
     country: "ID",
   },
-  // Ganti dengan koordinat persis dari Google Business Profile bila sudah ada
-  geo: { lat: 3.6, lng: 98.6 },
+  // Titik kantor pusat dari Google Maps
+  geo: { lat: 3.6047284163459925, lng: 98.55457777204025 },
+  // Profil resmi perusahaan. Isi URL yang masih null (Facebook, YouTube, Google Business, Clutch, GoodFirms,
+  // profil E-Katalog atas nama perusahaan); yang null tidak ikut ke schema sameAs maupun footer.
   social: {
     instagram: "https://www.instagram.com/daniamultiprima",
     linkedin: "https://www.linkedin.com/company/dania-multi-prima",
+    facebook: "https://www.facebook.com/profile.php?id=61597386205513",
+    youtube: "https://www.youtube.com/channel/UCz8NMyhgG7owe3IK2USs7Jg",
+  },
+  profiles: {
+    googleBusiness: "https://share.google/kmwPpAeFj0f9xZALV", // tautan "Bagikan profil" dari Google Business Profile
+    clutch: null,
+    goodfirms: null,
+    // Profil penyedia E-Katalog. Bila nanti ada profil atas nama PT (audit: profil saat ini atas nama perorangan), ganti di sini dan di `ekatalog`.
+    ekatalogPerusahaan: "https://katalog.inaproc.id/gusfahmi-alghazali",
   },
   ekatalog: "https://katalog.inaproc.id/gusfahmi-alghazali",
 };
+
+// Harga "mulai dari" (ditetapkan pemilik 21 Des 2026). Ganti angka ini untuk mengubah semua halaman sekaligus.
+export const HARGA_MULAI = 2000000;
+export const HARGA_MULAI_LABEL = `Rp${(HARGA_MULAI / 1000000).toLocaleString("id-ID")} juta`;
+
+// Akhiran judul halaman: nama lengkap merek, bukan singkatan "DMP" yang juga dipakai perusahaan lain
+export const TITLE_SUFFIX = " | Dania Multi Prima";
+// Judul beranda: nama lengkap + keyword utama (software house & konsultan IT Medan)
+export const HOME_TITLE = "PT Dania Multi Prima (DMP) – Software House & Konsultan IT Medan untuk Seluruh Indonesia";
+
+const SOCIAL_LABEL = { instagram: "Instagram", linkedin: "LinkedIn", facebook: "Facebook", youtube: "YouTube" };
+export const socialLinks = () =>
+  Object.entries(SITE.social)
+    .filter(([, url]) => url)
+    .map(([key, url]) => ({ name: SOCIAL_LABEL[key], url }));
 
 // Produk SIMRS punya situs sendiri; ditautkan dari beberapa halaman agar pengunjung & mesin pencari menemukannya
 export const SIMRS = {
@@ -51,6 +77,8 @@ export const NAV = [
   { name: "Layanan", href: "/services", menu: true },
   { name: "Portofolio", href: "/portfolio" },
   { name: "Solusi", href: "/solutions" },
+  // Produk SIMRS tinggal di subdomainnya sendiri; ditautkan dari menu utama
+  { name: "SIMRS", href: SIMRS.url, external: true },
   { name: "Artikel", href: "/artikel" },
   { name: "Tentang", href: "/about" },
   { name: "Kontak", href: "/contacts" },
@@ -66,7 +94,7 @@ export const organizationLd = {
   logo: `${SITE.url}/brand/logo-512.png`,
   image: `${SITE.url}/opengraph-image.jpg`,
   description:
-    "Software house dan konsultan IT sejak 2017 yang melayani pemerintah, rumah sakit, kampus, dan bisnis di 514 kabupaten/kota di Indonesia.",
+    "Software house dan konsultan IT sejak 2017, berkantor pusat di Deli Serdang (Medan–Sumatera Utara), yang membangun website, aplikasi, dan solusi AI untuk pemerintah, rumah sakit, kampus, dan bisnis di seluruh Indonesia.",
   foundingDate: String(SITE.foundingYear),
   telephone: SITE.phoneE164,
   email: SITE.email,
@@ -133,7 +161,7 @@ export const organizationLd = {
       operatingSystem: "Web",
     },
   },
-  sameAs: [SITE.social.instagram, SITE.social.linkedin],
+  sameAs: [...Object.values(SITE.social), ...Object.values(SITE.profiles)].filter(Boolean),
 };
 
 export function breadcrumbLd(items) {
@@ -161,13 +189,15 @@ export function faqLd(faqs) {
   };
 }
 
-// Metadata dasar per halaman: canonical, OG, Twitter konsisten
-export function pageMeta({ title, description, path = "/", ogTitle }) {
+// Metadata dasar per halaman: canonical, OG, Twitter konsisten.
+// noindex: true → "noindex, follow" (halaman tetap meneruskan tautan, tapi tidak masuk indeks Google)
+export function pageMeta({ title, description, path = "/", ogTitle, noindex = false }) {
   const url = `${SITE.url}${path === "/" ? "" : path}`;
   return {
     title,
     description,
     alternates: { canonical: url },
+    ...(noindex ? { robots: { index: false, follow: true, googleBot: { index: false, follow: true } } } : {}),
     openGraph: {
       type: "website",
       locale: "id_ID",

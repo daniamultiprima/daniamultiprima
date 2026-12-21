@@ -19,7 +19,8 @@ function Bar({ title }) {
 export function BrowserMock({ className = "" }) {
   return (
     <div className={`px-box px-drop ${className}`} aria-hidden>
-      <Bar title="nusantara-agro.co.id" />
+      {/* Bukan klien nyata: contoh tampilan company profile (audit SEO 21 Des 2026) */}
+      <Bar title="contoh desain website" />
       <div className="p-4">
         <div className="flex items-center justify-between border-b-2 border-line pb-2">
           <span className="font-pixel text-[11px] text-ink">NUSANTARA AGRO</span>

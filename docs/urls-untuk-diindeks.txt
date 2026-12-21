@@ -1,51 +1,84 @@
 DAFTAR URL UNTUK GOOGLE SEARCH CONSOLE — dmp.bio
-Total: 589 URL (sama dengan isi https://dmp.bio/sitemap.xml)
+Total: 611 URL (sama dengan isi https://dmp.bio/sitemap.xml, diperbarui 21 Des 2026 setelah perbaikan audit SEO)
 
 CARA PALING CEPAT: di Search Console > Sitemaps, masukkan "sitemap.xml" lalu Submit. Semua URL di bawah ikut terkirim sekaligus.
 URL Inspection > "Request indexing" dibatasi Google sekitar 10 URL per hari, jadi pakai hanya untuk PRIORITAS 1, dicicil 3 hari.
 
+URL LAMA YANG SEKARANG DIALIHKAN 301 (tidak perlu diminta indeks; cek di Inspeksi URL bahwa statusnya "Halaman dengan pengalihan"):
+  https://dmp.bio/software-house-medan -> https://dmp.bio/
+  https://dmp.bio/services/simrs -> https://simrs.dmp.bio/
+  https://dmp.bio/artikel/rekam-medis-elektronik-satusehat -> https://simrs.dmp.bio/artikel/rekam-medis-elektronik-permenkes-24-2022
+  https://dmp.bio/search -> https://dmp.bio/
+
 == PRIORITAS 1: minta indeks manual (hari 1: no. 1–10, hari 2: no. 11–20, hari 3: no. 21–30) ==
 1. https://dmp.bio
-2. https://dmp.bio/services/pembuatan-website
-3. https://dmp.bio/services/pembuatan-aplikasi
-4. https://dmp.bio/services/konsultan-it
+2. https://dmp.bio/jasa-pembuatan-website-medan
+3. https://dmp.bio/jasa-pembuatan-aplikasi-medan
+4. https://dmp.bio/konsultan-it-medan
 5. https://dmp.bio/services/konsultan-ai
-6. https://dmp.bio/jasa-pembuatan-website-medan
-7. https://dmp.bio/konsultan-it-medan
-8. https://dmp.bio/jasa-pembuatan-aplikasi-medan
-9. https://dmp.bio/software-house-medan
-10. https://dmp.bio/services
-11. https://dmp.bio/wilayah
-12. https://dmp.bio/portfolio
-13. https://dmp.bio/services/simrs
-14. https://dmp.bio/services/spbe-smart-city
-15. https://dmp.bio/services/keamanan-siber
-16. https://dmp.bio/contacts
-17. https://dmp.bio/about
-18. https://dmp.bio/solutions
-19. https://dmp.bio/artikel
-20. https://dmp.bio/artikel/biaya-pembuatan-website-medan
-21. https://dmp.bio/services/instalasi-jaringan
-22. https://dmp.bio/services/pemasangan-cctv
-23. https://dmp.bio/services/server-cloud
-24. https://dmp.bio/services/it-support
-25. https://dmp.bio/services/erp-crm
-26. https://dmp.bio/services/integrasi-api
-27. https://dmp.bio/services/jasa-seo
-28. https://dmp.bio/services/pelatihan-it
-29. https://dmp.bio/services/dashboard-analitik
-30. https://dmp.bio/services/internet-of-things
+6. https://dmp.bio/wilayah/sumatera-utara/kota-medan
+7. https://dmp.bio/jasa-seo-medan
+8. https://dmp.bio/jasa-pemasangan-cctv-medan
+9. https://dmp.bio/services/chatbot-whatsapp-ai
+10. https://dmp.bio/portfolio/jare-ai
+11. https://dmp.bio/services
+12. https://dmp.bio/services/pembuatan-aplikasi
+13. https://dmp.bio/services/pembuatan-website
+14. https://dmp.bio/services/konsultan-it
+15. https://dmp.bio/services/spbe-smart-city
+16. https://dmp.bio/services/jasa-pentest
+17. https://dmp.bio/services/aplikasi-e-office
+18. https://dmp.bio/services/aplikasi-absensi-asn
+19. https://dmp.bio/services/aplikasi-ppdb-spmb
+20. https://dmp.bio/services/pembuatan-sistem-informasi
+21. https://dmp.bio/portfolio
+22. https://dmp.bio/about
+23. https://dmp.bio/contacts
+24. https://dmp.bio/artikel/apa-itu-software-house
+25. https://dmp.bio/wilayah
+26. https://dmp.bio/services/ai-agent
+27. https://dmp.bio/services/pembuatan-toko-online
+28. https://dmp.bio/services/pembuatan-lms
+29. https://dmp.bio/services/desain-ui-ux
+30. https://dmp.bio/services/maintenance-website-aplikasi
 
-== PRIORITAS 2: artikel (7) ==
+== PRIORITAS 2: halaman lain & legal (15) ==
+https://dmp.bio/services/keamanan-siber
+https://dmp.bio/services/instalasi-jaringan
+https://dmp.bio/services/pemasangan-cctv
+https://dmp.bio/services/server-cloud
+https://dmp.bio/services/it-support
+https://dmp.bio/services/erp-crm
+https://dmp.bio/services/integrasi-api
+https://dmp.bio/services/jasa-seo
+https://dmp.bio/services/pelatihan-it
+https://dmp.bio/services/dashboard-analitik
+https://dmp.bio/services/internet-of-things
+https://dmp.bio/solutions
+https://dmp.bio/artikel
+https://dmp.bio/kebijakan-privasi
+https://dmp.bio/syarat-ketentuan
+
+== PRIORITAS 3: studi kasus (9) ==
+https://dmp.bio/portfolio/simrs-amri
+https://dmp.bio/portfolio/dashboard-sergai
+https://dmp.bio/portfolio/telkom-pm
+https://dmp.bio/portfolio/usu-pak
+https://dmp.bio/portfolio/ajthinklab
+https://dmp.bio/portfolio/spmb-tjb
+https://dmp.bio/portfolio/emas-binjai
+https://dmp.bio/portfolio/absensi-binjai
+https://dmp.bio/portfolio/dprd-eoffice
+
+== PRIORITAS 4: artikel (6) ==
+https://dmp.bio/artikel/biaya-pembuatan-website-medan
 https://dmp.bio/artikel/cara-memilih-software-house
-https://dmp.bio/artikel/rekam-medis-elektronik-satusehat
 https://dmp.bio/artikel/chatbot-whatsapp-ai-untuk-bisnis
-https://dmp.bio/artikel/apa-itu-software-house
 https://dmp.bio/artikel/website-atau-aplikasi
 https://dmp.bio/artikel/apa-itu-spbe
 https://dmp.bio/artikel/uu-pdp-untuk-perusahaan
 
-== PRIORITAS 3: 38 provinsi ==
+== PRIORITAS 5: 38 provinsi ==
 https://dmp.bio/wilayah/aceh
 https://dmp.bio/wilayah/sumatera-utara
 https://dmp.bio/wilayah/sumatera-barat
@@ -85,7 +118,7 @@ https://dmp.bio/wilayah/papua-tengah
 https://dmp.bio/wilayah/papua-pegunungan
 https://dmp.bio/wilayah/papua-barat-daya
 
-== PRIORITAS 4: 514 kabupaten/kota (cukup lewat sitemap) ==
+== PRIORITAS 6: 513 kabupaten/kota yang terindeks (cukup lewat sitemap) ==
 https://dmp.bio/wilayah/aceh/kabupaten-aceh-selatan
 https://dmp.bio/wilayah/aceh/kabupaten-aceh-tenggara
 https://dmp.bio/wilayah/aceh/kabupaten-aceh-timur
@@ -134,7 +167,6 @@ https://dmp.bio/wilayah/sumatera-utara/kabupaten-labuhanbatu-selatan
 https://dmp.bio/wilayah/sumatera-utara/kabupaten-labuhanbatu-utara
 https://dmp.bio/wilayah/sumatera-utara/kabupaten-nias-utara
 https://dmp.bio/wilayah/sumatera-utara/kabupaten-nias-barat
-https://dmp.bio/wilayah/sumatera-utara/kota-medan
 https://dmp.bio/wilayah/sumatera-utara/kota-pematangsiantar
 https://dmp.bio/wilayah/sumatera-utara/kota-sibolga
 https://dmp.bio/wilayah/sumatera-utara/kota-tanjungbalai

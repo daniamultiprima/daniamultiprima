@@ -7,8 +7,8 @@ import PixelIcon from "./PixelIcon";
 import CaseCard from "./CaseCard";
 import { BrowserMock, ChatStatic, DashboardMock, PhoneMock, QueueMock, SecurityMock } from "./Mockups";
 import { Reveal, RevealGroup, RevealItem, CountUp } from "./Motion";
-import { CERTIFICATIONS, CLIENTS, STATS } from "@/lib/content";
-import { SITE, breadcrumbLd, waLink } from "@/lib/site";
+import { CERTIFICATIONS, CLIENTS, STATS, TESTIMONIALS } from "@/lib/content";
+import { HARGA_MULAI, HARGA_MULAI_LABEL, SIMRS, SITE, breadcrumbLd, waLink } from "@/lib/site";
 
 export { default as CaseCard } from "./CaseCard";
 
@@ -219,7 +219,7 @@ const SHOWCASE = [
   { visual: "browser", icon: "web", title: "Website", text: "Company profile, toko online, dan portal instansi yang cepat dan mudah ditemukan di Google.", href: "/services/pembuatan-website" },
   { visual: "phone", icon: "mobile", title: "Aplikasi Android, iOS & web", text: "Absensi, kasir, layanan warga, sampai ERP. Dibuat sesuai cara kerja tim Anda.", href: "/services/pembuatan-aplikasi" },
   { visual: "chatStatic", icon: "bot", title: "Chatbot & solusi AI", text: "Asisten WhatsApp yang menjawab 24 jam memakai data resmi Anda sendiri.", href: "/services/konsultan-ai" },
-  { visual: "queue", icon: "hospital", title: "SIMRS & rekam medis", text: "Antrean, rekam medis elektronik, klaim BPJS, dan SATUSEHAT dalam satu sistem.", href: "/services/simrs" },
+  { visual: "queue", icon: "hospital", title: "SIMRS & rekam medis", text: "Antrean, rekam medis elektronik, klaim BPJS, dan SATUSEHAT dalam satu sistem.", href: SIMRS.url },
   { visual: "dashboard", icon: "gov", title: "Sistem pemerintahan", text: "Dashboard pimpinan, e-office, dan layanan publik sesuai arsitektur SPBE.", href: "/services/spbe-smart-city" },
   { visual: "security", icon: "shield", title: "Keamanan & infrastruktur", text: "Pengujian keamanan, server, jaringan, dan kepatuhan UU PDP.", href: "/services/keamanan-siber" },
 ];
@@ -277,6 +277,54 @@ export function CheckList({ items, cols = 2 }) {
     </ul>
   );
 }
+
+/* ---------- Testimoni (hanya tampil bila ada data asli di content.js) ---------- */
+
+export function Testimonials({ page, title = "Kata klien kami" }) {
+  const items = TESTIMONIALS.filter((t) => !t.pages?.length || t.pages.includes(page));
+  if (!items.length) return null;
+  return (
+    <Section tone="blue">
+      <SectionHead kicker="Testimoni" title={title} />
+      <RevealGroup className="swipe-m mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {items.map((t) => (
+          <RevealItem key={t.name + t.org} className="h-full">
+            <figure className="px-box px-drop flex h-full flex-col p-6 sm:p-7" style={{ "--bg": "#fff" }}>
+              <blockquote className="flex-1 text-[16px] leading-relaxed text-ink-700">“{t.quote}”</blockquote>
+              <figcaption className="mt-6 border-t-2 border-dashed border-line pt-4">
+                <span className="block font-bold text-ink">{t.name}</span>
+                <span className="block text-[14px] text-ink-500">
+                  {t.role}, {t.org}
+                </span>
+              </figcaption>
+            </figure>
+          </RevealItem>
+        ))}
+      </RevealGroup>
+    </Section>
+  );
+}
+
+/* ---------- Harga "mulai dari" (angka di lib/site.js) ---------- */
+
+export function PriceFrom() {
+  return (
+    <p className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[15px] text-ink-600">
+      <span className="bg-ink px-2.5 py-1 font-pixel text-[11px] uppercase tracking-wider text-white">Harga</span>
+      <span>
+        Mulai dari <strong className="text-ink">{HARGA_MULAI_LABEL}</strong>. Harga final mengikuti kebutuhan dan tertulis di proposal.
+      </span>
+    </p>
+  );
+}
+
+// Potongan schema Service: harga minimum dalam rupiah
+export const priceOffer = (url) => ({
+  "@type": "Offer",
+  url,
+  priceCurrency: "IDR",
+  priceSpecification: { "@type": "PriceSpecification", minPrice: HARGA_MULAI, priceCurrency: "IDR" },
+});
 
 /* ---------- FAQ & CTA ---------- */
 

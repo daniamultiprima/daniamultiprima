@@ -1,10 +1,12 @@
 // Seluruh konten situs di satu tempat, dipakai oleh halaman & structured data.
+import { SIMRS } from "./site";
 
 export const STATS = [
   { value: "2017", label: "Berdiri sejak" },
   { value: "35+", label: "Proyek selesai" },
   { value: "20+", label: "Klien instansi & bisnis" },
-  { value: "514", label: "Kabupaten/kota terjangkau" },
+  // Angka yang bisa dibuktikan (audit 21 Des 2026: klaim "514 kab/kota terjangkau" tidak sebanding dengan jumlah klien)
+  { value: "3", label: "Terdaftar resmi: E-Katalog, PSE & SATUSEHAT" },
 ];
 
 export const CERTIFICATIONS = [
@@ -43,9 +45,13 @@ export const SERVICES = [
   { id: "software", cat: "Pengembangan", icon: "code", title: "Software Custom", desc: "Sistem yang dibuat khusus mengikuti cara kerja tim Anda, bukan sebaliknya. Dari aplikasi kasir (POS) sampai ERP.", slug: "pembuatan-aplikasi" },
   { id: "mobile", cat: "Pengembangan", icon: "mobile", title: "Aplikasi Android & iOS", desc: "Aplikasi mobile yang cepat, ringan, dan mudah dipakai, untuk pelanggan maupun tim internal.", slug: "pembuatan-aplikasi" },
   { id: "web", cat: "Pengembangan", icon: "web", title: "Website Perusahaan", desc: "Website company profile, toko online, dan portal yang cepat dibuka, rapi di HP, dan mudah ditemukan di Google.", slug: "pembuatan-website" },
-  { id: "uiux", cat: "Pengembangan", icon: "layout", title: "Desain UI/UX", desc: "Tampilan yang enak dilihat dan alur yang tidak membingungkan, diuji dulu sebelum dibangun." },
+  { id: "uiux", cat: "Pengembangan", icon: "layout", title: "Desain UI/UX", desc: "Tampilan yang enak dilihat dan alur yang tidak membingungkan, diuji dulu sebelum dibangun.", slug: "desain-ui-ux" },
+  { id: "sisfo", cat: "Pengembangan", icon: "database", title: "Sistem Informasi", desc: "Sistem informasi untuk kantor, kampus, dan instansi: data, alur persetujuan, dan laporan dalam satu aplikasi.", slug: "pembuatan-sistem-informasi" },
+  { id: "toko", cat: "Pengembangan", icon: "store", title: "Toko Online", desc: "Toko online milik sendiri dengan katalog, pembayaran, ongkos kirim, dan stok yang tersinkron.", slug: "pembuatan-toko-online" },
+  { id: "lms", cat: "Pengembangan", icon: "school", title: "LMS & E-Learning", desc: "Kelas online, materi, kuis, dan ujian dalam satu platform untuk lembaga kursus, sekolah, dan kampus.", slug: "pembuatan-lms" },
   { id: "ai", cat: "AI & Data", icon: "sparkles", title: "Solusi AI", desc: "Chatbot, AI Agent, dan RAG yang menjawab pakai data Anda sendiri. Pelanggan dilayani 24 jam, tim lebih hemat waktu.", slug: "konsultan-ai" },
-  { id: "chatbot", cat: "AI & Data", icon: "bot", title: "Chatbot WhatsApp AI", desc: "Asisten AI di WhatsApp Business yang bisa menjawab pertanyaan, mencatat pesanan, dan meneruskan ke admin.", slug: "konsultan-ai" },
+  { id: "chatbot", cat: "AI & Data", icon: "bot", title: "Chatbot WhatsApp AI", desc: "Asisten AI di WhatsApp Business yang bisa menjawab pertanyaan, mencatat pesanan, dan meneruskan ke admin.", slug: "chatbot-whatsapp-ai" },
+  { id: "agent", cat: "AI & Data", icon: "zap", title: "AI Agent untuk Bisnis", desc: "AI yang menjalankan tugas berulang: merangkum dokumen, menyusun draf laporan, dan mengisi data ke sistem.", slug: "ai-agent" },
   { id: "dashboard", cat: "AI & Data", icon: "chart", title: "Dashboard & Analitik", desc: "Data dari berbagai sistem dirangkum dalam satu layar, supaya keputusan bisa diambil lebih cepat.", slug: "dashboard-analitik" },
   { id: "iot", cat: "AI & Data", icon: "iot", title: "Internet of Things", desc: "Sensor dan perangkat yang terhubung untuk memantau aset, gedung, kebun, atau pabrik secara real-time.", slug: "internet-of-things" },
   { id: "cctv", cat: "Infrastruktur", icon: "cctv", title: "CCTV Pintar", desc: "CCTV dengan pengenalan wajah dan analitik video untuk keamanan kantor, gedung, dan area publik.", slug: "pemasangan-cctv" },
@@ -54,13 +60,18 @@ export const SERVICES = [
   { id: "procurement", cat: "Infrastruktur", icon: "cart", title: "Pengadaan Perangkat IT", desc: "Laptop, server, videotron, dan lisensi software resmi bergaransi, bisa lewat E-Katalog." },
   { id: "migration", cat: "Infrastruktur", icon: "database", title: "Migrasi Sistem & Data", desc: "Pindah dari sistem lama ke yang baru tanpa kehilangan data dan dengan gangguan seminimal mungkin." },
   { id: "security", cat: "Keamanan", icon: "shield", title: "Keamanan Siber", desc: "Audit keamanan, hardening server, dan perlindungan dari ransomware untuk sistem Anda.", slug: "keamanan-siber" },
-  { id: "pentest", cat: "Keamanan", icon: "search", title: "Penetration Testing", desc: "Kami coba “bobol” aplikasi Anda secara etis untuk menemukan celah sebelum orang lain menemukannya.", slug: "keamanan-siber" },
+  { id: "pentest", cat: "Keamanan", icon: "search", title: "Penetration Testing", desc: "Kami coba “bobol” aplikasi Anda secara etis untuk menemukan celah sebelum orang lain menemukannya.", slug: "jasa-pentest" },
   { id: "pdp", cat: "Keamanan", icon: "lock", title: "Kepatuhan UU PDP", desc: "Pendampingan agar pengelolaan data pribadi di sistem Anda sesuai Undang-Undang Pelindungan Data Pribadi.", slug: "keamanan-siber" },
   { id: "integration", cat: "Enterprise", icon: "puzzle", title: "Integrasi Sistem & API", desc: "Menyambungkan aplikasi Anda dengan payment gateway, BPJS, SATUSEHAT, atau WhatsApp Business API.", slug: "integrasi-api" },
   { id: "erp", cat: "Enterprise", icon: "layers", title: "ERP & CRM", desc: "Keuangan, stok, penjualan, dan pelanggan dikelola dalam satu sistem yang saling terhubung.", slug: "erp-crm" },
-  { id: "simrs", cat: "Enterprise", icon: "hospital", title: "SIMRS & Rekam Medis", desc: "Sistem rumah sakit dan klinik dari pendaftaran sampai klaim BPJS, tersambung ke SATUSEHAT.", slug: "simrs" },
+  // SIMRS punya situs produk sendiri (simrs.dmp.bio)
+  { id: "simrs", cat: "Enterprise", icon: "hospital", title: "SIMRS & Rekam Medis", desc: "Sistem rumah sakit dan klinik dari pendaftaran sampai klaim BPJS, tersambung ke SATUSEHAT.", href: SIMRS.url },
   { id: "spbe", cat: "Enterprise", icon: "gov", title: "SPBE & Smart City", desc: "Aplikasi layanan publik, e-office, dan dashboard pimpinan daerah sesuai arsitektur SPBE.", slug: "spbe-smart-city" },
+  { id: "eoffice", cat: "Enterprise", icon: "mail", title: "E-Office (TNDE)", desc: "Surat masuk, surat keluar, dan disposisi elektronik tanpa kertas untuk instansi dan kampus.", slug: "aplikasi-e-office" },
+  { id: "presensi", cat: "Enterprise", icon: "pin", title: "E-Presensi ASN", desc: "Absensi pegawai berbasis lokasi GPS dan pengenalan wajah, lengkap dengan rekap untuk kepegawaian.", slug: "aplikasi-absensi-asn" },
+  { id: "ppdb", cat: "Enterprise", icon: "school", title: "PPDB / SPMB Online", desc: "Penerimaan murid baru se-kota/kabupaten dengan perhitungan jarak zonasi otomatis.", slug: "aplikasi-ppdb-spmb" },
   { id: "maintenance", cat: "Enterprise", icon: "wrench", title: "Maintenance & IT Support", desc: "Kontrak perawatan rutin dan bantuan teknis, supaya sistem tetap jalan tanpa drama.", slug: "it-support" },
+  { id: "maint-app", cat: "Pengembangan", icon: "gear", title: "Maintenance Website & Aplikasi", desc: "Perbaikan bug, pembaruan keamanan, dan pengembangan fitur untuk website dan aplikasi yang sudah berjalan.", slug: "maintenance-website-aplikasi" },
   { id: "training", cat: "Enterprise", icon: "training", title: "Pelatihan IT", desc: "Workshop teknologi yang praktis untuk tim perusahaan dan ASN, dari dasar sampai AI.", slug: "pelatihan-it" },
   { id: "seo", cat: "Pengembangan", icon: "target", title: "Optimasi SEO", desc: "Website Anda dibenahi dari sisi teknis dan konten supaya lebih mudah ditemukan calon klien di Google.", slug: "jasa-seo" },
   { id: "consulting", cat: "Enterprise", icon: "handshake", title: "Konsultasi IT", desc: "Bingung mulai dari mana? Kami bantu petakan kebutuhan, pilih teknologi, dan hitung anggaran yang masuk akal.", slug: "konsultan-it" },
@@ -74,7 +85,7 @@ export const SECTORS = [
     tagline: "SPBE & Smart City",
     desc: "Layanan publik yang lebih cepat dan transparan, dengan data yang bisa dipantau pimpinan setiap saat.",
     features: ["Dashboard eksekutif pimpinan daerah", "Aplikasi pengaduan & layanan warga", "E-Office / Tata Naskah Dinas Elektronik", "JDIH & arsip digital"],
-    slug: "spbe-smart-city",
+    href: "/services/spbe-smart-city",
   },
   {
     id: "health",
@@ -83,7 +94,8 @@ export const SECTORS = [
     tagline: "SIMRS & RME",
     desc: "Rumah sakit dan klinik yang lebih rapi: antrean online, rekam medis elektronik, sampai klaim BPJS.",
     features: ["SIMRS terintegrasi (bridging BPJS)", "Rekam Medis Elektronik (RME)", "Integrasi SATUSEHAT Kemenkes", "Nurse call berbasis IoT"],
-    slug: "simrs",
+    // Produk SIMRS DMP punya situs sendiri
+    href: SIMRS.url,
   },
   {
     id: "edu",
@@ -92,7 +104,7 @@ export const SECTORS = [
     tagline: "Kampus & Sekolah",
     desc: "Administrasi akademik yang lebih ringan, dari penerimaan siswa sampai remunerasi dosen.",
     features: ["Sistem Informasi Akademik (SIAKAD)", "Ujian online (CBT)", "PPDB / SPMB online", "Sistem remunerasi & angka kredit dosen"],
-    slug: "pembuatan-aplikasi",
+    href: "/services/pembuatan-sistem-informasi",
   },
   {
     id: "biz",
@@ -101,7 +113,7 @@ export const SECTORS = [
     tagline: "Otomasi Bisnis",
     desc: "Stok, keuangan, penjualan, dan SDM dalam satu sistem, ditambah AI yang membantu tim bekerja lebih cepat.",
     features: ["ERP & CRM custom", "Kasir (POS) multi-cabang", "Toko online & pembayaran", "HRIS & payroll"],
-    slug: "konsultan-it",
+    href: "/services/erp-crm",
   },
 ];
 
@@ -183,13 +195,42 @@ export const PROJECTS = [
 ];
 
 export const HOME_FAQ = [
-  { q: "Apakah DMP melayani klien di kota saya?", a: "Ya. Kami melayani 514 kabupaten/kota di 38 provinsi. Sebagian besar pekerjaan berjalan online lewat rapat video dan demo rutin, dan tim kami datang ke lokasi saat implementasi atau pelatihan bila dibutuhkan." },
+  { q: "Apakah DMP melayani klien di kota saya?", a: "Ya. Kantor pusat kami di Deli Serdang, Sumatera Utara, dan klien kami ada di beberapa provinsi, termasuk kementerian di Jakarta. Klien di Medan dan sekitarnya bisa bertemu langsung dengan tim kami. Untuk daerah lain, pekerjaan berjalan lewat rapat video dan demo rutin, dan tim kami datang ke lokasi saat implementasi atau pelatihan bila dibutuhkan." },
+  { q: "Apa bedanya software house dengan freelancer?", a: "Software house bekerja sebagai tim dengan kontrak resmi, dokumentasi, pengujian, dan dukungan jangka panjang. Kalau satu orang berhalangan, proyek tetap berjalan." },
   { q: "Berapa biaya membuat aplikasi atau website?", a: "Tergantung fitur dan skalanya. Website company profile tentu berbeda dengan SIMRS atau ERP. Setelah konsultasi gratis, Anda akan menerima proposal dengan rincian fitur, jadwal, dan biaya yang jelas." },
   { q: "Apakah instansi pemerintah bisa membeli lewat E-Katalog?", a: "Bisa. PT Dania Multi Prima terdaftar sebagai penyedia di E-Katalog LKPP (INAPROC), sehingga instansi dapat memesan layanan kami melalui jalur pengadaan resmi." },
   { q: "Bisakah AI seperti ChatGPT atau Gemini dipakai untuk bisnis saya?", a: "Bisa. Kami membangun chatbot dan AI Agent yang menjawab memakai data Anda sendiri (RAG), misalnya untuk layanan pelanggan di WhatsApp, pencarian dokumen internal, atau otomasi laporan." },
   { q: "Berapa lama proses pembuatannya?", a: "Website sederhana biasanya 2–4 minggu. Aplikasi atau sistem yang lebih kompleks umumnya 2–6 bulan, dikerjakan bertahap supaya bagian penting bisa dipakai lebih dulu." },
   { q: "Setelah sistem jadi, apakah ada dukungan?", a: "Ada. Kami menyediakan pelatihan pengguna, garansi perbaikan, dan kontrak maintenance agar sistem tetap aman dan berjalan lancar." },
+  { q: "Teknologi apa yang dipakai?", a: "Kami memilih teknologi sesuai kebutuhan, umumnya Next.js, React, Node.js, Laravel, Python, Go, PostgreSQL, dan MySQL." },
 ];
+
+// ── Bukti keahlian (E-E-A-T). Hanya diisi dengan data ASLI dan dengan izin yang bersangkutan. ──
+// Bagian yang memakai data ini otomatis tersembunyi selama datanya kosong, jadi tidak ada konten rekaan.
+
+// Testimoni klien bernama. Contoh isi:
+// { quote: "…", name: "Nama Lengkap", role: "Jabatan", org: "Nama instansi/perusahaan", project: "jare-ai", pages: ["/", "/jasa-pembuatan-website-medan"] }
+// pages: halaman tempat testimoni ditampilkan ("/" = beranda, "/services/…" = halaman layanan, "/jasa-…-medan" = halaman Medan).
+export const TESTIMONIALS = [];
+
+// Pendiri & tim inti untuk halaman Tentang. Contoh isi:
+// { name: "Nama Lengkap", role: "Direktur", photo: "/images/tim/nama.jpg", bio: "Pengalaman singkat…", sameAs: ["https://www.linkedin.com/in/…"] }
+export const TEAM = [{ name: "Gusfahmi Alghazali", role: "Direktur" }];
+
+// Data legalitas perusahaan. Isi yang masih null dengan nomor resmi.
+export const LEGAL = {
+  nib: "1408220014954", // Nomor Induk Berusaha (OSS)
+  pse: "021471.01/DJAI.PSE/12/2025",
+  satusehat: "https://satusehat.kemkes.go.id/platform/system-rme-list/1224",
+};
+
+// Penulis artikel (orang sungguhan). Kunci dipakai di field `author` artikel. Contoh:
+// "nama-penulis": { name: "Nama Lengkap", role: "Jabatan di DMP", bio: "Pengalaman singkat…", url: "https://www.linkedin.com/in/…" }
+export const AUTHORS = {
+  "gusfahmi-alghazali": { name: "Gusfahmi Alghazali", role: "Direktur", bio: "Direktur PT Dania Multi Prima.", url: null },
+};
+// Penulis bawaan untuk artikel yang tidak menyebut `author`
+export const DEFAULT_AUTHOR = "gusfahmi-alghazali";
 
 // Wilayah layanan untuk peta & teks (bukan halaman doorway per kota)
 export const REGIONS = [

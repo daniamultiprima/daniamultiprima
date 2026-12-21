@@ -4,12 +4,12 @@ import IndoMap from "@/ui/IndoMap";
 import CityFinder from "@/ui/CityFinder";
 import { Reveal } from "@/ui/Motion";
 import { CTA, PageHero, Section, SectionHead } from "@/ui/blocks";
-import { ISLANDS, NATIONAL_MAP, POPULAR, PROVINCES, TOTAL_KAB, mapPins, mapProvinces } from "@/lib/regions";
+import { ISLANDS, NATIONAL_MAP, POPULAR, PROVINCES, mapPins, mapProvinces } from "@/lib/regions";
 import { SITE, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Wilayah Layanan: 38 Provinsi & 514 Kabupaten/Kota",
-  description: "Jasa pembuatan website, aplikasi, dan konsultan IT untuk 38 provinsi dan 514 kabupaten/kota di Indonesia. Cari kota Anda dan lihat layanannya.",
+  title: "Wilayah Layanan di Seluruh Indonesia",
+  description: "Cari provinsi atau kabupaten/kota Anda untuk melihat layanan pembuatan website, aplikasi, dan konsultan IT PT Dania Multi Prima beserta contoh proyeknya.",
   path: "/wilayah",
 });
 
@@ -26,7 +26,7 @@ export default function WilayahPage() {
       <PageHero
         crumbs={[{ name: "Wilayah", href: "/wilayah" }]}
         title="Layanan IT di seluruh Indonesia"
-        lead={`Kami melayani ${TOTAL_KAB} kabupaten/kota di 38 provinsi lewat rapat online, demo rutin, dan kunjungan saat implementasi. Cari daerah Anda untuk melihat detailnya.`}
+        lead="Klien di Medan dan sekitarnya bisa bertemu langsung dengan tim kami. Daerah lain kami layani lewat rapat online, demo rutin, dan kunjungan saat implementasi. Cari daerah Anda untuk melihat detailnya."
       >
         <div className="mt-9 max-w-2xl">
           <CityFinder popular={POPULAR.slice(0, 8).map((k) => ({ label: k.nama, href: k.href }))} />
@@ -52,7 +52,6 @@ export default function WilayahPage() {
                   <div key={p.slug} className="px-box p-5">
                     <Link href={`/wilayah/${p.slug}`} className="flex items-baseline justify-between gap-3 hover:text-brand-700">
                       <h3 className="text-[18px] font-bold text-ink">{p.nama}</h3>
-                      <span className="shrink-0 font-pixel text-[11px] text-ink-500">{p.kabs.length} KAB/KOTA</span>
                     </Link>
                     <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[13px]">
                       {p.kabs.map((k) => (

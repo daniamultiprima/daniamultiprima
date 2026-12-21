@@ -8,8 +8,8 @@ import { CaseGrid, CTA, CtaButtons, FAQ, PageHero, RelatedPosts, Section, Sectio
 import { POSTS } from "../../artikel/posts";
 import { ISLAND_INTRO } from "../region-copy";
 import { PROJECTS } from "@/lib/content";
-import { SERVICE_PAGES } from "@/lib/service-pages";
-import { PROVINCES, TZ_NOTE, fmtNum, getProvince } from "@/lib/regions";
+import { LAYANAN_TEKNIS, LAYANAN_UTAMA } from "@/lib/service-pages";
+import { PROVINCES, getProvince } from "@/lib/regions";
 import { SITE, faqLd, pageMeta } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }) {
   const long = `Jasa Pembuatan Website & Konsultan IT ${p.nama}`;
   return pageMeta({
     title: long.length > 54 ? `Jasa Pembuatan Website ${p.nama}` : long,
-    description: `Jasa pembuatan website, aplikasi, chatbot AI, dan konsultan IT untuk ${p.kabs.length} kabupaten/kota di ${p.nama}. Konsultasi gratis.`,
+    description: `Jasa pembuatan website, aplikasi, chatbot AI, dan konsultan IT untuk instansi, sekolah, rumah sakit, dan bisnis di ${p.nama}. Konsultasi gratis.`,
     path: `/wilayah/${p.slug}`,
   });
 }
@@ -37,12 +37,10 @@ export default async function ProvincePage({ params }) {
 
   const projects = p.projects.length ? p.projects : PROJECTS.filter((x) => ["jare-ai", "telkom-pm", "simrs-amri"].includes(x.id));
   const neighbors = PROVINCES.filter((x) => x.pulau === p.pulau && x.slug !== p.slug);
-  const biggest = [...p.kabs].sort((a, b) => b.penduduk - a.penduduk).slice(0, 3);
 
   const faqs = [
-    { q: `Apakah DMP melayani seluruh kabupaten/kota di ${p.nama}?`, a: `Ya, termasuk ${p.kabs.length} kabupaten/kota di ${p.nama}. Sebagian besar pekerjaan berjalan online, dan tim kami datang ke lokasi saat implementasi atau pelatihan.` },
+    { q: `Apakah DMP melayani seluruh kabupaten/kota di ${p.nama}?`, a: `Ya. Sebagian besar pekerjaan berjalan online, dan tim kami datang ke lokasi saat implementasi atau pelatihan.` },
     { q: `Apakah pemerintah daerah di ${p.nama} bisa memesan lewat E-Katalog?`, a: "Bisa. PT Dania Multi Prima terdaftar sebagai penyedia di E-Katalog LKPP (INAPROC), sehingga pengadaan bisa melalui jalur resmi." },
-    { q: "Bagaimana jadwal rapat dengan perbedaan zona waktu?", a: TZ_NOTE[p.tz] },
     { q: "Berapa biaya pembuatan website atau aplikasi?", a: "Tergantung fitur dan skalanya. Setelah konsultasi gratis, Anda menerima proposal tertulis berisi rincian fitur, jadwal, dan biaya." },
   ];
 
@@ -61,9 +59,9 @@ export default async function ProvincePage({ params }) {
       <JsonLd data={[ld, faqLd(faqs)]} />
       <PageHero
         crumbs={[{ name: "Wilayah", href: "/wilayah" }, { name: p.nama, href: `/wilayah/${p.slug}` }]}
-        kicker={`${p.pulau} · ${p.kabs.length} kabupaten/kota`}
+        kicker={p.pulau}
         title={`Jasa pembuatan website, aplikasi & konsultan IT di ${p.nama}`}
-        lead={`Untuk pemerintah daerah, rumah sakit, sekolah, dan pelaku usaha di ${p.kabs.length} kabupaten/kota ${p.nama}, dari ${biggest.map((k) => k.nama).join(", ")} sampai daerah terjauh.`}
+        lead={`Untuk pemerintah daerah, rumah sakit, sekolah, dan pelaku usaha di ${p.nama}. Konsultasi gratis, dikerjakan bertahap, dan didampingi sampai sistemnya dipakai.`}
         visual={
           <div className="px-box px-drop">
             <div className="bg-ink px-3 py-2 font-pixel text-[11px] uppercase tracking-wider text-white">peta {p.nama} — klik daerah</div>
@@ -77,37 +75,15 @@ export default async function ProvincePage({ params }) {
       </PageHero>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-12">
-          <Reveal className="space-y-5 text-[17px] leading-relaxed text-ink-600 lg:col-span-7">
-            <h2 className="t-h2">Bekerja dengan klien di {p.nama}</h2>
-            <p>{ISLAND_INTRO[p.pulau]}</p>
-            <p>
-              {p.nama} berpenduduk sekitar {fmtNum(p.penduduk)} jiwa dengan luas {fmtNum(p.luas)} km², terbagi atas {p.nKab} kabupaten dan {p.nKota} kota. Ibu
-              kotanya {p.ibukota}. Setiap daerah punya kebutuhan berbeda, jadi kami selalu mulai dari obrolan untuk memahami kondisi setempat.
-            </p>
-          </Reveal>
-          <Reveal delay={0.1} className="lg:col-span-5">
-            <dl className="px-box grid grid-cols-2">
-              {[
-                ["Ibu kota", p.ibukota],
-                ["Zona waktu", p.tz],
-                ["Penduduk", fmtNum(p.penduduk)],
-                ["Luas (km²)", fmtNum(p.luas)],
-                ["Kabupaten", p.nKab],
-                ["Kota", p.nKota],
-              ].map(([k, v], i) => (
-                <div key={k} className={`p-4 ${i % 2 === 0 ? "border-r-2" : ""} ${i < 4 ? "border-b-2" : ""} border-line`}>
-                  <dt className="text-[13px] text-ink-500">{k}</dt>
-                  <dd className="mt-1 font-pixel text-[18px] leading-tight text-ink sm:text-[22px]">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-        </div>
+        <Reveal className="max-w-3xl space-y-5 text-[17px] leading-relaxed text-ink-600">
+          <h2 className="t-h2">Bekerja dengan klien di {p.nama}</h2>
+          <p>{ISLAND_INTRO[p.pulau]}</p>
+          <p>Setiap daerah punya kebutuhan berbeda, jadi kami selalu mulai dari obrolan untuk memahami kondisi setempat.</p>
+        </Reveal>
       </Section>
 
       <Section tone="white">
-        <SectionHead kicker="Cakupan" title={`${p.kabs.length} kabupaten & kota di ${p.nama}`} lead="Pilih daerah Anda untuk melihat layanan, data wilayah, dan daerah terdekat." />
+        <SectionHead kicker="Cakupan" title={`Kabupaten & kota di ${p.nama}`} lead="Pilih daerah Anda untuk melihat layanan, contoh proyek, dan daerah terdekat." />
         <RevealGroup className="mt-10 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {[...p.kabs]
             .sort((a, b) => (a.tipe === b.tipe ? a.nama.localeCompare(b.nama) : a.tipe === "Kota" ? -1 : 1))
@@ -116,7 +92,7 @@ export default async function ProvincePage({ params }) {
                 <Link href={k.href} className="px-box px-lift group flex items-center justify-between gap-3 px-4 py-3 sm:p-4">
                   <span>
                     <span className="block font-bold text-ink group-hover:text-brand-700">{k.label}</span>
-                    <span className="block text-[13px] text-ink-500">{fmtNum(k.penduduk)} jiwa</span>
+                    {k.projects.length > 0 && <span className="block text-[13px] text-ink-500">{k.projects.length} proyek DMP</span>}
                   </span>
                   <PixelIcon name="arrow" size={24} className="shrink-0 text-ink-400 group-hover:text-brand-700" />
                 </Link>
@@ -128,7 +104,7 @@ export default async function ProvincePage({ params }) {
       <Section dots>
         <SectionHead kicker="Layanan" title={`Yang bisa kami bantu di ${p.nama}`} />
         <RevealGroup className="mt-10 grid gap-4 sm:mt-12 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {SERVICE_PAGES.map((s) => (
+          {[...LAYANAN_UTAMA, ...LAYANAN_TEKNIS].map((s) => (
             <RevealItem key={s.slug} className="h-full">
               <Link href={`/services/${s.slug}`} className="px-box px-lift group flex h-full gap-4 p-5">
                 <span className="grid h-11 w-11 shrink-0 place-items-center bg-ink text-white group-hover:bg-brand-600">

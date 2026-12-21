@@ -20,7 +20,8 @@ const BOT = [
 
 export default function robots() {
   return {
-    rules: [{ userAgent: "*", allow: "/" }, ...BOT.map((userAgent) => ({ userAgent, allow: "/" }))],
+    // /cdn-cgi/ = URL internal Cloudflare (mis. email-protection) yang muncul sebagai 404 di Search Console
+    rules: [{ userAgent: "*", allow: "/", disallow: "/cdn-cgi/" }, ...BOT.map((userAgent) => ({ userAgent, allow: "/", disallow: "/cdn-cgi/" }))],
     sitemap: `${SITE.url}/sitemap.xml`,
     host: SITE.url,
   };

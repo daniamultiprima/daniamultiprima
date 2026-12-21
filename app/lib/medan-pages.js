@@ -1,5 +1,11 @@
+import { HARGA_MULAI_LABEL } from "./site";
+
 // Halaman lokal Medan. Masing-masing menargetkan satu kelompok kata kunci
 // dan punya isi sendiri (jenis pekerjaan, contoh proyek, FAQ lokal).
+// Pembagian keyword (audit SEO 21 Des 2026): "software house medan" & nama merek → beranda;
+// jasa website / aplikasi / konsultan IT / SEO / CCTV Medan → halamannya masing-masing di bawah ini.
+// Kantor pusat ada di Jl. Medan–Binjai Km 14,5, Diski, Sunggal, Deli Serdang (bukan di Kota Medan),
+// jadi teks memakai "Medan dan sekitarnya" untuk area layanan, bukan "kantor kami di Medan".
 
 export const MEDAN_KECAMATAN = [
   "Medan Amplas", "Medan Area", "Medan Barat", "Medan Baru", "Medan Belawan", "Medan Deli", "Medan Denai",
@@ -13,16 +19,17 @@ export const MEDAN_SEKITAR = ["Binjai", "Deli Serdang", "Langkat", "Serdang Beda
 export const MEDAN_PAGES = [
   {
     slug: "jasa-pembuatan-website-medan",
+    hargaMulai: true,
     short: "Pembuatan Website",
     visual: "browser",
     metaTitle: "Jasa Pembuatan Website Medan: Company Profile & Toko Online",
     metaDescription:
-      "Jasa pembuatan website di Medan: company profile, toko online, sekolah, dan instansi yang cepat dan siap SEO. Kantor di Medan, konsultasi gratis.",
+      "Jasa pembuatan website di Medan: company profile, toko online, sekolah, dan instansi yang cepat dan siap SEO. Bisa bertemu langsung, konsultasi gratis.",
     h1: "Jasa Pembuatan Website di Medan",
-    lead: "Website yang cepat dibuka di HP, rapi, dan mudah ditemukan di Google. Dikerjakan tim yang kantornya memang di Medan, jadi Anda bisa datang dan bertemu langsung.",
+    lead: "Website yang cepat dibuka di HP, rapi, dan mudah ditemukan di Google. Dikerjakan tim yang berkantor di Jalan Medan–Binjai, jadi rapat tatap muka di Medan dan sekitarnya mudah diatur.",
     intro: [
       "Bagi banyak orang, website adalah tempat pertama mereka menilai sebuah usaha atau instansi. Website yang lambat, berantakan di HP, atau tidak muncul di Google membuat calon pelanggan pindah ke tempat lain.",
-      "PT Dania Multi Prima membuat website untuk perusahaan, sekolah, DPRD, toko online, sampai brand yang menjual ke luar negeri. Kantor kami di Jalan Medan–Binjai, jadi klien di Medan dan sekitarnya bisa rapat tatap muka, sementara klien di kota lain kami layani secara online.",
+      "PT Dania Multi Prima membuat website untuk perusahaan, sekolah, DPRD, toko online, sampai brand yang menjual ke luar negeri. Kantor pusat kami di Jalan Medan–Binjai Km 14,5 (Diski, Sunggal, Deli Serdang), jadi klien di Medan dan sekitarnya bisa rapat tatap muka, sementara klien di kota lain kami layani secara online.",
     ],
     types: [
       { t: "Website company profile", d: "Profil perusahaan, layanan, portofolio, dan kontak. Cocok untuk perusahaan, kontraktor, klinik, dan kantor jasa." },
@@ -57,9 +64,9 @@ export const MEDAN_PAGES = [
     ],
     projects: ["dds-web", "dprd-portal", "smp-web", "amber-ecom", "lagizha"],
     faqs: [
-      { q: "Berapa biaya pembuatan website di Medan?", a: "Tergantung jenis dan fiturnya. Website company profile sederhana tentu jauh lebih murah dibanding toko online atau portal instansi. Kirim kebutuhan Anda lewat WhatsApp, kami balas dengan rincian biaya dan jadwal." },
+      { q: "Berapa biaya pembuatan website di Medan?", a: `Mulai dari ${HARGA_MULAI_LABEL} untuk website company profile sederhana. Toko online dan portal instansi lebih tinggi karena fiturnya lebih banyak. Kirim kebutuhan Anda lewat WhatsApp, kami balas dengan rincian biaya dan jadwal.` },
       { q: "Berapa lama website selesai dibuat?", a: "Website company profile umumnya selesai dalam 2–4 minggu setelah materi lengkap. Toko online dan website custom biasanya 4–8 minggu." },
-      { q: "Apakah bisa bertemu langsung di Medan?", a: "Bisa. Kantor kami di Jl. Medan-Binjai, Km 14.5, Diski, Sunggal. Silakan buat janji lewat WhatsApp agar tim yang tepat bisa menemui Anda." },
+      { q: "Apakah bisa bertemu langsung di Medan?", a: "Bisa. Untuk klien di Medan dan sekitarnya, tim kami datang ke kantor Anda untuk rapat, presentasi desain, dan pelatihan. Buat janji lewat WhatsApp agar tim yang tepat bisa menemui Anda." },
       { q: "Apakah website saya pasti muncul di halaman 1 Google?", a: "Tidak ada pihak yang bisa menjamin posisi di Google. Yang kami pastikan adalah fondasi teknis SEO yang benar dan konten yang disusun untuk kata kunci bisnis Anda. Untuk persaingan ketat, kami juga menyediakan layanan optimasi SEO lanjutan." },
       { q: "Apakah saya bisa mengubah isi website sendiri?", a: "Bisa. Kami sediakan panel admin dan pelatihan singkat agar Anda bisa memperbarui berita, produk, atau foto tanpa harus menghubungi developer." },
       { q: "Website lama saya lambat, apakah bisa diperbaiki?", a: "Bisa. Kami audit dulu penyebabnya, lalu sarankan apakah cukup dioptimasi atau lebih hemat dibangun ulang." },
@@ -67,6 +74,7 @@ export const MEDAN_PAGES = [
   },
   {
     slug: "jasa-pembuatan-aplikasi-medan",
+    hargaMulai: true,
     short: "Pembuatan Aplikasi",
     visual: "phone",
     metaTitle: "Jasa Pembuatan Aplikasi Medan: Android, iOS & Web Custom",
@@ -76,7 +84,7 @@ export const MEDAN_PAGES = [
     lead: "Aplikasi Android, iOS, dan web yang dibuat mengikuti cara kerja tim Anda. Dari absensi pegawai sampai sistem kasir multi-cabang.",
     intro: [
       "Aplikasi yang bagus bukan yang fiturnya paling banyak, tapi yang dipakai setiap hari tanpa membuat orang bingung. Karena itu kami selalu mulai dari proses kerja Anda, baru memilih teknologinya.",
-      "Tim kami di Medan sudah membuat aplikasi absensi ASN berbasis wajah dan GPS untuk Pemko Binjai, aplikasi pengaduan warga, sistem kasir kafe, hingga sistem penilaian dosen di Universitas Sumatera Utara.",
+      "Tim kami sudah membuat aplikasi absensi pegawai berbasis wajah dan GPS untuk Pemko Binjai, aplikasi pengaduan warga, sistem kasir kafe, hingga sistem penilaian dosen di Universitas Sumatera Utara.",
     ],
     types: [
       { t: "Aplikasi Android & iOS", d: "Untuk pelanggan, petugas lapangan, atau warga. Bisa dipublikasikan ke Play Store dan App Store." },
@@ -111,7 +119,7 @@ export const MEDAN_PAGES = [
     ],
     projects: ["absensi-binjai", "emas-binjai", "kian-pos", "usu-pak", "ajthinklab"],
     faqs: [
-      { q: "Berapa biaya membuat aplikasi di Medan?", a: "Biaya ditentukan oleh platform, jumlah fitur, dan integrasi. Setelah konsultasi gratis, Anda akan menerima proposal dengan rincian biaya per tahap." },
+      { q: "Berapa biaya membuat aplikasi di Medan?", a: `Mulai dari ${HARGA_MULAI_LABEL}. Biaya akhirnya ditentukan oleh platform, jumlah fitur, dan integrasi. Setelah konsultasi gratis, Anda akan menerima proposal dengan rincian biaya per tahap.` },
       { q: "Berapa lama membuat aplikasi?", a: "Aplikasi sederhana bisa selesai sekitar 1–2 bulan. Sistem yang lebih besar seperti ERP atau SIMRS biasanya 3–6 bulan, dikerjakan bertahap." },
       { q: "Apakah source code menjadi milik kami?", a: "Untuk proyek custom, source code diserahkan kepada klien sesuai kesepakatan di kontrak." },
       { q: "Apakah aplikasi bisa dipakai tanpa internet?", a: "Bisa untuk fitur tertentu, misalnya pencatatan di lapangan. Data akan tersinkron otomatis saat perangkat kembali online." },
@@ -119,57 +127,8 @@ export const MEDAN_PAGES = [
     ],
   },
   {
-    slug: "software-house-medan",
-    short: "Software House",
-    visual: "dashboard",
-    metaTitle: "Software House Medan Sejak 2017: Aplikasi & Sistem Custom",
-    metaDescription:
-      "Software house di Medan sejak 2017. Membangun sistem untuk kementerian, pemda, rumah sakit, kampus, dan perusahaan. Terdaftar di E-Katalog LKPP.",
-    h1: "Software House di Medan, Sejak 2017",
-    lead: "Tim pengembang dari Medan yang membangun sistem untuk kementerian, pemerintah daerah, rumah sakit, kampus, dan perusahaan di seluruh Indonesia.",
-    intro: [
-      "Software house adalah perusahaan yang merancang dan membangun perangkat lunak sesuai pesanan. Bedanya dengan membeli aplikasi jadi: sistemnya mengikuti proses kerja Anda, dan bisa terus dikembangkan.",
-      "Sejak 2017, PT Dania Multi Prima mengerjakan lebih dari 35 proyek. Beberapa di antaranya chatbot AI layanan publik untuk Kementerian Komunikasi & Digital, SIMRS untuk RSUD Drs. H. Amri Tambunan, dan dashboard keuangan daerah untuk Pemkab Serdang Bedagai.",
-    ],
-    types: [
-      { t: "Sistem pemerintahan", d: "Dashboard pimpinan, e-office, aplikasi layanan publik, dan PPDB online sesuai arsitektur SPBE." },
-      { t: "Sistem rumah sakit", d: "SIMRS, rekam medis elektronik, bridging BPJS, dan integrasi SATUSEHAT." },
-      { t: "Sistem kampus & sekolah", d: "SIAKAD, ujian online, surat-menyurat digital, dan penilaian kinerja dosen." },
-      { t: "Sistem bisnis", d: "ERP, CRM, kasir, toko online, dan dashboard manajemen." },
-      { t: "Solusi AI", d: "Chatbot WhatsApp, AI yang membaca dokumen internal, dan otomasi laporan." },
-      { t: "Integrasi sistem", d: "Menyambungkan aplikasi lama dan baru lewat API agar data tidak diinput dua kali." },
-    ],
-    included: [
-      "Tim lengkap: analis, desainer, programmer, dan penguji",
-      "Manajemen proyek dengan laporan progres rutin",
-      "Kode yang terdokumentasi dan mudah dirawat",
-      "Pengujian keamanan sebelum rilis",
-      "Bisa dipasang di server Anda atau di cloud",
-      "Pengadaan melalui E-Katalog LKPP untuk instansi",
-    ],
-    steps: [
-      { t: "Konsultasi", d: "Diskusi kebutuhan dan batasan anggaran.", time: "gratis" },
-      { t: "Proposal", d: "Ruang lingkup, jadwal, dan biaya tertulis jelas.", time: "3–7 hari" },
-      { t: "Pengerjaan", d: "Dikerjakan per tahap dengan demo rutin.", time: "sesuai proyek" },
-      { t: "Serah terima", d: "Pelatihan, dokumentasi, dan masa garansi.", time: "termasuk" },
-    ],
-    priceFactors: [
-      "Ruang lingkup fitur dan jumlah modul",
-      "Integrasi dengan sistem pihak lain",
-      "Kebutuhan keamanan dan audit",
-      "Tempat pemasangan: server sendiri atau cloud",
-      "Durasi dukungan dan perawatan",
-    ],
-    projects: ["jare-ai", "simrs-amri", "dashboard-sergai", "telkom-pm", "usu-pak"],
-    faqs: [
-      { q: "Apa bedanya software house dengan freelancer?", a: "Software house bekerja sebagai tim dengan kontrak resmi, dokumentasi, pengujian, dan dukungan jangka panjang. Kalau satu orang berhalangan, proyek tetap berjalan." },
-      { q: "Apakah DMP bisa ikut tender atau E-Katalog?", a: "Bisa. PT Dania Multi Prima terdaftar sebagai penyedia di E-Katalog LKPP (INAPROC) dan sebagai PSE di Komdigi." },
-      { q: "Apakah hanya melayani klien di Medan?", a: "Tidak. Kantor kami di Medan, tapi klien kami tersebar di berbagai daerah. Sebagian besar pekerjaan bisa dilakukan jarak jauh." },
-      { q: "Teknologi apa yang dipakai?", a: "Kami memilih teknologi sesuai kebutuhan, umumnya Next.js, React, Node.js, Laravel, Python, Go, PostgreSQL, dan MySQL." },
-    ],
-  },
-  {
     slug: "konsultan-it-medan",
+    hargaMulai: true,
     short: "Konsultan IT",
     visual: "chat",
     metaTitle: "Konsultan IT Medan: Perencanaan Sistem, AI & Keamanan Siber",
@@ -212,9 +171,117 @@ export const MEDAN_PAGES = [
     projects: ["jare-ai", "dashboard-sergai", "simrs-amri"],
     faqs: [
       { q: "Kapan perusahaan perlu konsultan IT?", a: "Saat akan membeli atau membangun sistem baru, saat sistem lama sering bermasalah, setelah mengalami insiden keamanan, atau saat harus memenuhi aturan seperti UU PDP dan SPBE." },
+      { q: "Berapa biaya konsultan IT?", a: `Sesi konsultasi pertama gratis. Pekerjaan konsultasi berikutnya mulai dari ${HARGA_MULAI_LABEL}, tergantung ruang lingkupnya, misalnya audit, roadmap, atau pendampingan pengadaan. Rinciannya tertulis di proposal.` },
       { q: "Apakah konsultasi pertama benar-benar gratis?", a: "Ya. Sesi pertama gratis dan tanpa kewajiban. Kami jelaskan gambaran solusi dan perkiraan biayanya." },
       { q: "Apakah DMP juga melayani konsultasi AI?", a: "Ya. Kami membantu menentukan di mana AI benar-benar berguna, misalnya chatbot WhatsApp atau pencarian dokumen internal, dan menerapkannya dengan aman." },
       { q: "Apakah bisa datang ke kantor kami?", a: "Bisa, untuk wilayah Medan dan sekitarnya. Untuk kota lain, kunjungan bisa diatur saat audit atau implementasi." },
+    ],
+  },
+  {
+    slug: "jasa-seo-medan",
+    hargaMulai: true,
+    short: "Jasa SEO",
+    visual: "browser",
+    metaTitle: "Jasa SEO Medan: Optimasi Website & Google Business Profile",
+    metaDescription:
+      "Jasa SEO di Medan untuk website perusahaan dan instansi: audit teknis, kecepatan, konten berbasis kata kunci, dan Google Business Profile. Konsultasi gratis.",
+    h1: "Jasa SEO di Medan",
+    lead: "Kami benahi teknis website, isi halaman, dan profil Google Business Anda supaya muncul saat calon pelanggan di Medan mencari layanan Anda.",
+    intro: [
+      "Banyak usaha di Medan sudah punya website, tapi tidak muncul saat orang mencari layanannya di Google. Penyebabnya jarang hanya satu: halaman belum terindeks, judul tidak memakai kata yang dicari orang, website lambat dibuka di HP, atau profil Google Business belum lengkap.",
+      "Kami mulai dari audit, lalu mengerjakan perbaikannya dan melaporkan perkembangan setiap bulan dengan angka dari Google Search Console yang bisa Anda cek sendiri. Untuk pencarian lokal seperti “… di Medan”, kami juga membantu merapikan Google Business Profile: kategori, area layanan, daftar layanan, foto, dan cara meminta ulasan dari pelanggan.",
+    ],
+    types: [
+      { t: "Audit SEO teknis", d: "Halaman yang belum terindeks, tautan rusak, halaman ganda, dan struktur yang membingungkan mesin pencari." },
+      { t: "Kecepatan & Core Web Vitals", d: "Website dipercepat agar nyaman dibuka di HP, sesuai ukuran yang dipakai Google." },
+      { t: "Riset kata kunci & konten", d: "Halaman disusun dari apa yang benar-benar dicari calon pelanggan Anda di Medan." },
+      { t: "SEO lokal & Google Business Profile", d: "Kategori, area layanan, layanan, dan foto dirapikan agar lebih mudah muncul di Google Maps." },
+      { t: "Data terstruktur (schema)", d: "Membantu Google memahami info bisnis, layanan, dan tanya jawab di website Anda." },
+      { t: "Laporan bulanan", d: "Klik, tayangan, dan posisi kata kunci dari Search Console, dijelaskan dengan bahasa sederhana." },
+    ],
+    included: [
+      "Audit awal dan daftar prioritas perbaikan",
+      "Perbaikan judul, deskripsi, dan struktur halaman",
+      "Pemasangan dan verifikasi Google Search Console",
+      "Pengecekan sitemap dan halaman yang belum terindeks",
+      "Saran konten berdasarkan kata kunci",
+      "Perapian Google Business Profile",
+      "Laporan perkembangan bulanan",
+    ],
+    steps: [
+      { t: "Audit", d: "Kami cek kondisi teknis website, kata kunci, dan profil Google Business Anda.", time: "awal" },
+      { t: "Rencana", d: "Daftar perbaikan diurutkan dari yang paling berdampak.", time: "tertulis" },
+      { t: "Perbaikan", d: "Teknis, konten, dan profil bisnis dikerjakan bertahap.", time: "bertahap" },
+      { t: "Laporan", d: "Perkembangan klik dan posisi kata kunci dibahas bersama Anda.", time: "bulanan" },
+    ],
+    priceFactors: [
+      "Jumlah halaman website dan kondisi teknisnya saat ini",
+      "Ketatnya persaingan kata kunci yang dituju",
+      "Siapa yang menulis konten tambahan",
+      "Apakah platform website bisa kami ubah langsung",
+      "Durasi pendampingan bulanan",
+    ],
+    projects: ["dds-web", "dprd-portal"],
+    faqs: [
+      { q: "Apakah dijamin halaman 1 Google?", a: "Tidak ada pihak yang bisa menjamin posisi di Google. Yang kami janjikan adalah pekerjaan yang jelas dan terukur, dengan laporan yang bisa Anda cek sendiri di Search Console." },
+      { q: "Berapa biaya jasa SEO di Medan?", a: `Mulai dari ${HARGA_MULAI_LABEL}. Biayanya tergantung kondisi website, jumlah halaman yang dioptimasi, dan ketatnya persaingan kata kunci. Rinciannya tertulis di proposal setelah audit awal.` },
+      { q: "Berapa lama hasil SEO terlihat?", a: "Perbaikan teknis bisa terasa dalam hitungan minggu setelah Google merayapi ulang halaman. Untuk kata kunci yang persaingannya ketat, dibutuhkan konten tambahan dan waktu beberapa bulan." },
+      { q: "Apakah termasuk Google Maps?", a: "Ya. Kami membantu merapikan Google Business Profile agar data bisnis Anda lengkap dan konsisten. Posisi di Google Maps juga dipengaruhi jarak pencari ke lokasi bisnis dan ulasan pelanggan, jadi kami bantu menyiapkan cara meminta ulasan secara rutin." },
+      { q: "Apakah bisa untuk website buatan vendor lain?", a: "Bisa, selama kami mendapat akses untuk mengubah isi dan pengaturan website tersebut." },
+      { q: "Apakah bisa bertemu langsung di Medan?", a: "Bisa. Untuk klien di Medan dan sekitarnya, hasil audit dan laporan bulanan bisa dibahas tatap muka di kantor Anda." },
+    ],
+  },
+  {
+    slug: "jasa-pemasangan-cctv-medan",
+    hargaMulai: true,
+    short: "Pemasangan CCTV",
+    visual: "security",
+    metaTitle: "Jasa Pemasangan CCTV Medan: Kantor, Gudang & Instansi",
+    metaDescription:
+      "Jasa pemasangan CCTV di Medan dan sekitarnya untuk kantor, sekolah, gudang, dan instansi: survei titik kamera, pantau dari HP, dan rekaman yang aman.",
+    h1: "Jasa Pemasangan CCTV di Medan",
+    lead: "Survei langsung ke lokasi Anda di Medan dan sekitarnya, kamera dipasang di titik yang tepat, dan rekaman bisa dipantau dari HP dengan aman.",
+    intro: [
+      "Banyak CCTV terpasang tapi tidak berguna saat dibutuhkan: rekamannya sudah tertimpa, sudut kameranya salah, atau tidak ada yang tahu kata sandinya. Karena itu pemasangan kami selalu dimulai dengan survei ke lokasi untuk menentukan area yang benar-benar perlu diawasi.",
+      "Tim kami melayani pemasangan di Medan, Deli Serdang, Binjai, dan sekitarnya. Kamera dan jaringannya dipisah dari jaringan kantor agar tidak menjadi pintu masuk peretas. Bila dibutuhkan, CCTV bisa dilengkapi analitik video seperti penghitung orang, deteksi kendaraan, atau pengenalan wajah untuk keamanan gedung.",
+    ],
+    types: [
+      { t: "CCTV kantor & ruko", d: "Pintu masuk, kasir, dan ruang penting terpantau, bisa dilihat pemilik dari HP." },
+      { t: "CCTV gudang & pabrik", d: "Area bongkar muat dan stok diawasi, dengan penyimpanan rekaman yang cukup panjang." },
+      { t: "CCTV sekolah & kampus", d: "Gerbang, koridor, dan area umum terpantau tanpa mengganggu ruang privat." },
+      { t: "CCTV instansi & area publik", d: "Puluhan titik kamera dengan hak akses berbeda untuk tiap petugas." },
+      { t: "CCTV pintar (analitik video)", d: "Peringatan otomatis untuk area terlarang, hitung orang, atau deteksi kendaraan." },
+      { t: "Perawatan & perbaikan CCTV", d: "Pengecekan kamera, harddisk, dan rekaman secara berkala, termasuk CCTV yang sudah ada." },
+    ],
+    included: [
+      "Survei titik kamera di lokasi",
+      "Kamera IP dan perekam (NVR) sesuai kebutuhan",
+      "Penarikan kabel dan instalasi yang rapi",
+      "Akses pantau dari HP dengan akun yang bisa dibatasi",
+      "Penggantian kata sandi bawaan pabrik",
+      "Pengaturan lama penyimpanan rekaman",
+      "Pelatihan singkat cara melihat dan mengunduh rekaman",
+    ],
+    steps: [
+      { t: "Survei", d: "Tim kami datang untuk melihat area yang perlu diawasi dan jalur kabelnya.", time: "di lokasi" },
+      { t: "Penawaran", d: "Jumlah kamera, spesifikasi, dan biaya dijelaskan tertulis.", time: "tertulis" },
+      { t: "Pemasangan", d: "Kamera, kabel, dan perekam dipasang lalu diuji siang dan malam.", time: "terjadwal" },
+      { t: "Serah terima", d: "Akses HP diatur dan tim Anda dilatih memakai rekaman.", time: "termasuk" },
+    ],
+    priceFactors: [
+      "Jumlah dan jenis kamera",
+      "Resolusi dan lama penyimpanan rekaman",
+      "Panjang jalur kabel dan kondisi gedung",
+      "Fitur tambahan seperti analitik video atau pengenalan wajah",
+      "Kontrak perawatan berkala",
+    ],
+    projects: [],
+    faqs: [
+      { q: "Berapa biaya pemasangan CCTV di Medan?", a: `Mulai dari ${HARGA_MULAI_LABEL}. Biayanya tergantung jumlah dan jenis kamera, panjang kabel, serta kapasitas penyimpanan rekaman. Kami survei lokasi dulu, lalu memberi penawaran tertulis.` },
+      { q: "Berapa lama rekaman CCTV tersimpan?", a: "Tergantung jumlah kamera, resolusi, dan kapasitas harddisk. Umumnya diatur 14–30 hari dan bisa diperpanjang dengan penyimpanan tambahan." },
+      { q: "Apakah CCTV bisa dilihat dari HP?", a: "Bisa, baik siaran langsung maupun rekaman, dengan akun yang aksesnya bisa dibatasi per pengguna." },
+      { q: "Apakah bisa memakai kamera yang sudah ada?", a: "Bisa bila kameranya masih layak dan kompatibel. Kami periksa dulu saat survei." },
+      { q: "Apakah melayani di luar Kota Medan?", a: "Ya. Kami melayani Medan, Deli Serdang, Binjai, dan daerah sekitarnya. Untuk lokasi yang lebih jauh, jadwal survei diatur bersama." },
     ],
   },
 ];

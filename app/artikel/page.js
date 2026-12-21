@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Artikel & Panduan Website, Aplikasi, dan AI",
-  description: "Panduan praktis dari tim DMP: biaya pembuatan website, cara memilih software house, rekam medis elektronik, dan chatbot WhatsApp AI.",
+  description: "Panduan praktis dari tim DMP: biaya pembuatan website, cara memilih software house, SPBE, UU PDP, dan chatbot WhatsApp AI.",
   path: "/artikel",
 });
 

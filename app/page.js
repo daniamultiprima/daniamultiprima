@@ -9,19 +9,32 @@ import IndoMap from "./ui/IndoMap";
 import CityFinder from "./ui/CityFinder";
 import Journey from "./ui/Journey";
 import { Reveal, RevealGroup, RevealItem } from "./ui/Motion";
-import { CaseGrid, CheckList, Credentials, CTA, FAQ, Kicker, LogoWall, PixelEdge, Section, SectionHead, ServiceShowcase, Stars, Stats } from "./ui/blocks";
-import { HOME_FAQ, PROJECTS, SECTORS } from "./lib/content";
-import { NATIONAL_MAP, POPULAR, TOTAL_KAB, mapPins, mapProvinces } from "./lib/regions";
+import { CaseGrid, CheckList, Credentials, CTA, FAQ, Kicker, LogoWall, PixelEdge, Section, SectionHead, ServiceShowcase, Stars, Stats, Testimonials } from "./ui/blocks";
+import { HOME_FAQ, PROJECTS, SECTORS, SERVICES } from "./lib/content";
+import { MEDAN_PAGES } from "./lib/medan-pages";
+import { NATIONAL_MAP, POPULAR, mapPins, mapProvinces } from "./lib/regions";
 import { POSTS } from "./artikel/posts";
-import { SITE, faqLd, pageMeta } from "./lib/site";
+import { HOME_TITLE, SITE, faqLd, fullAddress, pageMeta } from "./lib/site";
 
+// Beranda = halaman utama untuk "software house medan" dan nama merek (audit SEO 21 Des 2026).
+// Isi unik dari /software-house-medan (sekarang dialihkan 301 ke sini) dipindah ke bagian #software-house-medan.
 export const metadata = pageMeta({
-  title: { absolute: "Jasa Pembuatan Website, Aplikasi & Konsultan IT Indonesia | DMP" },
-  ogTitle: "Jasa Pembuatan Website, Aplikasi & Konsultan IT untuk Seluruh Indonesia",
+  title: { absolute: HOME_TITLE },
+  ogTitle: "PT Dania Multi Prima – Software House & Konsultan IT Medan",
   description:
-    "Software house & konsultan IT sejak 2017: jasa pembuatan website, aplikasi, chatbot AI, SIMRS, dan SPBE untuk 514 kabupaten/kota di Indonesia.",
+    "PT Dania Multi Prima (DMP), software house & konsultan IT Medan sejak 2017: pembuatan website, aplikasi, dan chatbot AI untuk instansi & bisnis se-Indonesia.",
   path: "/",
 });
+
+// Yang klien dapat dari software house (dipindah dari halaman /software-house-medan)
+const INCLUDED = [
+  "Tim lengkap: analis, desainer, programmer, dan penguji",
+  "Manajemen proyek dengan laporan progres rutin",
+  "Kode yang terdokumentasi dan mudah dirawat",
+  "Pengujian keamanan sebelum rilis",
+  "Bisa dipasang di server Anda atau di cloud",
+  "Pengadaan melalui E-Katalog LKPP untuk instansi",
+];
 
 const websiteLd = {
   "@context": "https://schema.org",
@@ -56,7 +69,7 @@ export default function Home() {
           lead="Pilih yang paling dekat dengan kebutuhan Anda. Setiap layanan punya halaman sendiri berisi contoh, proses, dan tanya jawab."
           action={
             <Link href="/services" className="btn btn-light btn-sm shrink-0 self-start md:self-auto">
-              Semua 24 layanan
+              Semua {SERVICES.length} layanan
             </Link>
           }
         />
@@ -99,13 +112,58 @@ export default function Home() {
         </div>
       </Section>
 
+      <Testimonials page="/" />
+
+      <Section id="software-house-medan" dots>
+        <SectionHead kicker="Software house Medan" title="Tim pengembang dari Sumatera Utara, bekerja untuk seluruh Indonesia" />
+        <div className="mt-10 grid gap-10 md:mt-12 lg:grid-cols-12">
+          <Reveal className="space-y-5 text-[17px] leading-relaxed text-ink-600 lg:col-span-7">
+            <p>
+              Software house adalah perusahaan yang merancang dan membangun perangkat lunak sesuai pesanan. Bedanya dengan membeli aplikasi jadi:
+              sistemnya mengikuti proses kerja Anda, dan bisa terus dikembangkan.
+            </p>
+            <p>
+              Sejak 2017, PT Dania Multi Prima mengerjakan lebih dari 35 proyek. Beberapa di antaranya chatbot AI layanan publik untuk Kementerian
+              Komunikasi &amp; Digital, SIMRS untuk RSUD Drs. H. Amri Tambunan, dan dashboard keuangan daerah untuk Pemkab Serdang Bedagai.
+            </p>
+            <p>
+              Kantor pusat kami di {fullAddress}. Klien di Medan dan sekitarnya bisa bertemu langsung dengan tim kami, sedangkan klien di kota lain
+              kami layani lewat rapat online dan kunjungan saat implementasi.
+            </p>
+            <div>
+              <h3 className="text-[15px] font-bold text-ink">Layanan untuk klien di Medan dan sekitarnya</h3>
+              <ul className="mt-4 flex flex-wrap gap-3">
+                {MEDAN_PAGES.map((m) => (
+                  <li key={m.slug}>
+                    <Link href={`/${m.slug}`} className="chip">
+                      {m.h1}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href="/wilayah/sumatera-utara/kota-medan" className="chip">
+                    Proyek kami di Medan
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1} className="px-box px-drop p-7 md:p-9 lg:col-span-5">
+            <h3 className="t-h3">Yang Anda dapat dari kami</h3>
+            <div className="mt-6">
+              <CheckList items={INCLUDED} cols={1} />
+            </div>
+          </Reveal>
+        </div>
+      </Section>
+
       <section className="relative overflow-hidden bg-ink">
         <PixelEdge color="#FFFFFF" flip />
         <Stars />
         <div className="container-site relative py-20 md:py-24">
           <Reveal className="max-w-2xl">
             <Kicker dark>Sejak 2017</Kicker>
-            <h2 className="t-h2 mt-4 !text-white">Dipercaya instansi dan bisnis dari Sabang sampai Merauke.</h2>
+            <h2 className="t-h2 mt-4 !text-white">Dipercaya kementerian, pemerintah daerah, rumah sakit, kampus, dan perusahaan.</h2>
           </Reveal>
           <div className="mt-14">
             <Stats dark />
@@ -119,7 +177,7 @@ export default function Home() {
         <RevealGroup className="swipe-m mt-10 grid gap-8 md:mt-14 lg:grid-cols-2">
           {SECTORS.map((s) => (
             <RevealItem key={s.id} className="h-full">
-              <Link href={`/services/${s.slug}`} className="px-box px-drop px-lift group grid h-full gap-6 p-6 sm:grid-cols-2 md:p-8">
+              <Link href={s.href} className="px-box px-drop px-lift group grid h-full gap-6 p-6 sm:grid-cols-2 md:p-8">
                 <div className="flex flex-col">
                   <span className="grid h-14 w-14 place-items-center bg-ink text-white transition-colors group-hover:bg-brand-600">
                     <PixelIcon name={s.icon} size={48} className="group-hover:animate-hop" />
@@ -156,7 +214,11 @@ export default function Home() {
       </Section>
 
       <Section id="wilayah" tone="white">
-        <SectionHead kicker="Wilayah layanan" title={`Melayani ${TOTAL_KAB} kabupaten/kota di 38 provinsi`} lead="Pilih provinsi di peta atau cari kota Anda di bawah. Setiap daerah punya halaman sendiri." />
+        <SectionHead
+          kicker="Wilayah layanan"
+          title="Dari Sumatera Utara untuk seluruh Indonesia"
+          lead="Klien di Medan dan sekitarnya bisa bertemu langsung dengan tim kami. Daerah lain kami layani lewat rapat online dan kunjungan saat implementasi. Pilih provinsi di peta atau cari daerah Anda."
+        />
         <Reveal className="mt-12">
           <div className="px-box p-4 md:p-8" style={{ "--bg": "#F4F0E6" }}>
             <IndoMap map={NATIONAL_MAP} provinces={mapProvinces()} pins={mapPins(POPULAR.slice(0, 8))} />

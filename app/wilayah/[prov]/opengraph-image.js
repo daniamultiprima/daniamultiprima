@@ -10,5 +10,5 @@ export const alt = "Layanan IT per provinsi";
 export default async function Image({ params }) {
   const { prov } = await params;
   const p = getProvince(prov);
-  return ogImage({ kicker: `${p.pulau} · ${p.kabs.length} kab/kota`, title: `Website, aplikasi & konsultan IT di ${p.nama}` });
+  return ogImage({ kicker: p.pulau, title: `Website, aplikasi & konsultan IT di ${p.nama}` });
 }

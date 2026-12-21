@@ -1,7 +1,7 @@
 import LocalLanding, { localMeta } from "@/ui/LocalLanding";
 import { getMedanPage } from "@/lib/medan-pages";
 
-const page = getMedanPage("software-house-medan");
+const page = getMedanPage("jasa-seo-medan");
 
 export const metadata = localMeta(page);
 

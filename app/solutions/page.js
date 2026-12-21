@@ -59,13 +59,14 @@ export default function SolutionsPage() {
                   <CheckList items={s.features} cols={1} />
                 </div>
                 <div className="mt-9 flex flex-wrap gap-3">
-                  <Link href={`/services/${s.slug}`} className="btn btn-light">
-                    Lihat detail →
-                  </Link>
-                  {s.id === "health" && (
+                  {s.href === SIMRS.url ? (
                     <a href={SIMRS.url} className="btn btn-primary">
-                      Lihat produk SIMRS DMP
+                      Lihat produk SIMRS DMP →
                     </a>
+                  ) : (
+                    <Link href={s.href} className="btn btn-light">
+                      Lihat detail →
+                    </Link>
                   )}
                 </div>
               </Reveal>

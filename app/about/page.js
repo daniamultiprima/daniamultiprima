@@ -1,9 +1,10 @@
+import Image from "next/image";
 import JsonLd from "@/ui/JsonLd";
 import PixelIcon from "@/ui/PixelIcon";
 import { Reveal, RevealGroup, RevealItem } from "@/ui/Motion";
 import { CheckList, Credentials, CTA, LogoWall, PageHero, Section, SectionHead, Stats } from "@/ui/blocks";
-import { WHY } from "@/lib/content";
-import { SITE, pageMeta } from "@/lib/site";
+import { LEGAL, TEAM, WHY } from "@/lib/content";
+import { SITE, fullAddress, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Tentang Kami: Software House & Konsultan IT Sejak 2017",
@@ -17,7 +18,28 @@ const ld = {
   url: `${SITE.url}/about`,
   name: "Tentang PT Dania Multi Prima",
   mainEntity: { "@id": `${SITE.url}/#organization` },
+  // Tim inti hanya masuk schema bila data TEAM (lib/content.js) sudah diisi dengan orang sungguhan
+  ...(TEAM.length
+    ? {
+        about: TEAM.map((t) => ({
+          "@type": "Person",
+          name: t.name,
+          jobTitle: t.role,
+          worksFor: { "@id": `${SITE.url}/#organization` },
+          ...(t.sameAs?.length ? { sameAs: t.sameAs } : {}),
+        })),
+      }
+    : {}),
 };
+
+// Data legalitas yang ditampilkan; baris yang datanya belum ada (null) tidak ditampilkan
+const LEGAL_ROWS = [
+  { k: "Nama badan usaha", v: SITE.name },
+  { k: "Berdiri", v: String(SITE.foundingYear) },
+  { k: "Kantor pusat", v: fullAddress },
+  { k: "NIB (OSS)", v: LEGAL.nib },
+  { k: "Tanda daftar PSE Komdigi", v: LEGAL.pse },
+].filter((r) => r.v);
 
 const MISSION = [
   "Membuat aplikasi dan website yang tepat guna, bukan sekadar banyak fitur.",
@@ -71,6 +93,25 @@ export default function AboutPage() {
           <Stats />
         </div>
       </Section>
+      {TEAM.length > 0 && (
+        <Section tone="white">
+          <SectionHead kicker="Tim inti" title="Orang di balik DMP" />
+          <RevealGroup className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {TEAM.map((t) => (
+              <RevealItem key={t.name} className="px-box px-drop flex h-full flex-col p-6" style={{ "--bg": "#fff" }}>
+                {t.photo && (
+                  <div className="relative mb-5 aspect-square w-28 border-[3px] border-ink bg-sand">
+                    <Image src={t.photo} alt={`Foto ${t.name}`} fill sizes="112px" className="object-cover" />
+                  </div>
+                )}
+                <h3 className="t-h3">{t.name}</h3>
+                <p className="mt-1 text-[14px] font-semibold text-brand-700">{t.role}</p>
+                {t.bio && <p className="mt-3 text-[15px] leading-relaxed text-ink-500">{t.bio}</p>}
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </Section>
+      )}
       <LogoWall title="Klien yang pernah bekerja sama dengan kami" />
       <Section tone="white">
         <SectionHead kicker="Nilai kami" title="Yang kami pegang di setiap proyek" />
@@ -93,6 +134,17 @@ export default function AboutPage() {
         <div className="mt-12">
           <Credentials />
         </div>
+        <Reveal className="px-box mt-10 p-6 md:p-8" style={{ "--bg": "#fff" }}>
+          <h3 className="font-pixel text-[11px] uppercase tracking-wider text-ink-500">Data perusahaan</h3>
+          <dl className="mt-4 grid gap-x-8 gap-y-4 text-[15px] sm:grid-cols-[220px_1fr]">
+            {LEGAL_ROWS.map((r) => (
+              <div key={r.k} className="contents">
+                <dt className="font-semibold text-ink-500">{r.k}</dt>
+                <dd className="font-bold text-ink">{r.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
       </Section>
       <CTA />
     </>

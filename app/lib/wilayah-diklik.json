@@ -1,0 +1,5 @@
+{
+  "keterangan": "Halaman /wilayah yang pernah mendapat klik di Google Search Console (12 bulan). Diisi lewat: npm run wilayah:diklik -- <file CSV ekspor Search Console>. Halaman di sini tidak akan pernah di-noindex.",
+  "dibuat": null,
+  "paths": []
+}

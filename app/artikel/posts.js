@@ -1,8 +1,13 @@
 import Link from "next/link";
 import { POSTS_2 } from "./posts-2";
-import { SIMRS } from "@/lib/site";
+import { HARGA_MULAI_LABEL } from "@/lib/site";
 
-// Artikel panduan. Tanggal = tanggal terbit/diperbarui; perbarui saat isi diubah.
+// Artikel panduan.
+//   date     tanggal terbit (YYYY-MM-DD)
+//   updated  opsional: tanggal isi diperbarui secara nyata (bukan hanya tanggalnya). Dipakai untuk dateModified & sitemap.
+//   author   opsional: kunci penulis di AUTHORS (lib/content.js). Tanpa ini dipakai DEFAULT_AUTHOR.
+//   related  halaman layanan terkait; relatedLabel opsional untuk teks tombolnya.
+// Artikel SIMRS/RME dipindah ke simrs.dmp.bio (redirect 301 di next.config.mjs).
 const POSTS_1 = [
   {
     slug: "biaya-pembuatan-website-medan",
@@ -11,6 +16,7 @@ const POSTS_1 = [
     description:
       "Berapa biaya membuat website di Medan? Kisaran harga company profile, toko online, dan website custom, plus biaya tahunan yang sering terlupa.",
     date: "2026-10-30",
+    updated: "2026-12-21",
     read: 6,
     category: "Website",
     related: "/jasa-pembuatan-website-medan",
@@ -104,6 +110,12 @@ const POSTS_1 = [
           Siapkan tiga hal: tujuan website (misalnya mendapat pesanan lewat WhatsApp), daftar halaman yang Anda bayangkan, dan dua atau tiga contoh
           website yang Anda suka. Dengan bekal itu, penyedia jasa bisa memberi harga yang jauh lebih tepat.
         </p>
+        <h2>Harga pembuatan website di DMP</h2>
+        <p>
+          Di PT Dania Multi Prima, pembuatan website <strong>mulai dari {HARGA_MULAI_LABEL}</strong> untuk company profile sederhana. Harga
+          final mengikuti jumlah halaman, desain, dan fitur yang dibutuhkan, dan selalu kami tuliskan di proposal sebelum pekerjaan dimulai,
+          termasuk apakah domain, hosting, dan perawatan sudah tercakup.
+        </p>
         <p>
           Kalau Anda di Medan atau sekitarnya, tim kami bisa membantu menghitungnya. Lihat detail layanan{" "}
           <Link href="/jasa-pembuatan-website-medan">jasa pembuatan website di Medan</Link> atau langsung kirim kebutuhan Anda lewat WhatsApp.
@@ -120,7 +132,8 @@ const POSTS_1 = [
     date: "2026-10-30",
     read: 5,
     category: "Aplikasi",
-    related: "/software-house-medan",
+    related: "/",
+    relatedLabel: "Profil software house kami →",
     Body: () => (
       <>
         <p>
@@ -182,101 +195,8 @@ const POSTS_1 = [
         <h2>Ringkasnya</h2>
         <p>
           Pilih tim yang paham bidang Anda, transparan soal biaya dan kepemilikan, dan tetap ada setelah aplikasi jadi. Kalau Anda ingin
-          berdiskusi, lihat profil <Link href="/software-house-medan">software house kami di Medan</Link> atau{" "}
+          berdiskusi, lihat profil <Link href="/">software house kami di Medan</Link> atau{" "}
           <Link href="/jasa-pembuatan-aplikasi-medan">layanan pembuatan aplikasi</Link>.
-        </p>
-      </>
-    ),
-  },
-  {
-    slug: "rekam-medis-elektronik-satusehat",
-    title: "Rekam Medis Elektronik dan SATUSEHAT: Yang Perlu Disiapkan Rumah Sakit dan Klinik",
-    seoTitle: "Rekam Medis Elektronik & SATUSEHAT: Panduan RS dan Klinik",
-    description:
-      "Penjelasan singkat kewajiban rekam medis elektronik (RME) menurut Permenkes 24/2022, integrasi SATUSEHAT, dan langkah praktis memilih SIMRS.",
-    date: "2026-12-08",
-    read: 6,
-    category: "Kesehatan",
-    related: "/services/simrs",
-    Body: () => (
-      <>
-        <p>
-          Sejak terbitnya Peraturan Menteri Kesehatan Nomor 24 Tahun 2022 tentang Rekam Medis, fasilitas pelayanan kesehatan di Indonesia wajib
-          menyelenggarakan rekam medis secara elektronik. Batas waktu penerapannya adalah 31 Desember 2023. Artikel ini merangkum apa artinya
-          bagi rumah sakit dan klinik, serta apa yang perlu disiapkan.
-        </p>
-
-        <h2>Apa itu rekam medis elektronik (RME)?</h2>
-        <p>
-          RME adalah catatan riwayat pasien, mulai dari identitas, pemeriksaan, diagnosis, pengobatan, sampai tindakan, yang disimpan dalam
-          sistem elektronik, bukan di kertas. Dengan RME, dokter bisa melihat riwayat pasien dengan cepat dan data lebih aman dari risiko hilang
-          atau rusak.
-        </p>
-
-        <h2>Apa hubungannya dengan SATUSEHAT?</h2>
-        <p>
-          SATUSEHAT adalah platform data kesehatan milik Kementerian Kesehatan. Sistem RME di rumah sakit dan klinik perlu terhubung dengan
-          SATUSEHAT agar data layanan kesehatan bisa terkirim dan saling terhubung secara nasional. Karena itu, saat memilih SIMRS atau aplikasi
-          RME, pastikan penyedianya sudah terdaftar dan terverifikasi di platform SATUSEHAT.
-        </p>
-
-        <h2>Modul yang umumnya dibutuhkan</h2>
-        <ul>
-          <li>Pendaftaran dan antrean, termasuk pendaftaran online</li>
-          <li>Rekam medis rawat jalan, rawat inap, dan IGD</li>
-          <li>Farmasi, laboratorium, dan radiologi</li>
-          <li>Kasir dan billing</li>
-          <li>
-            Bridging BPJS Kesehatan (V-Claim) untuk klaim dan rujukan; lihat <a href={`${SIMRS.url}/bridging-bpjs`}>cara kerja bridging BPJS di SIMRS</a>
-          </li>
-          <li>
-            Pengiriman data ke SATUSEHAT; lihat <a href={`${SIMRS.url}/satusehat`}>integrasi SATUSEHAT otomatis</a>
-          </li>
-          <li>Laporan manajemen untuk direksi</li>
-        </ul>
-
-        <h2>Langkah praktis sebelum memilih SIMRS</h2>
-        <ol>
-          <li>
-            <strong>Petakan alur pelayanan</strong> dari pasien datang sampai pulang. Di titik mana yang paling sering terjadi antrean atau
-            salah input?
-          </li>
-          <li>
-            <strong>Tentukan prioritas modul.</strong> Banyak fasilitas memulai dari pendaftaran, rekam medis, dan bridging BPJS, lalu menambah
-            modul lain bertahap.
-          </li>
-          <li>
-            <strong>Siapkan infrastruktur:</strong> komputer di tiap unit, jaringan yang stabil, dan rencana cadangan saat listrik atau internet
-            terganggu.
-          </li>
-          <li>
-            <strong>Rencanakan migrasi data lama</strong> agar riwayat pasien tidak terputus.
-          </li>
-          <li>
-            <strong>Latih petugas</strong> sebelum sistem dipakai penuh. Sistem sebaik apa pun tidak berguna kalau penggunanya kesulitan.
-          </li>
-        </ol>
-
-        <h2>Keamanan data pasien</h2>
-        <p>
-          Data kesehatan termasuk data pribadi yang bersifat spesifik menurut UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi. Sistem RME
-          harus membatasi akses sesuai peran, mencatat siapa yang membuka data (audit log), mengenkripsi data, dan memiliki backup yang teruji.
-        </p>
-
-        <h2>Bagaimana kami membantu</h2>
-        <p>
-          PT Dania Multi Prima terverifikasi sebagai penyedia sistem RME di platform SATUSEHAT, dan SIMRS kami dipakai di RSUD Drs. H. Amri
-          Tambunan lengkap dengan bridging BPJS V-Claim. Lihat detailnya di halaman <Link href="/services/simrs">SIMRS & Rekam Medis Elektronik</Link>.
-        </p>
-        <p>
-          Ingin mencoba langsung? Produk kami, <a href={SIMRS.url}>SIMRS DMP</a>, memiliki situs sendiri berisi daftar{" "}
-          <a href={`${SIMRS.url}/fitur`}>224 menu fitur SIMRS</a> dan akun demo gratis. Untuk pemahaman dasar, baca juga{" "}
-          <a href={`${SIMRS.url}/artikel/apa-itu-simrs`}>apa itu SIMRS</a> dan{" "}
-          <a href={`${SIMRS.url}/artikel/rekam-medis-elektronik-permenkes-24-2022`}>penjelasan lengkap RME menurut Permenkes 24/2022</a>.
-        </p>
-        <p className="text-[14px] text-ink-400">
-          Catatan: artikel ini adalah ringkasan umum, bukan nasihat hukum. Rujuk teks resmi Permenkes 24/2022 dan panduan Kemenkes untuk detail
-          ketentuannya.
         </p>
       </>
     ),
@@ -342,7 +262,8 @@ const POSTS_1 = [
         <h2>Contoh penerapan</h2>
         <p>
           Kami membangun Jare-AI, chatbot WhatsApp berbasis Gemini dan RAG untuk layanan publik Kementerian Komunikasi & Digital, yang menjawab
-          pertanyaan masyarakat 24 jam memakai data resmi. Pelajari lebih lanjut di halaman <Link href="/services/konsultan-ai">konsultan AI</Link>.
+          pertanyaan masyarakat 24 jam memakai data resmi. Lihat juga <Link href="/services/chatbot-whatsapp-ai">jasa pembuatan chatbot WhatsApp AI</Link> dan{" "}
+          <Link href="/services/konsultan-ai">layanan konsultan AI</Link> kami.
         </p>
       </>
     ),

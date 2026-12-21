@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import PixelIcon from "@/ui/PixelIcon";
+import { track } from "@/ui/Conversions";
 import { SITE } from "@/lib/site";
 
 const LIMITS = { name: 80, org: 120, contact: 120, topic: 120, message: 1500 };
@@ -19,15 +21,19 @@ export default function ContactForm() {
     setForm((f) => ({ ...f, [name]: clean(value, LIMITS[name] ?? 120) }));
   };
 
-  const submit = (e) => {
-    e.preventDefault();
+  // Formulir tidak mengirim data ke server: isinya diteruskan ke aplikasi WhatsApp atau email milik pengunjung.
+  const valid = () => {
     if (form.name.trim().length < 2 || form.message.trim().length < 10) {
       setError("Mohon isi nama dan ceritakan kebutuhan Anda (minimal 10 karakter).");
-      return;
+      return false;
     }
     setError("");
-    const text = [
-      "Halo PT Dania Multi Prima, saya ingin berdiskusi.",
+    return true;
+  };
+
+  const compose = (greeting) =>
+    [
+      greeting,
       "",
       `Nama: ${form.name.trim()}`,
       form.org.trim() ? `Instansi/Perusahaan: ${form.org.trim()}` : null,
@@ -38,8 +44,23 @@ export default function ContactForm() {
     ]
       .filter((l) => l !== null)
       .join("\n");
+
+  const submit = (e) => {
+    e.preventDefault();
+    if (!valid()) return;
+    const text = compose("Halo PT Dania Multi Prima, saya ingin berdiskusi.");
+    track("kirim_formulir", { metode: "whatsapp", topik: form.topic });
     // encodeURIComponent mencegah input pengguna menyisipkan parameter URL
     window.open(`https://wa.me/${SITE.waNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+  };
+
+  // Jalur email untuk instansi yang butuh penawaran resmi atau tidak memakai WhatsApp kantor
+  const sendEmail = () => {
+    if (!valid()) return;
+    const subject = `Konsultasi: ${form.topic}${form.org.trim() ? ` – ${form.org.trim()}` : ""}`;
+    const body = compose("Yth. PT Dania Multi Prima,\n\nSaya ingin berdiskusi mengenai kebutuhan berikut.");
+    track("kirim_formulir", { metode: "email", topik: form.topic });
+    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   const field = "w-full border-[3px] border-ink bg-white px-4 py-3 text-[15px] text-ink placeholder:text-ink-400 focus:border-brand-600 focus:bg-brand-50 focus:outline-none";
@@ -49,7 +70,7 @@ export default function ContactForm() {
     <form onSubmit={submit} noValidate className="px-box px-drop flex flex-col gap-5 p-6 md:p-9">
       <div>
         <h2 className="t-h2 !text-[33px]">Ceritakan proyek Anda</h2>
-        <p className="mt-2 text-[15px] text-ink-500">Pesan dikirim lewat WhatsApp. Kami biasanya membalas di hari kerja yang sama.</p>
+        <p className="mt-2 text-[15px] text-ink-500">Pesan dikirim lewat WhatsApp atau email. Kami biasanya membalas di hari kerja yang sama.</p>
       </div>
       <div className="grid gap-5 md:grid-cols-2">
         <label className="block">
@@ -85,10 +106,20 @@ export default function ContactForm() {
           {error}
         </p>
       )}
-      <button type="submit" className="btn btn-primary w-full">
-        <PixelIcon name="send" size={24} /> Kirim lewat WhatsApp
-      </button>
-      <p className="text-center text-[13px] text-ink-400">Data Anda hanya dipakai untuk membalas pesan ini.</p>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <button type="submit" className="btn btn-primary w-full">
+          <PixelIcon name="send" size={24} /> Kirim lewat WhatsApp
+        </button>
+        <button type="button" onClick={sendEmail} className="btn btn-light w-full">
+          <PixelIcon name="mail" size={24} /> Kirim lewat email
+        </button>
+      </div>
+      <p className="text-center text-[13px] text-ink-400">
+        Formulir ini tidak menyimpan data di server kami. Data Anda hanya dipakai untuk membalas pesan ini.{" "}
+        <Link href="/kebijakan-privasi" className="underline hover:text-ink">
+          Kebijakan privasi
+        </Link>
+      </p>
     </form>
   );
 }

@@ -5,7 +5,7 @@ export const POSTS_2 = [
   {
     slug: "apa-itu-software-house",
     title: "Apa Itu Software House? Bedanya dengan Freelancer dan Konsultan IT",
-    seoTitle: "Apa Itu Software House? Bedanya dengan Freelancer",
+    seoTitle: "Apa Itu Software House? Arti, Tugas, dan Bedanya dengan Freelancer",
     description: "Penjelasan sederhana tentang software house, apa yang dikerjakan, bedanya dengan freelancer dan konsultan IT, serta kapan Anda membutuhkannya.",
     date: "2026-10-30",
     read: 5,
@@ -65,7 +65,8 @@ export const POSTS_2 = [
           dan bisa melalui jalur pengadaan resmi.
         </p>
         <p>
-          Ingin tahu lebih lanjut? Baca <Link href="/artikel/cara-memilih-software-house">cara memilih software house</Link> atau lihat{" "}
+          Ingin tahu lebih lanjut? Baca <Link href="/artikel/cara-memilih-software-house">cara memilih software house</Link>, lihat{" "}
+          <Link href="/">profil software house kami</Link>, atau{" "}
           <Link href="/services/pembuatan-aplikasi">layanan pembuatan aplikasi</Link> kami.
         </p>
       </>

@@ -3,9 +3,9 @@ import { getMedanPage } from "@/lib/medan-pages";
 
 export const size = OG_SIZE;
 export const contentType = OG_TYPE;
-export const alt = "Layanan PT Dania Multi Prima di Medan";
+export const alt = "Layanan PT Dania Multi Prima di Medan dan sekitarnya";
 
 export default async function Image() {
   const p = getMedanPage("jasa-pembuatan-website-medan");
-  return ogImage({ kicker: "Kantor pusat · Medan", title: p.h1 });
+  return ogImage({ kicker: "Medan & sekitarnya", title: p.h1 });
 }

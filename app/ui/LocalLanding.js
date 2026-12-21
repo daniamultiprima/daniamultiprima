@@ -1,24 +1,23 @@
 import Link from "next/link";
 import JsonLd from "./JsonLd";
 import Journey from "./Journey";
-import PixelIcon from "./PixelIcon";
 import { Reveal, RevealGroup, RevealItem } from "./Motion";
-import { CaseGrid, CheckList, CTA, CtaButtons, FAQ, PageHero, RelatedPosts, Section, SectionHead, Visual } from "./blocks";
+import { CaseGrid, CheckList, CTA, CtaButtons, FAQ, PageHero, PriceFrom, RelatedPosts, Section, SectionHead, Testimonials, Visual, priceOffer } from "./blocks";
 import { POSTS } from "@/artikel/posts";
 import { PROJECTS } from "@/lib/content";
 import { MEDAN_KECAMATAN, MEDAN_PAGES, MEDAN_SEKITAR } from "@/lib/medan-pages";
 import { KABS } from "@/lib/regions";
-import { SITE, faqLd, fullAddress, pageMeta } from "@/lib/site";
+import { SITE, TITLE_SUFFIX, faqLd, fullAddress, pageMeta, waLink } from "@/lib/site";
 
 export function localMeta(page) {
-  return pageMeta({ title: { absolute: `${page.metaTitle} | DMP` }, ogTitle: page.metaTitle, description: page.metaDescription, path: `/${page.slug}` });
+  return pageMeta({ title: { absolute: `${page.metaTitle}${TITLE_SUFFIX}` }, ogTitle: page.metaTitle, description: page.metaDescription, path: `/${page.slug}` });
 }
 
 export default function LocalLanding({ page }) {
   const projects = page.projects.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean);
   const others = MEDAN_PAGES.filter((p) => p.slug !== page.slug);
   const url = `${SITE.url}/${page.slug}`;
-  const crumbName = page.h1.replace(", Sejak 2017", "");
+  const crumbName = page.h1;
   const sumut = KABS.filter((k) => k.prov === "12");
   const nearLink = (n) => sumut.find((k) => k.nama.toLowerCase() === n.toLowerCase());
 
@@ -32,6 +31,7 @@ export default function LocalLanding({ page }) {
     url,
     provider: { "@id": `${SITE.url}/#organization` },
     areaServed: [{ "@type": "City", name: "Medan" }, ...MEDAN_SEKITAR.map((n) => ({ "@type": "AdministrativeArea", name: n }))],
+    ...(page.hargaMulai ? { offers: priceOffer(url) } : {}),
   };
 
   return (
@@ -39,15 +39,13 @@ export default function LocalLanding({ page }) {
       <JsonLd data={[serviceLd, faqLd(page.faqs)]} />
       <PageHero
         crumbs={[{ name: crumbName, href: `/${page.slug}` }]}
-        kicker="Kantor pusat · Medan"
+        kicker="Medan & sekitarnya"
         title={page.h1}
         lead={page.lead}
         visual={<Visual type={page.visual} className={page.visual === "browser" ? "" : "flex justify-center"} />}
       >
         <CtaButtons message={`Halo DMP, saya ingin konsultasi soal ${page.short.toLowerCase()} di Medan.`} />
-        <p className="mt-8 flex items-center gap-2 text-[14px] font-semibold text-ink-600">
-          <PixelIcon name="pin" size={24} className="text-brand-600" /> {fullAddress}
-        </p>
+        {page.hargaMulai && <PriceFrom />}
       </PageHero>
 
       <Section dots>
@@ -60,14 +58,22 @@ export default function LocalLanding({ page }) {
               ))}
             </div>
           </Reveal>
+          {/* Alamat di Google Business Profile disembunyikan (bisnis area layanan), jadi halaman ini tidak mengajak
+              datang ke kantor. Yang ditawarkan: tim datang ke lokasi klien di Medan dan sekitarnya. */}
           <Reveal delay={0.1} className="lg:col-span-5">
             <div className="px-box px-drop">
-              <div className="bg-ink px-3 py-2 font-pixel text-[11px] uppercase tracking-wider text-white">kunjungi kantor kami</div>
+              <div className="bg-ink px-3 py-2 font-pixel text-[11px] uppercase tracking-wider text-white">tatap muka di lokasi anda</div>
               <div className="p-6">
-                <p className="text-[15px] leading-relaxed text-ink-600">{fullAddress}</p>
-                <p className="mt-1 text-[15px] text-ink-600">{SITE.hours}</p>
-                <a href={`https://maps.google.com/?q=${encodeURIComponent("PT Dania Multi Prima " + fullAddress)}`} target="_blank" rel="noopener noreferrer" className="btn btn-light mt-6 w-full">
-                  Buka di Google Maps
+                <p className="text-[15px] leading-relaxed text-ink-600">
+                  Untuk klien di Medan, Deli Serdang, Binjai, dan sekitarnya, tim kami datang ke kantor Anda untuk rapat, survei, dan pelatihan.
+                </p>
+                <p className="mt-4 text-[14px] leading-relaxed text-ink-500">
+                  Kantor pusat: {fullAddress}
+                  <br />
+                  {SITE.hours}
+                </p>
+                <a href={waLink(`Halo DMP, saya ingin membuat janji temu soal ${page.short.toLowerCase()} di Medan.`)} target="_blank" rel="noopener noreferrer" className="btn btn-light mt-6 w-full">
+                  Buat janji temu
                 </a>
               </div>
             </div>
@@ -133,6 +139,8 @@ export default function LocalLanding({ page }) {
         </Section>
       )}
 
+      <Testimonials page={`/${page.slug}`} />
+
       <Section dots>
         <SectionHead kicker="Area layanan" title="Seluruh Medan dan sekitarnya" lead="Klien di wilayah ini bisa bertemu langsung dengan tim kami. Kota lain di Indonesia kami layani secara online." />
         <Reveal className="mt-10">
@@ -165,7 +173,7 @@ export default function LocalLanding({ page }) {
             {others.map((o) => (
               <li key={o.slug}>
                 <Link href={`/${o.slug}`} className="chip">
-                  {o.h1.replace(", Sejak 2017", "")}
+                  {o.h1}
                 </Link>
               </li>
             ))}

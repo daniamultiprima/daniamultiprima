@@ -1,5 +1,16 @@
+import { HARGA_MULAI_LABEL } from "./site";
+
 // Halaman layanan mendalam. Setiap halaman punya isi unik (bukan template ganti-kata)
 // agar aman dari kebijakan "doorway page" Google.
+//
+// Field opsional:
+//   updated   tanggal perubahan isi terakhir (YYYY-MM-DD), dipakai untuk lastmod di sitemap
+//   related   slug halaman layanan spesifik yang ditautkan dari halaman ini
+//   parent    slug halaman layanan induk (untuk halaman spesifik)
+//   highlight id proyek di content.js yang ditampilkan sebagai studi kasus
+//   process   langkah kerja khusus layanan ini (bila kosong, dipakai langkah umum)
+//
+// Halaman SIMRS dipindah ke situs produknya, simrs.dmp.bio (audit SEO 21 Des 2026); /services/simrs dialihkan 301.
 
 export const SERVICE_PAGES = [
   {
@@ -45,9 +56,19 @@ export const SERVICE_PAGES = [
       "Jasa konsultan AI dan pembuatan AI: chatbot WhatsApp, AI Agent, RAG, dan integrasi ChatGPT/Gemini untuk bisnis dan instansi di seluruh Indonesia.",
     h1: "Konsultan AI yang fokus pada hasil nyata",
     lead: "Chatbot, AI Agent, dan otomasi berbasis AI yang memakai data Anda sendiri, bukan sekadar demo yang keren di presentasi.",
+    updated: "2026-12-21",
+    highlight: "jare-ai",
+    related: ["chatbot-whatsapp-ai", "ai-agent"],
     intro: [
       "AI bisa menghemat banyak waktu, asal diterapkan di tempat yang tepat. Kami mulai dari pertanyaan sederhana: pekerjaan apa yang paling sering diulang tim Anda? Dari situ kami rancang solusi AI yang terukur manfaatnya.",
       "Kami sudah membangun chatbot AI layanan publik untuk Kementerian Komunikasi & Digital (Jare-AI) yang menjawab warga 24 jam memakai data resmi. Pengalaman yang sama kami bawa untuk bisnis dan instansi Anda.",
+      "Sebagai konsultan, kami tidak langsung menjual chatbot. Kami bantu memilih pekerjaan yang paling layak dibantu AI, menyiapkan data yang akan dipakai AI untuk menjawab, menentukan batas apa yang boleh dan tidak boleh dijawab, lalu mengukur hasilnya setelah dipakai sungguhan.",
+    ],
+    process: [
+      { t: "Pemetaan", d: "Kami cari pekerjaan yang paling sering diulang dan paling layak dibantu AI.", time: "konsultasi gratis" },
+      { t: "Basis pengetahuan", d: "Dokumen resmi, SOP, dan data Anda dirapikan agar AI menjawab dari sumber yang benar.", time: "awal proyek" },
+      { t: "Uji coba terbatas", d: "AI dicoba tim internal dulu; jawaban yang keliru diperbaiki sebelum dibuka ke publik.", time: "bertahap" },
+      { t: "Rilis & pemantauan", d: "Pertanyaan yang belum terjawab dipantau dan basis pengetahuannya terus dilengkapi.", time: "seterusnya" },
     ],
     problems: [
       { t: "Pertanyaan pelanggan menumpuk", d: "Admin kewalahan menjawab hal yang sama berulang kali." },
@@ -68,16 +89,20 @@ export const SERVICE_PAGES = [
       { q: "Apakah data kami aman jika memakai AI?", a: "Kami merancang sistem agar data sensitif tidak dipakai untuk melatih model publik, membatasi akses per pengguna, dan bisa memasang solusi di server Anda sendiri bila dibutuhkan." },
       { q: "Berapa lama membuat chatbot AI?", a: "Chatbot WhatsApp AI dengan basis pengetahuan dasar biasanya siap dalam 2–4 minggu. Integrasi yang lebih dalam ke sistem internal bisa lebih lama, tergantung cakupannya." },
       { q: "Model AI apa yang dipakai?", a: "Kami memilih model sesuai kebutuhan dan anggaran, misalnya Gemini atau ChatGPT, dan bisa menggantinya di kemudian hari tanpa membangun ulang sistem." },
+      { q: "Berapa biaya konsultan AI atau chatbot AI?", a: "Biaya ditentukan oleh jumlah dan kerapian dokumen yang dipakai sebagai sumber jawaban, saluran yang dipakai (WhatsApp, website, atau aplikasi internal), integrasi ke sistem lain, serta biaya pemakaian model AI dan WhatsApp Business API yang dibayar per pemakaian. Setelah konsultasi gratis, Anda menerima rincian biaya tertulis per tahap." },
     ],
   },
   {
     slug: "pembuatan-aplikasi",
+    hargaMulai: true,
+    updated: "2026-12-21",
     icon: "mobile",
     name: "Jasa Pembuatan Aplikasi",
     metaTitle: "Jasa Pembuatan Aplikasi Android, iOS & Web",
     metaDescription:
       "Jasa pembuatan aplikasi Android, iOS, dan web custom: ERP, kasir, sistem akademik, hingga layanan publik untuk klien di seluruh Indonesia.",
     h1: "Jasa pembuatan aplikasi yang benar-benar dipakai",
+    related: ["pembuatan-sistem-informasi", "desain-ui-ux", "pembuatan-lms", "maintenance-website-aplikasi"],
     lead: "Aplikasi Android, iOS, dan web yang dibuat mengikuti cara kerja tim Anda: cepat, ringan, dan mudah dipelajari.",
     intro: [
       "Aplikasi yang bagus bukan yang paling banyak fiturnya, tapi yang dipakai setiap hari. Karena itu kami mulai dengan memahami alur kerja Anda, membuat prototipe yang bisa dicoba, lalu membangunnya bertahap.",
@@ -98,7 +123,7 @@ export const SERVICE_PAGES = [
     ],
     projects: ["absensi-binjai", "emas-binjai", "kian-pos"],
     faqs: [
-      { q: "Berapa biaya membuat aplikasi?", a: "Biaya ditentukan oleh jumlah fitur, platform (Android, iOS, web), dan integrasi yang dibutuhkan. Setelah konsultasi gratis, kami kirim proposal dengan rincian biaya per tahap." },
+      { q: "Berapa biaya membuat aplikasi?", a: `Mulai dari ${HARGA_MULAI_LABEL}. Biaya akhirnya ditentukan oleh jumlah fitur, platform (Android, iOS, web), dan integrasi yang dibutuhkan. Setelah konsultasi gratis, kami kirim proposal dengan rincian biaya per tahap.` },
       { q: "Apakah source code menjadi milik kami?", a: "Ya, untuk proyek custom source code diserahkan kepada klien sesuai kesepakatan kontrak." },
       { q: "Apakah aplikasi bisa dipublikasikan ke Play Store dan App Store?", a: "Bisa. Kami bantu proses publikasi sampai aplikasi tersedia di toko aplikasi." },
       { q: "Bagaimana jika kebutuhan berubah di tengah proyek?", a: "Kami bekerja bertahap. Perubahan bisa dimasukkan ke tahap berikutnya dengan dampak waktu dan biaya yang dijelaskan secara terbuka." },
@@ -106,12 +131,15 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "pembuatan-website",
+    hargaMulai: true,
+    updated: "2026-12-21",
     icon: "web",
     name: "Jasa Pembuatan Website",
     metaTitle: "Jasa Pembuatan Website Perusahaan & Instansi",
     metaDescription:
       "Jasa pembuatan website company profile, toko online, dan portal instansi yang cepat, aman, dan siap SEO, untuk klien di seluruh Indonesia.",
     h1: "Website perusahaan yang cepat, rapi, dan mudah ditemukan",
+    related: ["pembuatan-toko-online", "desain-ui-ux", "maintenance-website-aplikasi"],
     lead: "Company profile, toko online, dan portal instansi yang terbuka dalam hitungan detik dan siap bersaing di Google.",
     intro: [
       "Website sering menjadi kesan pertama calon klien. Kalau lambat dibuka di HP atau sulit ditemukan di Google, peluang hilang begitu saja. Kami membangun website dengan teknologi modern yang cepat dan aman sejak awal.",
@@ -132,6 +160,7 @@ export const SERVICE_PAGES = [
     ],
     projects: ["dds-web", "dprd-portal", "amber-ecom"],
     faqs: [
+      { q: "Berapa biaya pembuatan website?", a: `Mulai dari ${HARGA_MULAI_LABEL} untuk website company profile sederhana. Harganya naik sesuai jumlah halaman, desain khusus, dan fitur seperti toko online atau integrasi sistem. Rinciannya tertulis di proposal setelah konsultasi gratis.` },
       { q: "Berapa lama membuat website company profile?", a: "Umumnya 2–4 minggu sejak materi (teks dan foto) lengkap." },
       { q: "Apakah termasuk domain dan hosting?", a: "Bisa kami siapkan sekaligus, atau kami pasang di domain dan hosting yang sudah Anda miliki." },
       { q: "Apakah website dijamin halaman 1 Google?", a: "Tidak ada pihak yang bisa menjamin posisi Google. Yang kami jamin adalah fondasi teknis SEO yang benar dan konten yang disusun untuk kata kunci yang relevan dengan bisnis Anda." },
@@ -139,47 +168,15 @@ export const SERVICE_PAGES = [
     ],
   },
   {
-    slug: "simrs",
-    icon: "hospital",
-    name: "SIMRS & Rekam Medis Elektronik",
-    metaTitle: "SIMRS & Rekam Medis Elektronik Terintegrasi SATUSEHAT",
-    metaDescription:
-      "Vendor SIMRS dan Rekam Medis Elektronik (RME) terdaftar SATUSEHAT Kemenkes, dengan bridging BPJS V-Claim. Untuk rumah sakit dan klinik di seluruh Indonesia.",
-    h1: "SIMRS & Rekam Medis Elektronik yang tersambung ke SATUSEHAT",
-    lead: "Dari pendaftaran online sampai klaim BPJS dalam satu sistem, supaya tenaga kesehatan bisa fokus ke pasien.",
-    intro: [
-      "Rumah sakit dan klinik kini wajib memakai rekam medis elektronik yang terhubung ke SATUSEHAT. PT Dania Multi Prima sudah terverifikasi sebagai penyedia sistem RME di platform SATUSEHAT Kemenkes.",
-      "SIMRS kami dipakai di RSUD Drs. H. Amri Tambunan, dengan modul pendaftaran, rekam medis, farmasi, laboratorium, radiologi, kasir, hingga bridging BPJS V-Claim.",
-    ],
-    problems: [
-      { t: "Antrean panjang di pendaftaran", d: "Pasien menunggu lama karena data masih dicatat manual." },
-      { t: "Klaim BPJS sering tertunda", d: "Data klinis dan administrasi tidak sinkron." },
-      { t: "Kewajiban integrasi SATUSEHAT", d: "Sistem lama belum siap mengirim data ke Kemenkes." },
-    ],
-    features: [
-      { icon: "users", t: "Pendaftaran & antrean online", d: "Pasien daftar dari rumah, antrean lebih tertib." },
-      { icon: "filecheck", t: "Rekam Medis Elektronik", d: "Riwayat pasien lengkap dan aman, bisa diakses dokter yang berwenang." },
-      { icon: "puzzle", t: "Bridging BPJS & SATUSEHAT", d: "Klaim V-Claim, cek rujukan, dan kirim data ke SATUSEHAT otomatis." },
-      { icon: "activity", t: "Farmasi, lab & radiologi", d: "Order dan hasil pemeriksaan tercatat dalam satu alur." },
-      { icon: "iot", t: "Nurse call IoT", d: "Panggilan pasien langsung masuk ke nurse station." },
-      { icon: "chart", t: "Dashboard manajemen", d: "Pendapatan, kunjungan, dan kinerja layanan dalam satu layar." },
-    ],
-    projects: ["simrs-amri", "bpjs-bridging", "nurse-call"],
-    faqs: [
-      { q: "Apakah SIMRS DMP terdaftar di SATUSEHAT?", a: "Ya. PT Dania Multi Prima terverifikasi sebagai penyedia sistem Rekam Medis Elektronik di platform SATUSEHAT Kementerian Kesehatan." },
-      { q: "Apakah bisa untuk klinik kecil?", a: "Bisa. Modul dapat disesuaikan, dari klinik pratama sampai rumah sakit tipe B." },
-      { q: "Apakah data lama bisa dipindahkan?", a: "Bisa. Kami membantu migrasi data pasien dari sistem lama dengan validasi agar tidak ada data yang hilang." },
-      { q: "Bagaimana dengan keamanan data pasien?", a: "Akses dibatasi per peran, aktivitas tercatat (audit log), dan data dienkripsi sesuai prinsip UU Pelindungan Data Pribadi." },
-    ],
-  },
-  {
     slug: "spbe-smart-city",
+    updated: "2026-12-21",
     icon: "gov",
     name: "SPBE & Smart City",
     metaTitle: "Aplikasi SPBE & Smart City untuk Pemerintah Daerah",
     metaDescription:
       "Pengembang aplikasi SPBE dan Smart City: dashboard eksekutif, e-office, layanan pengaduan warga, dan absensi ASN. Terdaftar di E-Katalog LKPP.",
     h1: "Aplikasi SPBE & Smart City untuk pemerintah daerah",
+    related: ["aplikasi-e-office", "aplikasi-absensi-asn", "aplikasi-ppdb-spmb", "pembuatan-sistem-informasi"],
     lead: "Layanan publik lebih cepat, data pimpinan lebih akurat, dan proses birokrasi lebih ringan.",
     intro: [
       "Kami sudah membangun sistem untuk Pemkab Serdang Bedagai, Pemko Binjai, Pemko Tanjung Balai, Pemkab Agam, dan DPRD Deli Serdang. Mulai dari dashboard keuangan daerah sampai aplikasi pengaduan warga.",
@@ -208,12 +205,14 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "keamanan-siber",
+    updated: "2026-12-21",
     icon: "shield",
     name: "Keamanan Siber",
     metaTitle: "Konsultan Keamanan Siber & Penetration Testing",
     metaDescription:
       "Jasa audit keamanan sistem, penetration testing, hardening server, dan pendampingan kepatuhan UU PDP untuk perusahaan dan instansi di Indonesia.",
     h1: "Keamanan siber yang bisa diukur, bukan sekadar janji",
+    related: ["jasa-pentest"],
     lead: "Kami temukan celah sebelum orang lain menemukannya, lalu bantu menutupnya sampai tuntas.",
     intro: [
       "Serangan ransomware dan kebocoran data makin sering menimpa instansi dan perusahaan di Indonesia. Sementara itu, UU Pelindungan Data Pribadi menuntut pengelolaan data yang lebih ketat.",
@@ -349,6 +348,7 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "it-support",
+    updated: "2026-12-21",
     teknis: true,
     icon: "wrench",
     name: "IT Support & Maintenance",
@@ -356,6 +356,7 @@ export const SERVICE_PAGES = [
     metaDescription:
       "Kontrak IT support bulanan untuk kantor, sekolah, klinik, dan instansi: perawatan komputer, jaringan, server, dan aplikasi dengan waktu respons yang jelas.",
     h1: "IT support bulanan, supaya sistem Anda tidak jalan sendiri",
+    related: ["maintenance-website-aplikasi"],
     lead: "Satu kontak untuk semua urusan IT: komputer, jaringan, server, sampai aplikasi. Ada jadwal perawatan dan waktu respons yang jelas.",
     intro: [
       "Tidak semua kantor perlu tim IT penuh waktu. Yang dibutuhkan biasanya orang yang bisa dihubungi saat ada masalah, dan perawatan rutin supaya masalah yang sama tidak terus muncul. Itulah isi kontrak IT support kami.",
@@ -559,6 +560,7 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "internet-of-things",
+    updated: "2026-12-21",
     teknis: true,
     icon: "iot",
     name: "Internet of Things (IoT)",
@@ -589,13 +591,426 @@ export const SERVICE_PAGES = [
       { q: "Apakah perangkat IoT harus terhubung internet terus?", a: "Tidak harus. Perangkat bisa menyimpan data sementara saat koneksi putus lalu mengirimkannya kembali. Untuk lokasi tanpa sinyal seluler, ada pilihan radio jarak jauh seperti LoRa." },
       { q: "Apakah bisa memakai perangkat yang sudah ada?", a: "Tergantung jenis dan protokolnya. Kami periksa dulu apakah perangkat tersebut bisa dibaca datanya." },
       { q: "Berapa lama baterai sensor bertahan?", a: "Tergantung jenis sensor dan seberapa sering data dikirim. Perkiraannya dihitung saat perancangan." },
-      { q: "Apakah cocok untuk rumah sakit?", a: "Cocok, misalnya nurse call dan pemantauan suhu lemari obat atau vaksin. Untuk sistem informasi rumah sakit secara menyeluruh, lihat juga layanan SIMRS kami." },
+      { q: "Apakah cocok untuk rumah sakit?", a: "Cocok, misalnya nurse call dan pemantauan suhu lemari obat atau vaksin. Untuk sistem informasi rumah sakit secara menyeluruh, lihat juga produk SIMRS DMP di simrs.dmp.bio." },
+    ],
+  },
+
+  // ── Layanan spesifik (spesifik: true): halaman untuk kata kunci yang sebelumnya belum punya halaman
+  //    (audit SEO 21 Des 2026, "Keyword gap"). Ditautkan dari halaman induk dan dari /services. ──
+  {
+    slug: "pembuatan-sistem-informasi",
+    spesifik: true,
+    parent: "pembuatan-aplikasi",
+    icon: "database",
+    name: "Jasa Pembuatan Sistem Informasi",
+    metaTitle: "Jasa Pembuatan Sistem Informasi untuk Instansi & Kampus",
+    metaDescription:
+      "Jasa pembuatan sistem informasi berbasis web untuk instansi, kampus, dan perusahaan: pendataan, alur persetujuan, laporan otomatis, dan hak akses per pengguna.",
+    h1: "Jasa pembuatan sistem informasi yang mengikuti alur kerja Anda",
+    lead: "Data yang tadinya tersebar di Excel dan kertas dikumpulkan dalam satu aplikasi web, lengkap dengan alur persetujuan dan laporan otomatis.",
+    updated: "2026-12-21",
+    intro: [
+      "Sistem informasi adalah aplikasi yang mengumpulkan, mengolah, dan menyajikan data untuk satu urusan tertentu, misalnya penilaian dosen, penelitian, pajak daerah, atau persediaan barang. Bedanya dengan spreadsheet: data tersimpan di satu tempat, setiap orang hanya bisa mengubah bagiannya sendiri, dan laporan tersusun otomatis.",
+      "Kami pernah membangun sistem penilaian angka kredit dan remunerasi dosen untuk Universitas Sumatera Utara, sistem pemantauan penelitian dan pengabdian masyarakat untuk Poltekbang Medan, serta rekonsiliasi data Pajak Penerangan Jalan untuk Bapenda Deli Serdang. Polanya sama: pahami dulu alur kerja dan aturan yang berlaku, baru rancang sistemnya.",
+    ],
+    problems: [
+      { t: "Data direkap manual dari banyak file", d: "Setiap periode laporan, waktu habis untuk menyalin dan mencocokkan angka." },
+      { t: "Alur persetujuan lewat kertas atau chat", d: "Sulit melacak siapa yang sudah menyetujui dan berkas mana yang tertahan." },
+      { t: "Aturan perhitungan rumit", d: "Rumus penilaian atau tarif yang berubah-ubah rawan salah hitung." },
+    ],
+    features: [
+      { icon: "database", t: "Basis data terpusat", d: "Satu sumber data yang sama untuk semua unit." },
+      { icon: "filecheck", t: "Alur persetujuan", d: "Pengajuan, verifikasi, dan persetujuan bertingkat yang tercatat." },
+      { icon: "chart", t: "Laporan otomatis", d: "Rekap dan grafik siap unduh tanpa menyalin manual." },
+      { icon: "users", t: "Hak akses per peran", d: "Admin, verifikator, dan pengguna hanya melihat bagiannya." },
+      { icon: "puzzle", t: "Integrasi", d: "Tersambung ke sistem lain lewat API bila diperlukan." },
+      { icon: "lock", t: "Jejak audit", d: "Setiap perubahan data tercatat: siapa, kapan, dan apa." },
+    ],
+    projects: ["usu-pak", "simlitabmas", "bapenda-ppj"],
+    faqs: [
+      { q: "Apa bedanya sistem informasi dengan aplikasi biasa?", a: "Istilahnya sering dipakai bergantian. Sistem informasi biasanya merujuk pada aplikasi untuk mengelola data dan proses kerja organisasi, seperti pendataan, persetujuan, dan laporan, bukan aplikasi untuk konsumen umum." },
+      { q: "Berapa lama pembuatannya?", a: "Sistem dengan modul sederhana bisa selesai sekitar 1–2 bulan. Sistem yang lebih besar umumnya 3–6 bulan dan dikerjakan bertahap, supaya modul paling penting bisa dipakai lebih dulu." },
+      { q: "Apakah bisa dipasang di server instansi?", a: "Bisa, baik di server milik instansi maupun di cloud, sesuai kebijakan pengelolaan data Anda." },
+      { q: "Apakah bisa diadakan lewat E-Katalog?", a: "Bisa. PT Dania Multi Prima terdaftar sebagai penyedia di E-Katalog LKPP (INAPROC)." },
+    ],
+  },
+  {
+    slug: "aplikasi-absensi-asn",
+    spesifik: true,
+    parent: "spbe-smart-city",
+    icon: "pin",
+    name: "Aplikasi Absensi ASN (E-Presensi)",
+    metaTitle: "Aplikasi Absensi ASN & E-Presensi GPS dan Wajah untuk Pemda",
+    metaDescription:
+      "Pembuatan aplikasi absensi ASN (e-presensi) berbasis lokasi GPS dan pengenalan wajah untuk pemerintah daerah, lengkap dengan rekap kehadiran untuk kepegawaian.",
+    h1: "Aplikasi absensi ASN berbasis lokasi dan pengenalan wajah",
+    lead: "Pegawai absen dari HP di lokasi kerja yang sudah ditentukan, wajah dicocokkan, dan rekap kehadiran tersedia otomatis untuk bagian kepegawaian.",
+    updated: "2026-12-21",
+    intro: [
+      "Mesin sidik jari di kantor tidak cocok untuk pegawai yang bertugas di lapangan, dan absensi manual mudah dititipkan. Aplikasi e-presensi memecahkan keduanya: pegawai absen lewat HP, sistem memeriksa apakah posisinya berada di area kerja yang diizinkan, lalu mencocokkan wajahnya.",
+      "Kami membangun E-Absensi untuk Pemko Binjai dengan pendekatan ini, yaitu absensi berbasis lokasi GPS dan pengenalan wajah. Aplikasi seperti ini kami sesuaikan dengan aturan jam kerja, dinas luar, cuti, dan format laporan yang dipakai masing-masing instansi.",
+    ],
+    problems: [
+      { t: "Absen dititipkan", d: "Kehadiran di catatan tidak sama dengan kenyataan di lapangan." },
+      { t: "Pegawai lapangan sulit diabsen", d: "Mesin absensi hanya ada di kantor induk." },
+      { t: "Rekap kehadiran makan waktu", d: "Data dari banyak unit harus disatukan setiap bulan." },
+    ],
+    features: [
+      { icon: "pin", t: "Area absen berbasis GPS", d: "Absen hanya bisa dilakukan di titik kerja yang ditentukan." },
+      { icon: "eye", t: "Pencocokan wajah", d: "Foto saat absen dicocokkan dengan data wajah pegawai." },
+      { icon: "calendar", t: "Jadwal, dinas luar & cuti", d: "Aturan jam kerja dan pengecualian tercatat di sistem." },
+      { icon: "chart", t: "Rekap otomatis", d: "Laporan kehadiran per pegawai dan per unit siap diunduh." },
+      { icon: "lock", t: "Data biometrik terlindungi", d: "Akses dibatasi dan data dikelola sesuai prinsip UU PDP." },
+      { icon: "puzzle", t: "Integrasi kepegawaian", d: "Data bisa diteruskan ke sistem kepegawaian atau tunjangan." },
+    ],
+    projects: ["absensi-binjai"],
+    faqs: [
+      { q: "Apakah bisa dipakai pegawai yang bertugas di luar kantor?", a: "Bisa. Titik kerja bisa diatur lebih dari satu, dan dinas luar dapat dicatat dengan persetujuan atasan." },
+      { q: "Bagaimana mencegah lokasi palsu?", a: "Aplikasi dirancang untuk mendeteksi pemakaian aplikasi pemalsu lokasi dan menggabungkan pemeriksaan lokasi dengan pencocokan wajah." },
+      { q: "Apakah data wajah pegawai aman?", a: "Data wajah termasuk data pribadi yang bersifat spesifik. Aksesnya dibatasi, penyimpanannya diamankan, dan pengelolaannya mengikuti prinsip UU Pelindungan Data Pribadi." },
+      { q: "Apakah bisa diadakan lewat E-Katalog?", a: "Bisa. PT Dania Multi Prima terdaftar sebagai penyedia di E-Katalog LKPP (INAPROC)." },
+    ],
+  },
+  {
+    slug: "aplikasi-e-office",
+    spesifik: true,
+    parent: "spbe-smart-city",
+    icon: "mail",
+    name: "Aplikasi E-Office (TNDE)",
+    metaTitle: "Aplikasi E-Office & Tata Naskah Dinas Elektronik (TNDE)",
+    metaDescription:
+      "Pembuatan aplikasi e-office dan Tata Naskah Dinas Elektronik (TNDE): surat masuk, surat keluar, dan disposisi tanpa kertas untuk instansi, DPRD, dan kampus.",
+    h1: "Aplikasi e-office untuk surat dan disposisi tanpa kertas",
+    lead: "Surat masuk dicatat sekali, disposisi berjalan dari HP pimpinan, dan setiap naskah bisa dilacak posisinya.",
+    updated: "2026-12-21",
+    intro: [
+      "Di banyak kantor, satu surat bisa berpindah meja berhari-hari sebelum sampai ke pejabat yang harus menindaklanjuti. E-office atau Tata Naskah Dinas Elektronik (TNDE) mengganti alur kertas itu dengan alur digital: surat dipindai dan dicatat, pimpinan memberi disposisi dari HP, dan semua pihak bisa melihat statusnya.",
+      "Kami membangun Si-Kakakade, aplikasi e-office untuk disposisi surat masuk dan keluar di DPRD Deli Serdang, serta sistem surat dan disposisi digital untuk Politeknik Negeri Medan. Setiap instansi punya format naskah dan jenjang disposisi sendiri, jadi aplikasi kami sesuaikan dengan aturan yang berlaku di tempat Anda.",
+    ],
+    problems: [
+      { t: "Surat tertahan di meja", d: "Tidak jelas surat sedang berada di mana dan siapa yang harus bertindak." },
+      { t: "Arsip sulit dicari", d: "Mencari surat lama berarti membongkar lemari arsip." },
+      { t: "Pimpinan sering dinas luar", d: "Disposisi menunggu pimpinan kembali ke kantor." },
+    ],
+    features: [
+      { icon: "mail", t: "Surat masuk & keluar", d: "Pencatatan, penomoran, dan lampiran dalam satu tempat." },
+      { icon: "send", t: "Disposisi digital", d: "Pimpinan memberi disposisi dan catatan dari HP." },
+      { icon: "search", t: "Pelacakan & pencarian", d: "Posisi surat terlihat, arsip mudah dicari." },
+      { icon: "filecheck", t: "Format naskah dinas", d: "Templat surat sesuai aturan tata naskah instansi." },
+      { icon: "users", t: "Jenjang jabatan", d: "Alur mengikuti struktur organisasi dan pelaksana tugas." },
+      { icon: "lock", t: "Hak akses & jejak audit", d: "Surat rahasia hanya dibuka oleh yang berwenang." },
+    ],
+    projects: ["dprd-eoffice", "polmed-surat"],
+    faqs: [
+      { q: "Apakah e-office mendukung tanda tangan elektronik?", a: "Bisa disiapkan untuk diintegrasikan dengan layanan tanda tangan elektronik tersertifikasi yang dipakai instansi Anda." },
+      { q: "Apakah surat lama bisa dimasukkan?", a: "Bisa. Arsip lama dapat dipindai dan diunggah bertahap agar bisa dicari dari aplikasi." },
+      { q: "Apakah cocok untuk kampus dan sekolah?", a: "Cocok. Kami pernah membangun sistem surat dan disposisi digital untuk Politeknik Negeri Medan." },
+      { q: "Apakah bisa diadakan lewat E-Katalog?", a: "Bisa. PT Dania Multi Prima terdaftar sebagai penyedia di E-Katalog LKPP (INAPROC)." },
+    ],
+  },
+  {
+    slug: "aplikasi-ppdb-spmb",
+    spesifik: true,
+    parent: "spbe-smart-city",
+    icon: "school",
+    name: "Aplikasi PPDB / SPMB Online",
+    metaTitle: "Aplikasi PPDB / SPMB Online dengan Hitung Zonasi Otomatis",
+    metaDescription:
+      "Pembuatan aplikasi PPDB / SPMB online untuk dinas pendidikan: pendaftaran murid baru SD dan SMP, perhitungan jarak zonasi otomatis, verifikasi, dan pengumuman.",
+    h1: "Aplikasi PPDB / SPMB online dengan perhitungan zonasi otomatis",
+    lead: "Orang tua mendaftar dari rumah, jarak rumah ke sekolah dihitung otomatis, dan dinas pendidikan bisa memantau kuota setiap sekolah.",
+    updated: "2026-12-21",
+    intro: [
+      "Penerimaan murid baru (dulu PPDB, kini SPMB) melibatkan banyak pendaftar dalam waktu singkat. Jalur zonasi atau domisili menuntut perhitungan jarak yang adil dan bisa dipertanggungjawabkan, sementara orang tua ingin prosesnya cepat dan transparan.",
+      "Kami membangun aplikasi penerimaan murid baru online untuk SD dan SMP se-Kota Tanjung Balai, dengan perhitungan jarak zonasi otomatis memakai Google Maps. Aturan jalur, kuota, dan jadwal kami sesuaikan dengan petunjuk teknis yang ditetapkan dinas pendidikan setiap tahun.",
+    ],
+    problems: [
+      { t: "Antrean pendaftaran di sekolah", d: "Orang tua harus datang dan mengantre untuk menyerahkan berkas." },
+      { t: "Perhitungan jarak dipersoalkan", d: "Pengukuran manual sulit dibuktikan saat ada keberatan." },
+      { t: "Kuota sulit dipantau", d: "Dinas tidak punya gambaran sekolah mana yang penuh atau masih kosong." },
+    ],
+    features: [
+      { icon: "web", t: "Pendaftaran online", d: "Formulir dan unggah berkas dari HP atau komputer." },
+      { icon: "map", t: "Hitung jarak zonasi", d: "Jarak rumah ke sekolah dihitung otomatis dari titik peta." },
+      { icon: "filecheck", t: "Verifikasi berkas", d: "Operator sekolah memeriksa dan memberi catatan." },
+      { icon: "chart", t: "Pantauan kuota", d: "Dashboard dinas untuk kuota dan jumlah pendaftar per jalur." },
+      { icon: "badge", t: "Pengumuman & daftar ulang", d: "Hasil seleksi diumumkan dan bisa dicek mandiri." },
+      { icon: "server", t: "Siap lonjakan pendaftar", d: "Server disiapkan untuk ramai di hari-hari pertama." },
+    ],
+    projects: ["spmb-tjb"],
+    faqs: [
+      { q: "Apakah aturan jalur bisa diubah setiap tahun?", a: "Bisa. Jalur, kuota, jadwal, dan syarat berkas diatur dari panel admin mengikuti petunjuk teknis terbaru." },
+      { q: "Bagaimana jarak zonasi dihitung?", a: "Pendaftar menandai lokasi rumah di peta, lalu sistem menghitung jarak ke titik sekolah. Metode perhitungannya disepakati dengan dinas pendidikan agar konsisten untuk semua pendaftar." },
+      { q: "Apakah bisa untuk satu kabupaten/kota?", a: "Bisa. Aplikasi dirancang untuk banyak sekolah sekaligus, dengan akses terpisah untuk dinas dan operator sekolah." },
+      { q: "Apakah bisa diadakan lewat E-Katalog?", a: "Bisa. PT Dania Multi Prima terdaftar sebagai penyedia di E-Katalog LKPP (INAPROC)." },
+    ],
+  },
+  {
+    slug: "pembuatan-lms",
+    spesifik: true,
+    parent: "pembuatan-aplikasi",
+    icon: "school",
+    name: "Jasa Pembuatan LMS & E-Learning",
+    metaTitle: "Jasa Pembuatan LMS & Platform E-Learning Custom",
+    metaDescription:
+      "Jasa pembuatan LMS (Learning Management System) dan e-learning untuk lembaga kursus, sekolah, kampus, dan perusahaan: kelas online, kuis, ujian, dan pembayaran.",
+    h1: "Jasa pembuatan LMS dan platform e-learning",
+    lead: "Kelas online, materi, kuis, ujian, dan laporan perkembangan peserta dalam satu platform milik Anda sendiri.",
+    updated: "2026-12-21",
+    intro: [
+      "LMS (Learning Management System) adalah platform untuk menjalankan pembelajaran online: guru mengunggah materi dan tugas, peserta belajar dan mengerjakan kuis, lalu admin memantau perkembangan semuanya. Lembaga kursus juga bisa menjual kelas langsung dari platform tersebut.",
+      "Kami membangun platform kursus online untuk AJ ThinkLab, lengkap dengan dashboard guru, murid, dan admin serta pembayaran Stripe, dan sistem ujian berbasis komputer (CBT) dengan soal acak dan penilaian otomatis untuk SMKN 1 Binjai.",
+    ],
+    problems: [
+      { t: "Materi tersebar di banyak aplikasi", d: "Video di satu tempat, tugas di grup chat, nilai di spreadsheet." },
+      { t: "Platform siap pakai tidak sesuai", d: "Alur kelas atau pembayaran Anda tidak didukung." },
+      { t: "Sulit memantau peserta", d: "Tidak terlihat siapa yang tertinggal atau berhenti belajar." },
+    ],
+    features: [
+      { icon: "book", t: "Kelas & materi", d: "Video, dokumen, dan modul tersusun per kelas." },
+      { icon: "filecheck", t: "Kuis & ujian", d: "Soal acak, batas waktu, dan penilaian otomatis." },
+      { icon: "users", t: "Peran guru, murid & admin", d: "Masing-masing punya dashboard sendiri." },
+      { icon: "cart", t: "Penjualan kelas", d: "Pembayaran online untuk kursus berbayar." },
+      { icon: "chart", t: "Laporan kemajuan", d: "Nilai dan keaktifan peserta dalam satu tampilan." },
+      { icon: "mobile", t: "Nyaman di HP", d: "Peserta bisa belajar dari perangkat apa pun." },
+    ],
+    projects: ["ajthinklab", "smk-cbt"],
+    faqs: [
+      { q: "Lebih baik LMS custom atau memakai Moodle?", a: "Moodle cocok bila kebutuhan Anda standar dan tim siap mengelolanya. LMS custom lebih cocok bila alur kelas, tampilan, atau pembayaran Anda khas. Kami bantu menimbangnya saat konsultasi." },
+      { q: "Apakah bisa menjual kelas online?", a: "Bisa, dengan pembayaran online yang disesuaikan dengan pasar Anda, termasuk pembayaran internasional seperti Stripe yang kami pasang untuk AJ ThinkLab." },
+      { q: "Apakah bisa untuk ujian sekolah?", a: "Bisa. Sistem ujian berbasis komputer mendukung soal acak, batas waktu, dan penilaian otomatis." },
+      { q: "Berapa lama pembuatannya?", a: "Tergantung fitur. LMS dengan fitur inti bisa selesai sekitar 1–2 bulan, lalu fitur lain ditambahkan bertahap." },
+    ],
+  },
+  {
+    slug: "pembuatan-toko-online",
+    spesifik: true,
+    parent: "pembuatan-website",
+    icon: "store",
+    name: "Jasa Pembuatan Toko Online",
+    metaTitle: "Jasa Pembuatan Toko Online & Website E-Commerce",
+    metaDescription:
+      "Jasa pembuatan toko online milik sendiri: katalog produk, keranjang, pembayaran online, ongkos kirim, dan stok otomatis, termasuk pembayaran internasional.",
+    h1: "Jasa pembuatan toko online milik Anda sendiri",
+    lead: "Katalog, keranjang, pembayaran, dan stok dalam satu website yang cepat, tanpa bergantung sepenuhnya pada marketplace.",
+    updated: "2026-12-21",
+    intro: [
+      "Marketplace membantu menjangkau pembeli, tapi aturan, biaya, dan data pelanggannya dikendalikan pihak lain. Toko online milik sendiri memberi Anda kendali atas tampilan, harga, promosi, dan hubungan dengan pelanggan, dan bisa berjalan berdampingan dengan marketplace.",
+      "Kami membangun toko online untuk Amberjaini (fashion anak, pembayaran PayPal dan kartu kredit untuk pasar luar negeri), Autolinx (sparepart mobil dengan pembayaran internasional), dan Lagizha (busana muslimah dengan stok otomatis).",
+    ],
+    problems: [
+      { t: "Terlalu bergantung pada marketplace", d: "Biaya naik dan data pelanggan bukan milik Anda." },
+      { t: "Pesanan lewat chat berantakan", d: "Pesanan, pembayaran, dan stok dicatat manual." },
+      { t: "Ingin menjual ke luar negeri", d: "Butuh pembayaran internasional dan tampilan yang meyakinkan." },
+    ],
+    features: [
+      { icon: "store", t: "Katalog & varian produk", d: "Ukuran, warna, dan foto produk tertata rapi." },
+      { icon: "cart", t: "Keranjang & checkout", d: "Proses beli yang singkat dan jelas." },
+      { icon: "puzzle", t: "Pembayaran online", d: "Payment gateway lokal, QRIS, atau pembayaran internasional." },
+      { icon: "map", t: "Ongkos kirim", d: "Ongkir dihitung otomatis sesuai alamat." },
+      { icon: "database", t: "Stok otomatis", d: "Stok berkurang saat pesanan dibayar." },
+      { icon: "target", t: "Siap SEO", d: "Halaman produk mudah ditemukan di Google." },
+    ],
+    projects: ["amber-ecom", "autolinx", "lagizha"],
+    faqs: [
+      { q: "Apakah bisa terhubung dengan marketplace?", a: "Bisa, untuk marketplace yang menyediakan API, sehingga stok dan pesanan bisa disinkronkan." },
+      { q: "Pembayaran apa saja yang didukung?", a: "Kami menyesuaikan dengan penyedia yang Anda pilih, umumnya payment gateway lokal yang mendukung QRIS, virtual account, dan e-wallet, serta PayPal atau Stripe untuk pembeli luar negeri." },
+      { q: "Apakah saya bisa mengelola produk sendiri?", a: "Bisa. Panel admin disiapkan untuk menambah produk, mengubah harga, dan memproses pesanan, disertai pelatihan singkat." },
+      { q: "Berapa lama pembuatannya?", a: "Toko online umumnya selesai dalam 4–8 minggu, tergantung jumlah fitur dan integrasi." },
+    ],
+  },
+  {
+    slug: "maintenance-website-aplikasi",
+    spesifik: true,
+    parent: "it-support",
+    icon: "gear",
+    name: "Maintenance Website & Aplikasi",
+    metaTitle: "Jasa Maintenance Website & Aplikasi Bulanan",
+    metaDescription:
+      "Jasa maintenance website dan aplikasi: pembaruan keamanan, backup, perbaikan bug, pemantauan, dan pengembangan fitur, termasuk untuk sistem buatan vendor lain.",
+    h1: "Maintenance website dan aplikasi supaya tetap aman dan jalan",
+    lead: "Pembaruan keamanan, backup, perbaikan bug, dan penambahan fitur kecil dengan waktu respons yang disepakati.",
+    updated: "2026-12-21",
+    intro: [
+      "Website dan aplikasi bukan barang sekali jadi. Plugin dan pustaka perlu diperbarui, sertifikat dan server perlu dipantau, dan selalu ada bug kecil atau penyesuaian yang muncul setelah sistem dipakai. Tanpa perawatan, celah keamanan menumpuk dan sistem pelan-pelan ditinggalkan penggunanya.",
+      "Kontrak maintenance kami mencakup pemeriksaan rutin, backup yang diuji, perbaikan bug, dan pengembangan kecil sesuai kuota yang disepakati. Kami juga menerima perawatan sistem buatan vendor lain, setelah mempelajari kode dan dokumentasinya.",
+    ],
+    problems: [
+      { t: "Vendor lama tidak bisa dihubungi", d: "Tidak ada yang paham kode sistem yang sedang berjalan." },
+      { t: "Website pernah diretas", d: "Plugin dan sistem tidak diperbarui bertahun-tahun." },
+      { t: "Permintaan perubahan menumpuk", d: "Perubahan kecil pun menunggu lama." },
+    ],
+    features: [
+      { icon: "shield", t: "Pembaruan keamanan", d: "Sistem, plugin, dan pustaka diperbarui terjadwal." },
+      { icon: "database", t: "Backup & uji pemulihan", d: "Backup rutin yang dipastikan bisa dipulihkan." },
+      { icon: "wrench", t: "Perbaikan bug", d: "Laporan masalah ditangani sesuai tingkat urgensi." },
+      { icon: "activity", t: "Pemantauan", d: "Peringatan saat website lambat atau tidak bisa dibuka." },
+      { icon: "code", t: "Pengembangan kecil", d: "Penyesuaian fitur dan konten sesuai kuota bulanan." },
+      { icon: "filecheck", t: "Laporan bulanan", d: "Ringkasan pekerjaan, temuan, dan rekomendasi." },
+    ],
+    projects: [],
+    faqs: [
+      { q: "Apakah bisa merawat aplikasi buatan vendor lain?", a: "Bisa, setelah kami mempelajari kode dan dokumentasinya. Bila kode sumber tidak tersedia, cakupan perawatan disesuaikan." },
+      { q: "Bagaimana sistem biayanya?", a: "Berupa kontrak bulanan atau tahunan, disesuaikan dengan ukuran sistem, kebutuhan pemantauan, dan kuota pengembangan." },
+      { q: "Berapa cepat masalah ditangani?", a: "Waktu respons disepakati di kontrak, dibedakan antara gangguan kritis yang menghentikan layanan dan permintaan biasa." },
+      { q: "Apa bedanya dengan IT support?", a: "Maintenance ini fokus pada website dan aplikasi. IT support mencakup perangkat kantor, jaringan, dan server. Keduanya bisa digabung dalam satu kontrak." },
+    ],
+  },
+  {
+    slug: "desain-ui-ux",
+    spesifik: true,
+    parent: "pembuatan-aplikasi",
+    icon: "layout",
+    name: "Jasa Desain UI/UX",
+    metaTitle: "Jasa Desain UI/UX Aplikasi & Website",
+    metaDescription:
+      "Jasa desain UI/UX untuk aplikasi dan website: riset pengguna, alur, wireframe, prototipe yang bisa dicoba, dan desain siap dikembangkan.",
+    h1: "Desain UI/UX yang membuat aplikasi mudah dipakai",
+    lead: "Alur dan tampilan dirancang dan dicoba lebih dulu, sebelum satu baris kode pun ditulis.",
+    updated: "2026-12-21",
+    intro: [
+      "Banyak aplikasi gagal bukan karena fiturnya kurang, tapi karena penggunanya bingung. UI (user interface) adalah tampilannya, sedangkan UX (user experience) adalah pengalaman memakainya: berapa langkah yang dibutuhkan, apa yang membingungkan, dan di mana orang berhenti.",
+      "Kami merancang alur dari tugas yang paling sering dilakukan pengguna, membuat prototipe yang bisa diklik, lalu mengujinya dengan calon pengguna sungguhan. Perbaikan di tahap ini jauh lebih murah daripada mengubah aplikasi yang sudah dibangun.",
+    ],
+    problems: [
+      { t: "Pengguna kembali ke cara lama", d: "Aplikasi sudah jadi, tapi dianggap ribet." },
+      { t: "Revisi tampilan tidak ada habisnya", d: "Tidak ada acuan desain yang disepakati sejak awal." },
+      { t: "Tampilan tidak konsisten", d: "Setiap halaman terasa seperti aplikasi berbeda." },
+    ],
+    features: [
+      { icon: "users", t: "Riset pengguna", d: "Wawancara dan pengamatan cara kerja calon pengguna." },
+      { icon: "layers", t: "Alur & wireframe", d: "Langkah tiap tugas dirancang sebelum tampilan." },
+      { icon: "layout", t: "Desain antarmuka", d: "Tampilan yang rapi, terbaca, dan sesuai identitas brand." },
+      { icon: "mobile", t: "Prototipe yang bisa dicoba", d: "Diklik di HP atau laptop seperti aplikasi sungguhan." },
+      { icon: "check", t: "Uji kegunaan", d: "Dicoba calon pengguna, lalu diperbaiki." },
+      { icon: "book", t: "Panduan desain", d: "Komponen dan aturan tampilan untuk tim pengembang." },
+    ],
+    projects: [],
+    faqs: [
+      { q: "Apakah bisa hanya desain tanpa pengembangan?", a: "Bisa. Hasil desain dan prototipe diserahkan untuk dikembangkan tim Anda sendiri atau vendor lain." },
+      { q: "Apa yang saya terima di akhir?", a: "Alur, wireframe, desain antarmuka, prototipe yang bisa dicoba, dan panduan komponen untuk tim pengembang." },
+      { q: "Apakah bisa memperbaiki tampilan aplikasi yang sudah ada?", a: "Bisa. Kami mulai dengan mengamati bagian yang paling sering membuat pengguna bingung, lalu memperbaikinya bertahap." },
+      { q: "Berapa lama prosesnya?", a: "Tergantung jumlah layar dan kerumitan alurnya. Perkiraan waktu dicantumkan di proposal setelah kebutuhan dipetakan." },
+    ],
+  },
+  {
+    slug: "jasa-pentest",
+    spesifik: true,
+    parent: "keamanan-siber",
+    icon: "search",
+    name: "Jasa Penetration Testing",
+    metaTitle: "Jasa Pentest (Penetration Testing) Web, Mobile & API",
+    metaDescription:
+      "Jasa penetration testing untuk aplikasi web, mobile, API, dan jaringan dengan metode OWASP. Laporan temuan berurutan risiko, rekomendasi, dan uji ulang.",
+    h1: "Jasa penetration testing untuk aplikasi web, mobile, dan API",
+    lead: "Kami menguji sistem Anda seperti penyerang, secara legal dan terkontrol, lalu menjelaskan celahnya dan cara menutupnya.",
+    updated: "2026-12-21",
+    intro: [
+      "Penetration testing (pentest) adalah simulasi serangan yang dilakukan dengan izin tertulis untuk menemukan celah keamanan sebelum dimanfaatkan pihak lain. Hasilnya bukan sekadar daftar temuan, tapi bukti bahwa celah itu benar-benar bisa dieksploitasi dan seberapa besar dampaknya.",
+      "Kami menguji aplikasi web, aplikasi mobile, API, dan jaringan dengan metode standar industri seperti OWASP. Ruang lingkup, jadwal, dan batasan pengujian disepakati tertulis lebih dulu. Untuk sistem yang sedang dipakai, pengujian bisa dilakukan di lingkungan staging agar layanan tidak terganggu.",
+    ],
+    problems: [
+      { t: "Aplikasi baru akan dirilis", d: "Perlu dipastikan aman sebelum dibuka ke publik." },
+      { t: "Diminta auditor atau regulator", d: "Butuh laporan pengujian keamanan yang jelas." },
+      { t: "Pernah mengalami insiden", d: "Ingin tahu celah mana yang masih terbuka." },
+    ],
+    features: [
+      { icon: "web", t: "Pentest aplikasi web", d: "Login, hak akses, input, dan logika bisnis diuji." },
+      { icon: "mobile", t: "Pentest aplikasi mobile", d: "Aplikasi Android/iOS dan komunikasinya ke server." },
+      { icon: "puzzle", t: "Pentest API", d: "Autentikasi, otorisasi, dan kebocoran data lewat API." },
+      { icon: "network", t: "Pengujian jaringan & server", d: "Layanan terbuka, konfigurasi, dan pembaruan yang tertinggal." },
+      { icon: "filecheck", t: "Laporan berurutan risiko", d: "Temuan, bukti, dampak, dan cara memperbaikinya." },
+      { icon: "check", t: "Uji ulang", d: "Celah yang sudah diperbaiki diperiksa kembali." },
+    ],
+    projects: [],
+    faqs: [
+      { q: "Apa bedanya pentest dengan vulnerability scan?", a: "Vulnerability scan memakai alat otomatis untuk mendaftar kemungkinan celah. Pentest melangkah lebih jauh: penguji mencoba mengeksploitasi celah itu secara manual untuk membuktikan dampaknya dan menyingkirkan temuan palsu." },
+      { q: "Apakah pengujian mengganggu sistem yang sedang berjalan?", a: "Pengujian dijadwalkan dan dibatasi ruang lingkupnya bersama Anda. Untuk sistem kritis, pengujian bisa dilakukan di lingkungan staging." },
+      { q: "Apa yang kami terima setelah pengujian?", a: "Laporan berisi daftar temuan, tingkat risiko, bukti, dan rekomendasi perbaikan, serta sesi penjelasan bersama tim Anda." },
+      { q: "Apakah membantu kepatuhan UU PDP?", a: "Ya. Pengujian keamanan membantu membuktikan bahwa langkah teknis untuk melindungi data pribadi sudah diterapkan dan diperiksa." },
+    ],
+  },
+  {
+    slug: "chatbot-whatsapp-ai",
+    spesifik: true,
+    parent: "konsultan-ai",
+    icon: "bot",
+    name: "Jasa Pembuatan Chatbot WhatsApp AI",
+    metaTitle: "Jasa Pembuatan Chatbot WhatsApp AI untuk Bisnis & Instansi",
+    metaDescription:
+      "Jasa pembuatan chatbot WhatsApp AI dengan WhatsApp Business API resmi: menjawab 24 jam dari data Anda sendiri (RAG) dan meneruskan ke petugas bila perlu.",
+    h1: "Jasa pembuatan chatbot WhatsApp AI",
+    lead: "Asisten di WhatsApp yang menjawab pelanggan atau warga 24 jam memakai data resmi Anda, dan menyerahkan ke petugas saat perlu.",
+    updated: "2026-12-21",
+    highlight: "jare-ai",
+    intro: [
+      "Hampir semua pelanggan dan warga di Indonesia memakai WhatsApp, sehingga admin sering kewalahan menjawab pertanyaan yang sama berulang kali. Chatbot WhatsApp berbasis AI memahami pertanyaan yang ditulis bebas, mencari jawabannya di dokumen resmi Anda, lalu membalas dengan bahasa yang mudah dipahami.",
+      "Kami membangun Jare-AI untuk Kementerian Komunikasi & Digital: chatbot WhatsApp berbasis Gemini dan RAG yang menjawab pertanyaan masyarakat 24 jam memakai data resmi kementerian, terhubung lewat WhatsApp Business API resmi, dan meneruskan pertanyaan yang tidak bisa dijawab ke petugas.",
+    ],
+    problems: [
+      { t: "Admin kewalahan", d: "Pertanyaan yang sama dijawab berulang kali setiap hari." },
+      { t: "Pesan di luar jam kerja tidak terjawab", d: "Calon pelanggan pindah ke tempat lain." },
+      { t: "Chatbot menu terasa kaku", d: "Pengguna harus mengetik angka dan sering tersesat." },
+    ],
+    features: [
+      { icon: "chat", t: "WhatsApp Business API resmi", d: "Bukan aplikasi tidak resmi yang berisiko nomor diblokir." },
+      { icon: "database", t: "Menjawab dari data Anda (RAG)", d: "Jawaban diambil dari dokumen, SOP, dan daftar harga resmi." },
+      { icon: "users", t: "Serah ke petugas", d: "Pertanyaan sulit atau keluhan diteruskan ke manusia." },
+      { icon: "calendar", t: "Catat pesanan & janji temu", d: "Data dari percakapan masuk ke sistem Anda." },
+      { icon: "lock", t: "Aman & sesuai UU PDP", d: "Akses dibatasi dan data percakapan dikelola dengan jelas." },
+      { icon: "chart", t: "Pantau pertanyaan", d: "Lihat pertanyaan yang belum terjawab untuk melengkapi data." },
+    ],
+    projects: ["jare-ai"],
+    faqs: [
+      { q: "Apakah nomor WhatsApp saya bisa dipakai?", a: "Bisa, setelah didaftarkan ke WhatsApp Business Platform. Kami jelaskan dulu konsekuensinya terhadap aplikasi WhatsApp yang sedang Anda pakai di nomor tersebut sebelum pendaftaran." },
+      { q: "Bagaimana jika chatbot tidak tahu jawabannya?", a: "Chatbot dirancang untuk mengaku tidak tahu dan meneruskan percakapan ke petugas, bukan mengarang jawaban." },
+      { q: "Berapa lama pembuatannya?", a: "Chatbot WhatsApp AI dengan basis pengetahuan dasar biasanya siap dalam 2–4 minggu. Integrasi yang lebih dalam ke sistem internal bisa lebih lama." },
+      { q: "Apa saja biaya rutinnya?", a: "Selain biaya pembuatan, ada biaya pemakaian WhatsApp Business API dan model AI yang dihitung per pemakaian, serta biaya server. Rinciannya kami jelaskan di proposal." },
+    ],
+  },
+  {
+    slug: "ai-agent",
+    spesifik: true,
+    parent: "konsultan-ai",
+    icon: "zap",
+    name: "AI Agent untuk Bisnis",
+    metaTitle: "Jasa Pembuatan AI Agent untuk Bisnis & Instansi",
+    metaDescription:
+      "Jasa pembuatan AI agent untuk bisnis dan instansi: AI yang menjalankan tugas berulang seperti merangkum dokumen, menyusun draf laporan, dan mengisi data ke sistem.",
+    h1: "AI agent yang mengerjakan tugas berulang di bisnis Anda",
+    lead: "Bukan sekadar menjawab pertanyaan: AI agent menjalankan langkah-langkah kerja, memakai sistem Anda, dan meminta persetujuan manusia di titik penting.",
+    updated: "2026-12-21",
+    intro: [
+      "Chatbot menjawab pertanyaan, sedangkan AI agent menjalankan tugas. Contohnya membaca email atau dokumen yang masuk, mengambil data yang dibutuhkan, mengisinya ke sistem, lalu menyusun draf laporan untuk diperiksa. Pekerjaan administratif yang berulang bisa jauh lebih cepat selesai.",
+      "Kunci AI agent yang aman adalah batasan yang jelas: tugas apa yang boleh dikerjakan, sistem mana yang boleh diakses, dan langkah mana yang wajib disetujui manusia. Kami merancang batasan itu bersama Anda, memulai dari satu proses yang sempit, lalu memperluasnya setelah hasilnya terbukti.",
+    ],
+    problems: [
+      { t: "Pekerjaan administratif berulang", d: "Menyalin data, merangkum dokumen, dan menyusun laporan rutin." },
+      { t: "Tim kecil, volume besar", d: "Jumlah dokumen dan permintaan terus naik." },
+      { t: "Khawatir AI bertindak sendiri", d: "Butuh kendali dan jejak atas setiap tindakan AI." },
+    ],
+    features: [
+      { icon: "book", t: "Membaca & merangkum dokumen", d: "Surat, laporan, dan notulen dirangkum otomatis." },
+      { icon: "database", t: "Mengisi data ke sistem", d: "Data dari dokumen masuk ke aplikasi atau spreadsheet." },
+      { icon: "filecheck", t: "Draf laporan", d: "Laporan rutin disusun untuk diperiksa manusia." },
+      { icon: "users", t: "Persetujuan manusia", d: "Langkah penting menunggu konfirmasi petugas." },
+      { icon: "lock", t: "Akses terbatas & tercatat", d: "Setiap tindakan AI dicatat dan bisa ditelusuri." },
+      { icon: "puzzle", t: "Integrasi sistem", d: "Tersambung ke email, WhatsApp, CRM, atau aplikasi internal." },
+    ],
+    projects: [],
+    faqs: [
+      { q: "Apa bedanya AI agent dengan chatbot?", a: "Chatbot menjawab pertanyaan dalam percakapan. AI agent menjalankan rangkaian langkah kerja, misalnya membaca dokumen, mengisi data ke sistem, dan menyusun laporan, dengan batasan yang ditentukan." },
+      { q: "Apakah AI agent aman dipakai?", a: "Aman bila dirancang dengan batasan: akses hanya ke sistem yang diperlukan, langkah penting menunggu persetujuan manusia, dan setiap tindakan tercatat." },
+      { q: "Model AI apa yang dipakai?", a: "Kami memilih model sesuai kebutuhan dan anggaran, misalnya Gemini atau ChatGPT, dan bisa menggantinya di kemudian hari tanpa membangun ulang sistem." },
+      { q: "Bagaimana memulainya?", a: "Pilih satu proses yang paling sering diulang dan aturannya jelas. Kami petakan langkahnya, membangun versi awal, lalu mengukur waktu yang dihemat sebelum memperluasnya." },
     ],
   },
 ];
 
-// Menu atas memuat layanan utama; layanan teknis tampil di footer, halaman layanan, dan halaman wilayah
-export const LAYANAN_UTAMA = SERVICE_PAGES.filter((p) => !p.teknis);
+// Menu atas memuat layanan utama; layanan teknis tampil di footer, halaman layanan, dan halaman wilayah.
+// Layanan spesifik (spesifik: true) ditautkan dari halaman induknya dan dari /services.
+export const LAYANAN_UTAMA = SERVICE_PAGES.filter((p) => !p.teknis && !p.spesifik);
 export const LAYANAN_TEKNIS = SERVICE_PAGES.filter((p) => p.teknis);
+export const LAYANAN_SPESIFIK = SERVICE_PAGES.filter((p) => p.spesifik);
 
 export const getServicePage = (slug) => SERVICE_PAGES.find((p) => p.slug === slug);
