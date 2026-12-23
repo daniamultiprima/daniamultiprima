@@ -7,7 +7,7 @@ import { HARGA_MULAI_LABEL } from "@/lib/site";
 //   updated  opsional: tanggal isi diperbarui secara nyata (bukan hanya tanggalnya). Dipakai untuk dateModified & sitemap.
 //   author   opsional: kunci penulis di AUTHORS (lib/content.js). Tanpa ini dipakai DEFAULT_AUTHOR.
 //   related  halaman layanan terkait; relatedLabel opsional untuk teks tombolnya.
-// Artikel SIMRS/RME dipindah ke simrs.dmp.bio (redirect 301 di next.config.mjs).
+// Artikel SIMRS/RME dipindah ke simrs.dania.id (redirect 301 di next.config.mjs).
 const POSTS_1 = [
   {
     slug: "biaya-pembuatan-website-medan",

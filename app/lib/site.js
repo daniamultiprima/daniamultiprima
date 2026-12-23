@@ -1,12 +1,12 @@
 export const SITE = {
-  url: "https://dmp.bio",
+  url: "https://dania.id",
   name: "PT Dania Multi Prima",
   shortName: "Dania Multi Prima",
   foundingYear: 2017,
   phoneDisplay: "+62 813-8050-510",
   phoneE164: "+628138050510",
   waNumber: "628138050510",
-  email: "company@dmp.bio",
+  email: "company@dania.id",
   hours: "Senin–Sabtu, 09.00–17.00 WIB",
   address: {
     street: "Jl. Medan-Binjai, Km 14.5, Diski, Sunggal",
@@ -53,7 +53,7 @@ export const socialLinks = () =>
 // Produk SIMRS punya situs sendiri; ditautkan dari beberapa halaman agar pengunjung & mesin pencari menemukannya
 export const SIMRS = {
   name: "SIMRS DMP",
-  url: "https://simrs.dmp.bio",
+  url: "https://simrs.dania.id",
   tagline: "Aplikasi SIMRS lengkap, sudah terhubung BPJS & SATUSEHAT",
   desc: "224 menu dari pendaftaran sampai akuntansi: rekam medis elektronik, bridging BPJS & antrean Mobile JKN, SATUSEHAT, telemedicine, pembayaran QRIS, dan jurnal akuntansi otomatis.",
   links: [

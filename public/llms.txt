@@ -3,75 +3,75 @@
 > IT consultant, AI consultant, and software house in Indonesia, founded in 2017 (head office: Deli Serdang, North Sumatra). Serves government agencies, hospitals, universities, and businesses across Indonesia; most clients are in North Sumatra (Medan, Deli Serdang, Binjai, Serdang Bedagai, Tanjung Balai), plus West Sumatra and Jakarta.
 
 ## Service areas
-- [Service areas across Indonesia](https://dmp.bio/wilayah) — provinces and regencies/cities, with client projects listed per region
-- [Projects and clients in Medan](https://dmp.bio/wilayah/sumatera-utara/kota-medan)
+- [Service areas across Indonesia](https://dania.id/wilayah) — provinces and regencies/cities, with client projects listed per region
+- [Projects and clients in Medan](https://dania.id/wilayah/sumatera-utara/kota-medan)
 
 ## Head-office pages (Medan)
-- [Software house in Medan](https://dmp.bio/) — the home page
-- [Website development in Medan](https://dmp.bio/jasa-pembuatan-website-medan)
-- [App development in Medan](https://dmp.bio/jasa-pembuatan-aplikasi-medan)
-- [IT consultant in Medan](https://dmp.bio/konsultan-it-medan)
-- [SEO services in Medan](https://dmp.bio/jasa-seo-medan)
-- [CCTV installation in Medan](https://dmp.bio/jasa-pemasangan-cctv-medan)
+- [Software house in Medan](https://dania.id/) — the home page
+- [Website development in Medan](https://dania.id/jasa-pembuatan-website-medan)
+- [App development in Medan](https://dania.id/jasa-pembuatan-aplikasi-medan)
+- [IT consultant in Medan](https://dania.id/konsultan-it-medan)
+- [SEO services in Medan](https://dania.id/jasa-seo-medan)
+- [CCTV installation in Medan](https://dania.id/jasa-pemasangan-cctv-medan)
 
 ## Key services
-- [IT consulting](https://dmp.bio/services/konsultan-it): technology audits, digital transformation roadmaps, procurement documents (KAK/TOR)
-- [AI consulting](https://dmp.bio/services/konsultan-ai): WhatsApp AI chatbots, AI agents, RAG, ChatGPT/Gemini integration
-- [App development](https://dmp.bio/services/pembuatan-aplikasi): Android, iOS, web, ERP, POS, HRIS
-- [Website development](https://dmp.bio/services/pembuatan-website): company profiles, e-commerce, government portals
-- [SPBE & smart city](https://dmp.bio/services/spbe-smart-city): executive dashboards, e-office, citizen reporting apps
-- [Cybersecurity](https://dmp.bio/services/keamanan-siber): penetration testing, server hardening, Indonesian PDP Law compliance
+- [IT consulting](https://dania.id/services/konsultan-it): technology audits, digital transformation roadmaps, procurement documents (KAK/TOR)
+- [AI consulting](https://dania.id/services/konsultan-ai): WhatsApp AI chatbots, AI agents, RAG, ChatGPT/Gemini integration
+- [App development](https://dania.id/services/pembuatan-aplikasi): Android, iOS, web, ERP, POS, HRIS
+- [Website development](https://dania.id/services/pembuatan-website): company profiles, e-commerce, government portals
+- [SPBE & smart city](https://dania.id/services/spbe-smart-city): executive dashboards, e-office, citizen reporting apps
+- [Cybersecurity](https://dania.id/services/keamanan-siber): penetration testing, server hardening, Indonesian PDP Law compliance
 
 ## Specific services
-- [Information system development](https://dmp.bio/services/pembuatan-sistem-informasi): data, approval workflows, and automatic reports for agencies and universities
-- [Civil servant attendance app (e-presensi)](https://dmp.bio/services/aplikasi-absensi-asn): GPS geofencing and face recognition
-- [E-office (TNDE)](https://dmp.bio/services/aplikasi-e-office): incoming/outgoing letters and digital dispositions
-- [School admission app (PPDB/SPMB)](https://dmp.bio/services/aplikasi-ppdb-spmb): online registration with automatic zoning distance
-- [LMS & e-learning](https://dmp.bio/services/pembuatan-lms): online classes, quizzes, computer-based tests, course payments
-- [Online store development](https://dmp.bio/services/pembuatan-toko-online): catalog, checkout, local and international payments, stock
-- [Website & app maintenance](https://dmp.bio/services/maintenance-website-aplikasi): security updates, backups, bug fixes
-- [UI/UX design](https://dmp.bio/services/desain-ui-ux): user research, wireframes, clickable prototypes
-- [Penetration testing](https://dmp.bio/services/jasa-pentest): web, mobile, API, and network, OWASP-based
-- [WhatsApp AI chatbot](https://dmp.bio/services/chatbot-whatsapp-ai): official WhatsApp Business API, answers from your own data (RAG)
-- [AI agents](https://dmp.bio/services/ai-agent): AI that runs repetitive tasks with human approval
+- [Information system development](https://dania.id/services/pembuatan-sistem-informasi): data, approval workflows, and automatic reports for agencies and universities
+- [Civil servant attendance app (e-presensi)](https://dania.id/services/aplikasi-absensi-asn): GPS geofencing and face recognition
+- [E-office (TNDE)](https://dania.id/services/aplikasi-e-office): incoming/outgoing letters and digital dispositions
+- [School admission app (PPDB/SPMB)](https://dania.id/services/aplikasi-ppdb-spmb): online registration with automatic zoning distance
+- [LMS & e-learning](https://dania.id/services/pembuatan-lms): online classes, quizzes, computer-based tests, course payments
+- [Online store development](https://dania.id/services/pembuatan-toko-online): catalog, checkout, local and international payments, stock
+- [Website & app maintenance](https://dania.id/services/maintenance-website-aplikasi): security updates, backups, bug fixes
+- [UI/UX design](https://dania.id/services/desain-ui-ux): user research, wireframes, clickable prototypes
+- [Penetration testing](https://dania.id/services/jasa-pentest): web, mobile, API, and network, OWASP-based
+- [WhatsApp AI chatbot](https://dania.id/services/chatbot-whatsapp-ai): official WhatsApp Business API, answers from your own data (RAG)
+- [AI agents](https://dania.id/services/ai-agent): AI that runs repetitive tasks with human approval
 
 ## Technical services
-- [Network installation & fiber optic](https://dmp.bio/services/instalasi-jaringan): LAN, WiFi, fiber optic, Mikrotik/Cisco, VLAN, inter-office VPN
-- [CCTV installation & smart CCTV](https://dmp.bio/services/pemasangan-cctv): IP cameras, mobile monitoring, video analytics, face recognition
-- [Server, VPS & cloud](https://dmp.bio/services/server-cloud): server setup, AWS/GCP, hardening, automated backups, 24-hour monitoring
-- [IT support & maintenance](https://dmp.bio/services/it-support): monthly support contracts for offices, schools, clinics, and government agencies
-- [ERP & CRM development](https://dmp.bio/services/erp-crm): finance, inventory, purchasing, sales, HR, customer pipeline
-- [System integration & API](https://dmp.bio/services/integrasi-api): payment gateways & QRIS, BPJS, SATUSEHAT, WhatsApp Business API, marketplaces
-- [SEO services](https://dmp.bio/services/jasa-seo): technical SEO, Core Web Vitals, keyword content, Google Business Profile
-- [IT & AI training](https://dmp.bio/services/pelatihan-it): practical AI, basic cybersecurity, spreadsheet/data skills for employees and civil servants
-- [Dashboards & data analytics](https://dmp.bio/services/dashboard-analitik): real-time executive dashboards for companies and local governments
-- [Internet of Things](https://dmp.bio/services/internet-of-things): sensors, hospital nurse call, asset tracking, automatic alerts
+- [Network installation & fiber optic](https://dania.id/services/instalasi-jaringan): LAN, WiFi, fiber optic, Mikrotik/Cisco, VLAN, inter-office VPN
+- [CCTV installation & smart CCTV](https://dania.id/services/pemasangan-cctv): IP cameras, mobile monitoring, video analytics, face recognition
+- [Server, VPS & cloud](https://dania.id/services/server-cloud): server setup, AWS/GCP, hardening, automated backups, 24-hour monitoring
+- [IT support & maintenance](https://dania.id/services/it-support): monthly support contracts for offices, schools, clinics, and government agencies
+- [ERP & CRM development](https://dania.id/services/erp-crm): finance, inventory, purchasing, sales, HR, customer pipeline
+- [System integration & API](https://dania.id/services/integrasi-api): payment gateways & QRIS, BPJS, SATUSEHAT, WhatsApp Business API, marketplaces
+- [SEO services](https://dania.id/services/jasa-seo): technical SEO, Core Web Vitals, keyword content, Google Business Profile
+- [IT & AI training](https://dania.id/services/pelatihan-it): practical AI, basic cybersecurity, spreadsheet/data skills for employees and civil servants
+- [Dashboards & data analytics](https://dania.id/services/dashboard-analitik): real-time executive dashboards for companies and local governments
+- [Internet of Things](https://dania.id/services/internet-of-things): sensors, hospital nurse call, asset tracking, automatic alerts
 
 ## Product: SIMRS DMP (hospital information system)
-DMP's own hospital information system has a dedicated site at https://simrs.dmp.bio (full product details at https://simrs.dmp.bio/llms.txt).
-- [SIMRS DMP](https://simrs.dmp.bio): 224 menus from registration to accounting; electronic medical records, BPJS bridging & Mobile JKN queue, SATUSEHAT, telemedicine, QRIS payments, automatic accounting journals; free demo accounts
-- [SIMRS features](https://simrs.dmp.bio/fitur) · [BPJS bridging](https://simrs.dmp.bio/bridging-bpjs) · [SATUSEHAT integration](https://simrs.dmp.bio/satusehat) · [SIMRS in Medan](https://simrs.dmp.bio/simrs-medan)
+DMP's own hospital information system has a dedicated site at https://simrs.dania.id (full product details at https://simrs.dania.id/llms.txt).
+- [SIMRS DMP](https://simrs.dania.id): 224 menus from registration to accounting; electronic medical records, BPJS bridging & Mobile JKN queue, SATUSEHAT, telemedicine, QRIS payments, automatic accounting journals; free demo accounts
+- [SIMRS features](https://simrs.dania.id/fitur) · [BPJS bridging](https://simrs.dania.id/bridging-bpjs) · [SATUSEHAT integration](https://simrs.dania.id/satusehat) · [SIMRS in Medan](https://simrs.dania.id/simrs-medan)
 
 ## Case studies
-- [Jare-AI: WhatsApp AI chatbot for Komdigi](https://dmp.bio/portfolio/jare-ai)
-- [Integrated SIMRS for RSUD Drs. H. Amri Tambunan](https://dmp.bio/portfolio/simrs-amri)
-- [Regional finance dashboard for Pemkab Serdang Bedagai](https://dmp.bio/portfolio/dashboard-sergai)
-- [Project management dashboard for Telkom Indonesia](https://dmp.bio/portfolio/telkom-pm)
-- [Lecturer credit & remuneration system for Universitas Sumatera Utara](https://dmp.bio/portfolio/usu-pak)
-- [Online course platform (LMS) for AJ ThinkLab](https://dmp.bio/portfolio/ajthinklab)
-- [Online school admission for Pemko Tanjung Balai](https://dmp.bio/portfolio/spmb-tjb)
-- [E-Mas smart city app for Pemko Binjai](https://dmp.bio/portfolio/emas-binjai)
-- [Civil servant attendance app for Pemko Binjai](https://dmp.bio/portfolio/absensi-binjai)
-- [Si-Kakakade e-office for DPRD Deli Serdang](https://dmp.bio/portfolio/dprd-eoffice)
+- [Jare-AI: WhatsApp AI chatbot for Komdigi](https://dania.id/portfolio/jare-ai)
+- [Integrated SIMRS for RSUD Drs. H. Amri Tambunan](https://dania.id/portfolio/simrs-amri)
+- [Regional finance dashboard for Pemkab Serdang Bedagai](https://dania.id/portfolio/dashboard-sergai)
+- [Project management dashboard for Telkom Indonesia](https://dania.id/portfolio/telkom-pm)
+- [Lecturer credit & remuneration system for Universitas Sumatera Utara](https://dania.id/portfolio/usu-pak)
+- [Online course platform (LMS) for AJ ThinkLab](https://dania.id/portfolio/ajthinklab)
+- [Online school admission for Pemko Tanjung Balai](https://dania.id/portfolio/spmb-tjb)
+- [E-Mas smart city app for Pemko Binjai](https://dania.id/portfolio/emas-binjai)
+- [Civil servant attendance app for Pemko Binjai](https://dania.id/portfolio/absensi-binjai)
+- [Si-Kakakade e-office for DPRD Deli Serdang](https://dania.id/portfolio/dprd-eoffice)
 
 ## Guides (Indonesian)
-- [Biaya pembuatan website di Medan](https://dmp.bio/artikel/biaya-pembuatan-website-medan)
-- [Cara memilih software house](https://dmp.bio/artikel/cara-memilih-software-house)
-- [Apa itu software house](https://dmp.bio/artikel/apa-itu-software-house)
-- [Website atau aplikasi](https://dmp.bio/artikel/website-atau-aplikasi)
-- [Apa itu SPBE](https://dmp.bio/artikel/apa-itu-spbe)
-- [UU PDP untuk perusahaan](https://dmp.bio/artikel/uu-pdp-untuk-perusahaan)
-- [Chatbot WhatsApp AI untuk bisnis](https://dmp.bio/artikel/chatbot-whatsapp-ai-untuk-bisnis)
+- [Biaya pembuatan website di Medan](https://dania.id/artikel/biaya-pembuatan-website-medan)
+- [Cara memilih software house](https://dania.id/artikel/cara-memilih-software-house)
+- [Apa itu software house](https://dania.id/artikel/apa-itu-software-house)
+- [Website atau aplikasi](https://dania.id/artikel/website-atau-aplikasi)
+- [Apa itu SPBE](https://dania.id/artikel/apa-itu-spbe)
+- [UU PDP untuk perusahaan](https://dania.id/artikel/uu-pdp-untuk-perusahaan)
+- [Chatbot WhatsApp AI untuk bisnis](https://dania.id/artikel/chatbot-whatsapp-ai-untuk-bisnis)
 
 ## Credentials
 - Registered vendor on E-Katalog LKPP (INAPROC)
@@ -83,8 +83,8 @@ Ministry of Communication and Digital Affairs (Komdigi), Telkom Indonesia, Unive
 
 ## Contact
 - Phone / WhatsApp: +62 813-8050-510
-- Email: company@dmp.bio
+- Email: company@dania.id
 - Address: Jl. Medan-Binjai, Km 14.5, Diski, Sunggal, Deli Serdang, Sumatera Utara 20351, Indonesia
 - Hours: Monday–Saturday, 09:00–17:00 WIB (UTC+7)
-- Website: https://dmp.bio
-- Privacy policy: https://dmp.bio/kebijakan-privasi · Terms: https://dmp.bio/syarat-ketentuan
+- Website: https://dania.id
+- Privacy policy: https://dania.id/kebijakan-privasi · Terms: https://dania.id/syarat-ketentuan

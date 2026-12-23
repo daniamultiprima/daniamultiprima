@@ -1,6 +1,6 @@
 // Kirim seluruh URL sitemap ke IndexNow (Bing, Yandex, Seznam, Naver).
 // Jalankan setelah deploy:  npm run indexnow
-const HOST = "dmp.bio";
+const HOST = "dania.id";
 const KEY = "847ff53c1bc6c9a6c36070048d80a1ff";
 
 const xml = await (await fetch(`https://${HOST}/sitemap.xml`)).text();

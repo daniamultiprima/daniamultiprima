@@ -10,7 +10,7 @@ import { HARGA_MULAI_LABEL } from "./site";
 //   highlight id proyek di content.js yang ditampilkan sebagai studi kasus
 //   process   langkah kerja khusus layanan ini (bila kosong, dipakai langkah umum)
 //
-// Halaman SIMRS dipindah ke situs produknya, simrs.dmp.bio (audit SEO 21 Des 2026); /services/simrs dialihkan 301.
+// Halaman SIMRS dipindah ke situs produknya, simrs.dania.id (audit SEO 21 Des 2026); /services/simrs dialihkan 301.
 
 export const SERVICE_PAGES = [
   {
@@ -591,7 +591,7 @@ export const SERVICE_PAGES = [
       { q: "Apakah perangkat IoT harus terhubung internet terus?", a: "Tidak harus. Perangkat bisa menyimpan data sementara saat koneksi putus lalu mengirimkannya kembali. Untuk lokasi tanpa sinyal seluler, ada pilihan radio jarak jauh seperti LoRa." },
       { q: "Apakah bisa memakai perangkat yang sudah ada?", a: "Tergantung jenis dan protokolnya. Kami periksa dulu apakah perangkat tersebut bisa dibaca datanya." },
       { q: "Berapa lama baterai sensor bertahan?", a: "Tergantung jenis sensor dan seberapa sering data dikirim. Perkiraannya dihitung saat perancangan." },
-      { q: "Apakah cocok untuk rumah sakit?", a: "Cocok, misalnya nurse call dan pemantauan suhu lemari obat atau vaksin. Untuk sistem informasi rumah sakit secara menyeluruh, lihat juga produk SIMRS DMP di simrs.dmp.bio." },
+      { q: "Apakah cocok untuk rumah sakit?", a: "Cocok, misalnya nurse call dan pemantauan suhu lemari obat atau vaksin. Untuk sistem informasi rumah sakit secara menyeluruh, lihat juga produk SIMRS DMP di simrs.dania.id." },
     ],
   },
 

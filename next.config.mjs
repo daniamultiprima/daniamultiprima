@@ -2,7 +2,9 @@ import dns from "dns";
 dns.setDefaultResultOrder("ipv4first");
 
 const isDev = process.env.NODE_ENV !== "production";
-// ID Google Analytics 4 (properti dmp.bio). Hanya aktif di build produksi agar kunjungan saat pengembangan tidak tercatat.
+// Domain utama situs (sama dengan SITE.url di app/lib/site.js)
+const SITE_URL = "https://dania.id";
+// ID Google Analytics 4 (properti situs DMP). Hanya aktif di build produksi agar kunjungan saat pengembangan tidak tercatat.
 // Bisa ditimpa lewat environment variable NEXT_PUBLIC_GA_ID di Vercel.
 const gaId = process.env.NEXT_PUBLIC_GA_ID || (isDev ? "" : "G-W4Y1Z30VYB");
 
@@ -56,20 +58,28 @@ const nextConfig = {
   },
   async redirects() {
     // statusCode 301 (bukan permanent: true yang menghasilkan 308) sesuai rekomendasi audit SEO 21 Des 2026.
-    return [
+    // URL lama yang dipindah. Tujuan berupa path ("/…") berarti halaman di domain ini (https://dania.id).
+    const MOVED = [
       // Beberapa tombol lama mengarah ke /contact (404)
-      { source: "/contact", destination: "/contacts", statusCode: 301 },
+      ["/contact", "/contacts"],
       // Keyword "software house medan" dipegang beranda; isi unik halaman ini sudah dipindah ke beranda
-      { source: "/software-house-medan", destination: "/", statusCode: 301 },
+      ["/software-house-medan", "/"],
       // SIMRS jadi situs produk mandiri di subdomain
-      { source: "/services/simrs", destination: "https://simrs.dmp.bio/", statusCode: 301 },
-      {
-        source: "/artikel/rekam-medis-elektronik-satusehat",
-        destination: "https://simrs.dmp.bio/artikel/rekam-medis-elektronik-permenkes-24-2022",
-        statusCode: 301,
-      },
+      ["/services/simrs", "https://simrs.dania.id/"],
+      ["/artikel/rekam-medis-elektronik-satusehat", "https://simrs.dania.id/artikel/rekam-medis-elektronik-permenkes-24-2022"],
       // URL target SearchAction lama di schema (halaman pencarian tidak pernah ada)
-      { source: "/search", destination: "/", statusCode: 301 },
+      ["/search", "/"],
+    ];
+    // Pindah domain dmp.bio → dania.id (23 Des 2026). dmp.bio tetap terpasang di project Vercel ini agar tautan lama
+    // (backlink, bookmark, hasil Google) tidak putus; 301 per-path memindahkan sinyal SEO ke halaman yang sama di dania.id.
+    const OLD_HOSTS = ["dmp.bio", "www.dmp.bio"];
+    const abs = (to) => (to.startsWith("http") ? to : `${SITE_URL}${to}`);
+    return [
+      // URL lama di domain lama langsung ke tujuan akhirnya (satu kali pengalihan, bukan dua)
+      ...OLD_HOSTS.flatMap((host) => MOVED.map(([source, to]) => ({ source, has: [{ type: "host", value: host }], destination: abs(to), statusCode: 301 }))),
+      // Semua URL lain di domain lama → path yang sama di domain baru
+      ...OLD_HOSTS.map((host) => ({ source: "/:path*", has: [{ type: "host", value: host }], destination: `${SITE_URL}/:path*`, statusCode: 301 })),
+      ...MOVED.map(([source, destination]) => ({ source, destination, statusCode: 301 })),
     ];
   },
 };

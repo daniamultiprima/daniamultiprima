@@ -14,7 +14,7 @@ const logo = () => (logoCache ??= readFile(path.join(process.cwd(), "public/bran
 const INK = "#0F1A33";
 const BLUE = "#2563EB";
 
-export async function ogImage({ kicker, title, footer = "dmp.bio · software house & konsultan IT sejak 2017" }) {
+export async function ogImage({ kicker, title, footer = "dania.id · software house & konsultan IT sejak 2017" }) {
   const [data, logoSrc] = await Promise.all([font(), logo()]);
   const size = title.length > 60 ? 54 : title.length > 40 ? 62 : 72;
   return new ImageResponse(

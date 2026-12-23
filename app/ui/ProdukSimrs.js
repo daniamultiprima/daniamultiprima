@@ -1,7 +1,7 @@
 import PixelIcon from "./PixelIcon";
 import { SIMRS } from "@/lib/site";
 
-// Kotak produk SIMRS DMP: menautkan ke situs produknya (simrs.dmp.bio) dengan teks tautan yang deskriptif
+// Kotak produk SIMRS DMP: menautkan ke situs produknya (simrs.dania.id) dengan teks tautan yang deskriptif
 export default function ProdukSimrs({ className = "" }) {
   return (
     <div className={`px-box px-drop grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:items-center ${className}`} style={{ "--bg": "#DCE8FF" }}>
