@@ -61,6 +61,7 @@ export const SIMRS = {
     { name: "Bridging BPJS", path: "/bridging-bpjs" },
     { name: "Integrasi SATUSEHAT", path: "/satusehat" },
     { name: "SIMRS di Medan", path: "/simrs-medan" },
+    { name: "Harga SIMRS", path: "/harga" },
     { name: "Apa itu SIMRS?", path: "/artikel/apa-itu-simrs" },
   ],
 };

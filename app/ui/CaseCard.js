@@ -3,7 +3,9 @@ import Link from "next/link";
 import { CASE_IDS } from "@/lib/case-studies";
 
 // dense: di HP tampil sebagai baris ringkas (logo kiri, teks kanan) untuk daftar panjang
-export default function CaseCard({ p, dense = false }) {
+// current: slug halaman layanan yang sedang dibuka, agar kartu tidak menautkan halaman itu sendiri
+export default function CaseCard({ p, dense = false, current }) {
+  const service = !CASE_IDS.has(p.id) && p.service && p.service.slug !== current ? p.service : null;
   return (
     <article className={`px-box px-drop px-lift group relative flex h-full flex-col ${dense ? "max-sm:flex-row" : ""}`}>
       <div className={`relative aspect-[16/9] bg-white bg-pixel-dots ${dense ? "max-sm:aspect-auto max-sm:w-[96px] max-sm:shrink-0 max-sm:border-r-[3px] max-sm:border-ink" : ""}`}>
@@ -37,6 +39,11 @@ export default function CaseCard({ p, dense = false }) {
           ))}
         </ul>
         {CASE_IDS.has(p.id) && <p className={`mt-4 text-[14px] font-bold text-brand-800 ${dense ? "max-sm:mt-2" : ""}`}>Baca studi kasus →</p>}
+        {service && (
+          <Link href={`/services/${service.slug}`} className={`mt-4 self-start text-[14px] font-bold text-brand-800 hover:underline ${dense ? "max-sm:mt-2" : ""}`}>
+            {service.name} →
+          </Link>
+        )}
       </div>
     </article>
   );

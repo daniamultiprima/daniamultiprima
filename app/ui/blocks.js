@@ -251,12 +251,12 @@ export function ServiceShowcase() {
   );
 }
 
-export function CaseGrid({ projects }) {
+export function CaseGrid({ projects, current }) {
   return (
     <RevealGroup className="swipe-m grid gap-8 md:grid-cols-2 lg:grid-cols-3">
       {projects.map((p) => (
         <RevealItem key={p.id} className="h-full">
-          <CaseCard p={p} />
+          <CaseCard p={p} current={current} />
         </RevealItem>
       ))}
     </RevealGroup>

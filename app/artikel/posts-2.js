@@ -28,7 +28,9 @@ export const POSTS_2 = [
           <li>Analisis kebutuhan dan perancangan alur sistem</li>
           <li>Desain tampilan (UI/UX) dan prototipe</li>
           <li>Pemrograman aplikasi web, mobile, dan backend</li>
-          <li>Pengujian, termasuk pengujian keamanan</li>
+          <li>
+            Pengujian, termasuk <Link href="/services/jasa-pentest">pengujian keamanan</Link>
+          </li>
           <li>Pemasangan di server, pelatihan pengguna, dan perawatan</li>
         </ul>
         <h2>Software house, freelancer, atau konsultan IT?</h2>
@@ -108,7 +110,8 @@ export const POSTS_2 = [
         <h2>Jangan lupa biaya setelah jadi</h2>
         <p>
           Website membutuhkan domain, hosting, dan pembaruan keamanan. Aplikasi mobile menambah biaya publikasi di toko aplikasi dan pembaruan mengikuti
-          versi Android dan iOS terbaru. Hitung biaya ini sejak awal agar sistem tetap terawat.
+          versi Android dan iOS terbaru. Hitung biaya ini sejak awal agar sistem{" "}
+          <Link href="/services/maintenance-website-aplikasi">tetap terawat</Link>.
         </p>
         <p>
           Masih bingung? Lihat <Link href="/services/pembuatan-website">jasa pembuatan website</Link>,{" "}
@@ -263,7 +266,7 @@ export const POSTS_2 = [
             <strong>Hubungkan data antar-OPD</strong> lewat API supaya warga tidak mengisi data yang sama berulang kali.
           </li>
           <li>
-            <strong>Rapikan keamanan</strong>: hak akses, cadangan data, uji keamanan, dan tim tanggap insiden. Baca juga{" "}
+            <strong>Rapikan keamanan</strong>: hak akses, cadangan data, <Link href="/services/jasa-pentest">uji keamanan</Link>, dan tim tanggap insiden. Baca juga{" "}
             <Link href="/artikel/uu-pdp-untuk-perusahaan">hal yang perlu disiapkan untuk UU PDP</Link>.
           </li>
           <li>
@@ -350,7 +353,7 @@ export const POSTS_2 = [
           disimpan. Dari peta itu, celah keamanan dan kebijakan yang belum ada biasanya langsung terlihat.
         </p>
         <p>
-          Kami membantu pengujian keamanan dan pendampingan kepatuhan pada sisi teknis. Lihat <Link href="/services/keamanan-siber">layanan keamanan siber</Link>.
+          Kami membantu <Link href="/services/jasa-pentest">pengujian keamanan</Link> dan pendampingan kepatuhan pada sisi teknis. Lihat <Link href="/services/keamanan-siber">layanan keamanan siber</Link>.
         </p>
         <p className="text-[14px] text-ink-400">Catatan: ringkasan umum, bukan nasihat hukum. Untuk kepastian, rujuk teks resmi UU No. 27 Tahun 2022 dan konsultan hukum.</p>
       </>

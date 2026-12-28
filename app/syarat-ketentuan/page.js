@@ -45,7 +45,7 @@ export default function TermsPage() {
           <h2>1. Ketentuan umum</h2>
           <p>
             Syarat dan ketentuan ini berlaku bagi setiap orang yang memakai situs {DOMAIN} (&ldquo;Situs&rdquo;) dan bagi setiap pihak yang
-            memakai layanan {SITE.name} (&ldquo;DMP&rdquo;, &ldquo;kami&rdquo;). Dengan memakai Situs atau layanan kami, Anda dianggap telah
+            memakai layanan <Link href="/about">{SITE.name}</Link> (&ldquo;DMP&rdquo;, &ldquo;kami&rdquo;). Dengan memakai Situs atau layanan kami, Anda dianggap telah
             membaca dan menyetujui ketentuan ini.
           </p>
           <p>

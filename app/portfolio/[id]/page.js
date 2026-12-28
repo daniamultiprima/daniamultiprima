@@ -132,6 +132,23 @@ export default async function CaseStudyPage({ params }) {
                 )}
               </p>
             )}
+            {c.links?.length > 0 && (
+              <ul className="mt-3 space-y-2 text-[15px]">
+                {c.links.map((l) => (
+                  <li key={l.href}>
+                    {l.href.startsWith("http") ? (
+                      <a href={l.href} className="font-bold text-brand-800 hover:underline">
+                        {l.label} →
+                      </a>
+                    ) : (
+                      <Link href={l.href} className="font-bold text-brand-800 hover:underline">
+                        {l.label} →
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
           </Reveal>
           <div className="lg:col-span-7">
             <h2 className="t-h3">Kebutuhan klien</h2>

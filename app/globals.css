@@ -173,11 +173,12 @@
     @apply font-semibold text-brand-700 underline decoration-2 underline-offset-4;
   }
   .prose-px table {
-    @apply mt-6 w-full border-collapse bg-white text-[15px];
+    /* Di HP tabel digeser di dalam kotaknya sendiri, bukan melebarkan halaman */
+    @apply mt-6 block w-full overflow-x-auto border-collapse bg-white text-[15px] sm:table;
   }
   .prose-px th,
   .prose-px td {
-    @apply border-2 border-ink px-3 py-3 text-left align-top;
+    @apply min-w-[9rem] border-2 border-ink px-3 py-3 text-left align-top sm:min-w-0;
   }
   .prose-px th {
     @apply bg-brand-100 font-bold text-ink;

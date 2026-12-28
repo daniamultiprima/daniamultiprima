@@ -16,6 +16,7 @@
 // solution = yang kami bangun
 // service  = slug halaman layanan terkait (/services/…) atau URL lengkap
 // region   = kode kab/kota lokasi klien (lihat regions-data.json), null bila tidak spesifik
+// links    = opsional, tautan tambahan setelah "Layanan terkait": [{ href, label }]
 import { SIMRS } from "./site";
 
 export const CASE_STUDIES = [
@@ -45,6 +46,7 @@ export const CASE_STUDIES = [
       "SIMRS RSUD Amri Tambunan: pendaftaran online, rekam medis elektronik, farmasi, lab, kasir, dan klaim BPJS dalam satu sistem.",
     region: "12.07",
     service: SIMRS.url,
+    links: [{ href: `${SIMRS.url}/harga`, label: "Harga SIMRS DMP" }],
     need: "Rumah sakit membutuhkan satu sistem yang menyatukan layanan dari pendaftaran pasien sampai kasir dan klaim BPJS, agar data tidak dicatat berulang di banyak tempat.",
     solution: [
       "Pendaftaran pasien online",

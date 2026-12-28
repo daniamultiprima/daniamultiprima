@@ -1,3 +1,4 @@
+import Link from "next/link";
 import JsonLd from "@/ui/JsonLd";
 import PortfolioExplorer from "./PortfolioExplorer";
 import { CTA, PageHero, Section, SectionHead, Stats } from "@/ui/blocks";
@@ -40,7 +41,16 @@ export default function PortfolioPage() {
         </div>
       </PageHero>
       <Section>
-        <SectionHead kicker="Daftar proyek" title="Pilih sektor, lihat contohnya" className="mb-10" />
+        <SectionHead
+          kicker="Daftar proyek"
+          title="Pilih sektor, lihat contohnya"
+          className="mb-10"
+          action={
+            <Link href="/solutions" className="btn btn-light btn-sm shrink-0 self-start md:self-auto">
+              Solusi per sektor
+            </Link>
+          }
+        />
         <PortfolioExplorer />
       </Section>
       <CTA title="Proyek Anda berikutnya?" />

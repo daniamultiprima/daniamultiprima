@@ -45,7 +45,15 @@ export default function ServicesPage() {
         <CtaButtons />
       </PageHero>
       <Section dots>
-        <SectionHead kicker="Paling sering dicari" title="Layanan utama" />
+        <SectionHead
+          kicker="Paling sering dicari"
+          title="Layanan utama"
+          action={
+            <Link href="/solutions" className="btn btn-light btn-sm shrink-0 self-start md:self-auto">
+              Solusi per sektor
+            </Link>
+          }
+        />
         <div className="mt-14">
           <ServiceShowcase />
         </div>

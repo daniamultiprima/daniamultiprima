@@ -77,6 +77,7 @@ export const SERVICES = [
   { id: "consulting", cat: "Enterprise", icon: "handshake", title: "Konsultasi IT", desc: "Bingung mulai dari mana? Kami bantu petakan kebutuhan, pilih teknologi, dan hitung anggaran yang masuk akal.", slug: "konsultan-it" },
 ];
 
+// links (opsional): tautan tambahan yang tampil sebagai tombol di halaman /solutions, [{ label, href }]
 export const SECTORS = [
   {
     id: "gov",
@@ -96,6 +97,7 @@ export const SECTORS = [
     features: ["SIMRS terintegrasi (bridging BPJS)", "Rekam Medis Elektronik (RME)", "Integrasi SATUSEHAT Kemenkes", "Nurse call berbasis IoT"],
     // Produk SIMRS DMP punya situs sendiri
     href: SIMRS.url,
+    links: [{ label: "Harga SIMRS", href: `${SIMRS.url}/harga` }],
   },
   {
     id: "edu",
@@ -114,6 +116,10 @@ export const SECTORS = [
     desc: "Stok, keuangan, penjualan, dan SDM dalam satu sistem, ditambah AI yang membantu tim bekerja lebih cepat.",
     features: ["ERP & CRM custom", "Kasir (POS) multi-cabang", "Toko online & pembayaran", "HRIS & payroll"],
     href: "/services/erp-crm",
+    links: [
+      { label: "Toko online", href: "/services/pembuatan-toko-online" },
+      { label: "AI agent untuk bisnis", href: "/services/ai-agent" },
+    ],
   },
 ];
 
@@ -164,6 +170,8 @@ export const CLIENTS = [
 
 export const PROJECT_CATEGORIES = ["Semua", "Pemerintahan", "Kesehatan", "Pendidikan", "Bisnis"];
 
+// service (opsional): halaman layanan yang ditautkan dari kartu proyek yang belum punya studi kasus,
+// { slug, name }. Nama ditulis di sini agar kartu (juga dipakai komponen klien) tidak perlu memuat service-pages.js.
 export const PROJECTS = [
   { id: "jare-ai", featured: true, cat: "Pemerintahan", client: "Kementerian Komunikasi & Digital", title: "Jare-AI: Chatbot Layanan Publik", desc: "Chatbot WhatsApp berbasis Generative AI (Gemini + RAG) yang menjawab pertanyaan masyarakat 24 jam memakai data resmi kementerian.", tech: ["Gemini", "RAG", "WhatsApp API", "Next.js"], logo: "/images/clients/komdigi.png" },
   { id: "simrs-amri", featured: true, cat: "Kesehatan", client: "RSUD Drs. H. Amri Tambunan", title: "SIMRS Terintegrasi", desc: "Satu sistem untuk pendaftaran online, rekam medis elektronik, farmasi, lab, radiologi, sampai kasir dan klaim BPJS.", tech: ["PostgreSQL", "BPJS API", "Microservices"], logo: "/images/clients/tambunan.png" },
@@ -187,9 +195,9 @@ export const PROJECTS = [
   { id: "smk-cbt", cat: "Pendidikan", client: "SMKN 1 Binjai", title: "Ujian Online (CBT)", desc: "Ujian berbasis komputer dengan soal acak dan penilaian otomatis.", tech: ["CBT"], logo: "/images/clients/smkn1.png" },
   { id: "smp-web", cat: "Pendidikan", client: "SMP Darussalam Medan", title: "Website Sekolah", desc: "Profil sekolah, info guru, dan pendaftaran murid baru.", tech: ["Web", "CMS"], logo: "/images/clients/darussalam.png" },
   { id: "dds-web", cat: "Bisnis", client: "PT Dat Daramenta Sejahtera", title: "Website Korporat", desc: "Company profile perusahaan kelapa sawit yang modern dan ramah SEO.", tech: ["Next.js", "SEO"], logo: "/images/clients/dds.png" },
-  { id: "amber-ecom", cat: "Bisnis", client: "Amberjaini", title: "Toko Online Global", desc: "E-commerce fashion anak dengan pembayaran PayPal dan kartu kredit untuk pasar luar negeri.", tech: ["PayPal", "E-commerce"], logo: "/images/clients/amberjaini.png" },
-  { id: "autolinx", cat: "Bisnis", client: "Autolinx", title: "Toko Suku Cadang Mobil", desc: "Marketplace sparepart dashboard mobil dengan pembayaran internasional.", tech: ["Stripe", "Katalog"], logo: "/images/clients/autolinx.png", dark: true },
-  { id: "lagizha", cat: "Bisnis", client: "Lagizha", title: "Toko Busana Muslimah", desc: "Toko online dengan manajemen stok otomatis.", tech: ["E-commerce"], logo: "/images/clients/lagizha.png" },
+  { id: "amber-ecom", cat: "Bisnis", client: "Amberjaini", title: "Toko Online Global", desc: "E-commerce fashion anak dengan pembayaran PayPal dan kartu kredit untuk pasar luar negeri.", tech: ["PayPal", "E-commerce"], logo: "/images/clients/amberjaini.png", service: { slug: "pembuatan-toko-online", name: "Jasa Pembuatan Toko Online" } },
+  { id: "autolinx", cat: "Bisnis", client: "Autolinx", title: "Toko Suku Cadang Mobil", desc: "Marketplace sparepart dashboard mobil dengan pembayaran internasional.", tech: ["Stripe", "Katalog"], logo: "/images/clients/autolinx.png", dark: true, service: { slug: "pembuatan-toko-online", name: "Jasa Pembuatan Toko Online" } },
+  { id: "lagizha", cat: "Bisnis", client: "Lagizha", title: "Toko Busana Muslimah", desc: "Toko online dengan manajemen stok otomatis.", tech: ["E-commerce"], logo: "/images/clients/lagizha.png", service: { slug: "pembuatan-toko-online", name: "Jasa Pembuatan Toko Online" } },
   { id: "kian-pos", cat: "Bisnis", client: "Kian & Kei Cafe", title: "Sistem Kasir Kafe", desc: "POS layar sentuh, stok dapur, dan laporan penjualan harian.", tech: ["POS", "Inventori"], logo: "/images/clients/kian.jpg" },
   { id: "gudang-sayur", cat: "Bisnis", client: "Gudang Sayur Kamtibmas", title: "Stok Gudang Sayur", desc: "Pencatatan keluar-masuk logistik sayur untuk menjaga stabilitas harga.", tech: ["Inventori"], logo: "/images/clients/kamtibmas.png" },
 ];

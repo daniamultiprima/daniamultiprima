@@ -75,7 +75,8 @@ export default function ContactPage() {
               </p>
               <p className="border-t-[3px] border-ink p-4 text-[14px] text-ink-500">
                 Pertemuan tatap muka diatur dengan janji terlebih dahulu. Untuk klien di Medan dan sekitarnya, tim kami yang datang ke kantor
-                Anda. Lihat juga <Link href="/wilayah/sumatera-utara/kota-medan" className="font-bold text-brand-800 hover:underline">proyek kami di Medan</Link>.
+                Anda. Lihat juga <Link href="/wilayah/sumatera-utara/kota-medan" className="font-bold text-brand-800 hover:underline">proyek kami di Medan</Link>{" "}
+                dan <Link href="/about" className="font-bold text-brand-800 hover:underline">profil perusahaan kami</Link>.
               </p>
             </Reveal>
           </div>

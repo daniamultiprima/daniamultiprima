@@ -68,6 +68,17 @@ export default function SolutionsPage() {
                       Lihat detail →
                     </Link>
                   )}
+                  {(s.links || []).map((l) =>
+                    l.href.startsWith("http") ? (
+                      <a key={l.href} href={l.href} className="btn btn-light">
+                        {l.label} →
+                      </a>
+                    ) : (
+                      <Link key={l.href} href={l.href} className="btn btn-light">
+                        {l.label} →
+                      </Link>
+                    ),
+                  )}
                 </div>
               </Reveal>
               <Reveal delay={0.1} className={`px-box grid place-items-center bg-pixel-dots p-5 sm:p-8 md:p-12 ${flip ? "lg:order-1" : ""}`} style={{ "--bg": "#DCE8FF" }}>

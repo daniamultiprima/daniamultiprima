@@ -192,7 +192,7 @@ export default async function ServiceDetail({ params }) {
         <Section dots>
           <SectionHead kicker="Contoh proyek" title="Sudah kami kerjakan" />
           <div className="mt-12">
-            <CaseGrid projects={projects} />
+            <CaseGrid projects={projects} current={slug} />
           </div>
         </Section>
       )}

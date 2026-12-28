@@ -175,7 +175,16 @@ export default function Home() {
       </section>
 
       <Section id="sektor">
-        <SectionHead kicker="Untuk siapa" title="Kami paham aturan main tiap sektor" lead="Sistem pemerintah, rumah sakit, dan kampus punya regulasinya sendiri. Kami sudah terbiasa dengan semuanya." />
+        <SectionHead
+          kicker="Untuk siapa"
+          title="Kami paham aturan main tiap sektor"
+          lead="Sistem pemerintah, rumah sakit, dan kampus punya regulasinya sendiri. Kami sudah terbiasa dengan semuanya."
+          action={
+            <Link href="/solutions" className="btn btn-light btn-sm shrink-0 self-start md:self-auto">
+              Solusi per sektor
+            </Link>
+          }
+        />
         <RevealGroup className="swipe-m mt-10 grid gap-8 md:mt-14 lg:grid-cols-2">
           {SECTORS.map((s) => (
             <RevealItem key={s.id} className="h-full">
@@ -232,7 +241,16 @@ export default function Home() {
       </Section>
 
       <Section id="legalitas" dots>
-        <SectionHead kicker="Legalitas" title="Resmi, terdaftar, dan bisa dicek" lead="Penting terutama untuk instansi: pengadaan bisa lewat E-Katalog, dan data dikelola sesuai aturan." />
+        <SectionHead
+          kicker="Legalitas"
+          title="Resmi, terdaftar, dan bisa dicek"
+          lead="Penting terutama untuk instansi: pengadaan bisa lewat E-Katalog, dan data dikelola sesuai aturan."
+          action={
+            <Link href="/about" className="btn btn-light btn-sm shrink-0 self-start md:self-auto">
+              Profil perusahaan
+            </Link>
+          }
+        />
         <div className="mt-14">
           <Credentials />
         </div>

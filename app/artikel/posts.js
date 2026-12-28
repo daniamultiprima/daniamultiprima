@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { POSTS_2 } from "./posts-2";
-import { HARGA_MULAI_LABEL } from "@/lib/site";
+import { HARGA_MULAI_LABEL, SIMRS } from "@/lib/site";
 
 // Artikel panduan.
 //   date     tanggal terbit (YYYY-MM-DD)
@@ -53,7 +53,9 @@ const POSTS_1 = [
               <td>10–40 halaman, beberapa artikel SEO, Google Analytics & Search Console</td>
             </tr>
             <tr>
-              <td>Toko online / website custom</td>
+              <td>
+                <Link href="/services/pembuatan-toko-online">Toko online</Link> / website custom
+              </td>
               <td>± Rp5 juta – Rp20 juta ke atas</td>
               <td>Fitur khusus, pembayaran online, integrasi dengan sistem lain</td>
             </tr>
@@ -61,7 +63,8 @@ const POSTS_1 = [
         </table>
         <p>
           Website instansi dengan banyak modul, portal dengan akun pengguna, atau sistem yang terhubung ke database internal biasanya dihitung
-          per proyek dan bisa lebih tinggi lagi.
+          per proyek dan bisa lebih tinggi lagi. Sistem rumah sakit juga dihitung per proyek. Hal-hal yang menentukan harganya kami jelaskan di
+          halaman <a href={`${SIMRS.url}/harga`}>harga SIMRS DMP</a>.
         </p>
 
         <h2>Lima hal yang paling memengaruhi harga</h2>
@@ -114,7 +117,7 @@ const POSTS_1 = [
         <p>
           Di PT Dania Multi Prima, pembuatan website <strong>mulai dari {HARGA_MULAI_LABEL}</strong> untuk company profile sederhana. Harga
           final mengikuti jumlah halaman, desain, dan fitur yang dibutuhkan, dan selalu kami tuliskan di proposal sebelum pekerjaan dimulai,
-          termasuk apakah domain, hosting, dan perawatan sudah tercakup.
+          termasuk apakah domain, hosting, dan <Link href="/services/maintenance-website-aplikasi">perawatan</Link> sudah tercakup.
         </p>
         <p>
           Kalau Anda di Medan atau sekitarnya, tim kami bisa membantu menghitungnya. Lihat detail layanan{" "}
@@ -144,13 +147,15 @@ const POSTS_1 = [
         <h2>1. Portofolio yang mirip dengan kebutuhan Anda</h2>
         <p>
           Jangan hanya melihat jumlah proyek. Cari yang pernah membuat sistem sejenis. Kalau Anda rumah sakit, tanyakan pengalaman SIMRS dan
-          bridging BPJS. Kalau Anda pemerintah daerah, tanyakan pengalaman dengan SPBE dan pengadaan.
+          bridging BPJS. Kalau Anda pemerintah daerah, tanyakan pengalaman dengan SPBE dan pengadaan. Pengalaman kami per sektor tercantum di
+          halaman <Link href="/solutions">solusi per sektor</Link>.
         </p>
 
         <h2>2. Bisa dihubungi dan ditemui</h2>
         <p>
           Alamat kantor yang jelas, badan hukum, dan nomor yang aktif adalah tanda paling dasar. Untuk proyek besar, pertemuan tatap muka di
-          awal sangat membantu menyamakan pemahaman.
+          awal sangat membantu menyamakan pemahaman. Data badan hukum dan alamat kantor kami ada di halaman{" "}
+          <Link href="/about">tentang PT Dania Multi Prima</Link>.
         </p>
 
         <h2>3. Mereka bertanya lebih banyak dari yang Anda kira</h2>
@@ -177,13 +182,14 @@ const POSTS_1 = [
         <h2>7. Keamanan sejak awal</h2>
         <p>
           Aplikasi yang menyimpan data pribadi wajib dijaga keamanannya, apalagi sejak berlakunya UU No. 27 Tahun 2022 tentang Pelindungan Data
-          Pribadi. Tanyakan bagaimana mereka mengatur hak akses, enkripsi, backup, dan pengujian keamanan sebelum rilis.
+          Pribadi. Tanyakan bagaimana mereka mengatur hak akses, enkripsi, backup, dan <Link href="/services/jasa-pentest">pengujian keamanan</Link>{" "}
+          sebelum rilis.
         </p>
 
         <h2>8. Dukungan setelah rilis</h2>
         <p>
-          Aplikasi butuh perawatan: update keamanan, perbaikan bug, dan penyesuaian kecil. Pastikan ada masa garansi dan pilihan kontrak
-          perawatan setelahnya.
+          Aplikasi butuh perawatan: update keamanan, perbaikan bug, dan penyesuaian kecil. Pastikan ada masa garansi dan pilihan{" "}
+          <Link href="/services/maintenance-website-aplikasi">kontrak perawatan</Link> setelahnya.
         </p>
 
         <h2>9. Legalitas untuk proyek pemerintah</h2>
@@ -262,8 +268,8 @@ const POSTS_1 = [
         <h2>Contoh penerapan</h2>
         <p>
           Kami membangun Jare-AI, chatbot WhatsApp berbasis Gemini dan RAG untuk layanan publik Kementerian Komunikasi & Digital, yang menjawab
-          pertanyaan masyarakat 24 jam memakai data resmi. Lihat juga <Link href="/services/chatbot-whatsapp-ai">jasa pembuatan chatbot WhatsApp AI</Link> dan{" "}
-          <Link href="/services/konsultan-ai">layanan konsultan AI</Link> kami.
+          pertanyaan masyarakat 24 jam memakai data resmi. Lihat juga <Link href="/services/chatbot-whatsapp-ai">jasa pembuatan chatbot WhatsApp AI</Link>,{" "}
+          <Link href="/services/ai-agent">AI agent</Link> yang menjalankan tugas berulang, dan <Link href="/services/konsultan-ai">layanan konsultan AI</Link> kami.
         </p>
       </>
     ),

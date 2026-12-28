@@ -46,7 +46,7 @@ export default function PrivacyPage() {
         <div className="prose-px">
           <h2>1. Tentang kebijakan ini</h2>
           <p>
-            Kebijakan ini menjelaskan cara {SITE.name} (&ldquo;DMP&rdquo;, &ldquo;kami&rdquo;) memproses data pribadi pengunjung situs {DOMAIN},
+            Kebijakan ini menjelaskan cara <Link href="/about">{SITE.name}</Link> (&ldquo;DMP&rdquo;, &ldquo;kami&rdquo;) memproses data pribadi pengunjung situs {DOMAIN},
             calon klien yang menghubungi kami, serta klien dan mitra kami. Kebijakan ini disusun dengan mengacu pada Undang-Undang Nomor 27 Tahun
             2022 tentang Pelindungan Data Pribadi (&ldquo;UU PDP&rdquo;) dan peraturan pelaksananya.
           </p>

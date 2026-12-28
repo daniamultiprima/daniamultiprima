@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import JsonLd from "@/ui/JsonLd";
 import PixelIcon from "@/ui/PixelIcon";
 import { Reveal, RevealGroup, RevealItem } from "@/ui/Motion";
@@ -62,8 +63,8 @@ export default function AboutPage() {
           <Reveal className="space-y-5 text-[17px] leading-relaxed text-ink-600 lg:col-span-7">
             <h2 className="t-h2">Cerita singkat</h2>
             <p>
-              Kami memulai sebagai software house kecil di Sumatera Utara. Sekarang sistem buatan kami dipakai kementerian, pemerintah daerah, rumah sakit,
-              kampus, dan perusahaan, dari chatbot AI layanan publik sampai SIMRS dengan bridging BPJS dan dukungan SATUSEHAT.
+              Kami memulai sebagai software house kecil di Sumatera Utara. Sekarang sistem buatan kami dipakai{" "}
+              <Link href="/solutions" className="font-bold text-brand-800 hover:underline">kementerian, pemerintah daerah, rumah sakit, kampus, dan perusahaan</Link>, dari chatbot AI layanan publik sampai SIMRS dengan bridging BPJS dan dukungan SATUSEHAT.
             </p>
             <p>
               Cara kerja kami sederhana: dengarkan dulu, jelaskan dengan bahasa yang mudah dipahami, lalu bangun bertahap bersama klien. Kami lebih bangga
