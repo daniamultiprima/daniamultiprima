@@ -89,7 +89,7 @@ export default async function ProvincePage({ params }) {
             .sort((a, b) => (a.tipe === b.tipe ? a.nama.localeCompare(b.nama) : a.tipe === "Kota" ? -1 : 1))
             .map((k) => (
               <RevealItem key={k.kode}>
-                <Link href={k.href} className="px-box px-lift group flex items-center justify-between gap-3 px-4 py-3 sm:p-4">
+                <Link href={k.href} prefetch={false} className="px-box px-lift group flex items-center justify-between gap-3 px-4 py-3 sm:p-4">
                   <span>
                     <span className="block font-bold text-ink group-hover:text-brand-700">{k.label}</span>
                     {k.projects.length > 0 && <span className="block text-[13px] text-ink-500">{k.projects.length} proyek DMP</span>}
@@ -138,7 +138,7 @@ export default async function ProvincePage({ params }) {
             <ul className="mt-4 flex flex-wrap gap-3">
               {neighbors.map((n) => (
                 <li key={n.slug}>
-                  <Link href={`/wilayah/${n.slug}`} className="chip">
+                  <Link href={`/wilayah/${n.slug}`} prefetch={false} className="chip">
                     {n.nama}
                   </Link>
                 </li>

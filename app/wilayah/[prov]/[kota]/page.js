@@ -125,7 +125,7 @@ function MedanHub({ k }) {
         <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {sekitar.map((r) => (
             <li key={r.kode}>
-              <Link href={r.href} className="px-box px-lift flex items-center justify-between gap-3 p-4">
+              <Link href={r.href} prefetch={false} className="px-box px-lift flex items-center justify-between gap-3 p-4">
                 <span>
                   <span className="block font-bold text-ink">{r.label}</span>
                   <span className="block text-[13px] text-ink-500">{[...new Set(r.projects.map((p) => p.client))].join(", ")}</span>
@@ -248,7 +248,7 @@ export default async function KabPage({ params }) {
             <ul className="mt-5 space-y-3">
               {k.nearby.map((n) => (
                 <li key={n.kode}>
-                  <Link href={n.href} className="px-box px-lift flex items-center justify-between p-3.5">
+                  <Link href={n.href} prefetch={false} className="px-box px-lift flex items-center justify-between p-3.5">
                     <span className="font-semibold text-ink">{n.label}</span>
                     <PixelIcon name="arrow" size={24} className="shrink-0 text-ink-400" />
                   </Link>

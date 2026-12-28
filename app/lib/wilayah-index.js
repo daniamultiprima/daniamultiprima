@@ -1,4 +1,5 @@
 import DIKLIK from "./wilayah-diklik.json";
+import PERMINTAAN from "./wilayah-permintaan.json";
 import { KABS, isPrioritas } from "./regions";
 
 // Pengaturan indeks halaman kabupaten/kota (audit SEO 21 Des 2026, bagian A).
@@ -20,10 +21,12 @@ import { KABS, isPrioritas } from "./regions";
 export const NOINDEX_PROVINSI = [];
 
 const CLICKED = new Set(DIKLIK.paths || []);
+// Daerah yang ada pencarinya (saran Google / tayangan jasa / proyek) ikut dilindungi, walau belum pernah diklik
+const ADA_PERMINTAAN = new Set(PERMINTAAN.paths || []);
 export const DIKLIK_SIAP = CLICKED.size > 0;
 
 export function kabIndexed(k) {
-  if (isPrioritas(k) || CLICKED.has(k.href)) return true;
+  if (isPrioritas(k) || CLICKED.has(k.href) || ADA_PERMINTAAN.has(k.href)) return true;
   if (!DIKLIK_SIAP) return true;
   return !(NOINDEX_PROVINSI.includes("semua") || NOINDEX_PROVINSI.includes(k.prov));
 }

@@ -42,6 +42,8 @@ const websiteLd = {
   "@id": `${SITE.url}/#website`,
   url: SITE.url,
   name: SITE.name,
+  // Nama lain yang boleh dipakai Google sebagai nama situs di hasil pencarian, urut dari yang paling diinginkan
+  alternateName: [SITE.shortName, "DMP", "dania.id"],
   inLanguage: "id-ID",
   publisher: { "@id": `${SITE.url}/#organization` },
 };

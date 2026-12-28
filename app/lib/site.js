@@ -21,7 +21,7 @@ export const SITE = {
   // profil E-Katalog atas nama perusahaan); yang null tidak ikut ke schema sameAs maupun footer.
   social: {
     instagram: "https://www.instagram.com/daniamultiprima",
-    linkedin: "https://www.linkedin.com/company/dania-multi-prima",
+    linkedin: null, // halaman perusahaan LinkedIn belum tersedia (dicek 28 Des 2026). Isi lagi URL-nya setelah halamannya aktif.
     facebook: "https://www.facebook.com/profile.php?id=61597386205513",
     youtube: "https://www.youtube.com/channel/UCz8NMyhgG7owe3IK2USs7Jg",
   },

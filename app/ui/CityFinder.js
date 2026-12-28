@@ -54,7 +54,7 @@ export default function CityFinder({ popular = [] }) {
           ) : results.length ? (
             results.map((r) => (
               <li key={r.href}>
-                <Link href={r.href} className="group flex items-center justify-between gap-3 px-4 py-3 hover:bg-brand-50">
+                <Link href={r.href} prefetch={false} className="group flex items-center justify-between gap-3 px-4 py-3 hover:bg-brand-50">
                   <span>
                     <span className="block font-semibold text-ink">{r.label}</span>
                     <span className="block text-[13px] text-ink-500">{r.sub}</span>
@@ -72,7 +72,7 @@ export default function CityFinder({ popular = [] }) {
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <span className="mr-1 text-[14px] font-semibold text-ink-500">Populer:</span>
           {popular.map((p) => (
-            <Link key={p.href} href={p.href} className="chip">
+            <Link key={p.href} href={p.href} prefetch={false} className="chip">
               {p.label}
             </Link>
           ))}

@@ -38,7 +38,7 @@ export function ProvinceMap({ prov, highlight }) {
         const on = highlight ? highlight === k.kode : false;
         const fill = highlight ? (on ? "#2563EB" : "#C9D6F2") : SHADES[i % SHADES.length];
         return (
-          <Link key={i} href={k.href} className="group/kab">
+          <Link key={i} href={k.href} prefetch={false} className="group/kab">
             <title>{k.label}</title>
             <path d={d} fill={fill} className="transition-[fill] duration-150 group-hover/kab:fill-[#0F1A33]" />
           </Link>

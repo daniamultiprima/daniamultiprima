@@ -50,13 +50,13 @@ export default function WilayahPage() {
               <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
                 {PROVINCES.filter((p) => p.pulau === island).map((p) => (
                   <div key={p.slug} className="px-box p-5">
-                    <Link href={`/wilayah/${p.slug}`} className="flex items-baseline justify-between gap-3 hover:text-brand-700">
+                    <Link href={`/wilayah/${p.slug}`} prefetch={false} className="flex items-baseline justify-between gap-3 hover:text-brand-700">
                       <h3 className="text-[18px] font-bold text-ink">{p.nama}</h3>
                     </Link>
                     <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[13px]">
                       {p.kabs.map((k) => (
                         <li key={k.kode}>
-                          <Link href={k.href} className="text-ink-500 hover:text-brand-700 hover:underline">
+                          <Link href={k.href} prefetch={false} className="text-ink-500 hover:text-brand-700 hover:underline">
                             {k.tipe === "Kota" ? `Kota ${k.nama}` : k.nama}
                           </Link>
                         </li>

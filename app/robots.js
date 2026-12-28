@@ -18,11 +18,13 @@ const BOT = [
   "CCBot",
 ];
 
+// /cdn-cgi/ = URL internal Cloudflare (mis. email-protection) yang muncul sebagai 404 di Search Console.
+// ?_rsc=    = data prapemuatan (prefetch) Next.js, bukan halaman. Statistik perayapan 22–26 Des 2026: 84% permintaan Googlebot habis di sini.
+const TOLAK = ["/cdn-cgi/", "/*?_rsc="];
+
 export default function robots() {
   return {
-    // /cdn-cgi/ = URL internal Cloudflare (mis. email-protection) yang muncul sebagai 404 di Search Console
-    rules: [{ userAgent: "*", allow: "/", disallow: "/cdn-cgi/" }, ...BOT.map((userAgent) => ({ userAgent, allow: "/", disallow: "/cdn-cgi/" }))],
+    rules: [{ userAgent: "*", allow: "/", disallow: TOLAK }, ...BOT.map((userAgent) => ({ userAgent, allow: "/", disallow: TOLAK }))],
     sitemap: `${SITE.url}/sitemap.xml`,
-    host: SITE.url,
   };
 }

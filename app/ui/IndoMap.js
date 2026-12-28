@@ -20,7 +20,7 @@ export default function IndoMap({ map, provinces, pins = [] }) {
             const p = provinces[i];
             if (!p) return null;
             return (
-              <Link key={c} href={`/wilayah/${p.slug}`} aria-label={`${p.nama}, ${p.n} kabupaten/kota`}>
+              <Link key={c} href={`/wilayah/${p.slug}`} prefetch={false} aria-label={`${p.nama}, ${p.n} kabupaten/kota`}>
                 <path d={d} fill={SHADES[i % SHADES.length]} className="map-prov" style={{ "--i": i }} data-nama={p.nama} data-info={`${p.pulau} · ${p.n} kabupaten/kota`} />
               </Link>
             );

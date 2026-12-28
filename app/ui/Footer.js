@@ -21,7 +21,7 @@ function Col({ title, links }) {
       <ul className="mt-3 space-y-1 text-[14px] leading-snug sm:mt-4">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="inline-block py-1 text-ink-300 hover:text-white">
+            <Link href={l.href} prefetch={false} className="inline-block py-1 text-ink-300 hover:text-white">
               {l.name}
             </Link>
           </li>
@@ -93,11 +93,11 @@ export default function Footer() {
         <div className="container-site flex flex-col gap-3 py-6 text-[13px] md:flex-row md:items-center md:justify-between">
           <p>
             © {year} PT Dania Multi Prima. Hak cipta dilindungi. ·{" "}
-            <Link href="/kebijakan-privasi" className="hover:text-white">
+            <Link href="/kebijakan-privasi" prefetch={false} className="hover:text-white">
               Kebijakan Privasi
             </Link>{" "}
             ·{" "}
-            <Link href="/syarat-ketentuan" className="hover:text-white">
+            <Link href="/syarat-ketentuan" prefetch={false} className="hover:text-white">
               Syarat &amp; Ketentuan
             </Link>
           </p>

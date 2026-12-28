@@ -120,7 +120,7 @@ export default function Header({ popular = [] }) {
                 <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1">
                   {popular.slice(0, 12).map((p) => (
                     <li key={p.href}>
-                      <Link href={p.href} className="block py-1 text-[14px] font-semibold text-ink-700 hover:text-brand-700">
+                      <Link href={p.href} prefetch={false} className="block py-1 text-[14px] font-semibold text-ink-700 hover:text-brand-700">
                         {p.name}
                       </Link>
                     </li>

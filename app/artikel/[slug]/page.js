@@ -54,7 +54,7 @@ export default async function ArticlePage({ params }) {
       <JsonLd data={ld} />
       <article className="bg-paper bg-pixel-dots">
         <header className="container-site max-w-3xl pb-10 pt-8 md:pt-10">
-          <Breadcrumbs items={[{ name: "Artikel", href: "/artikel" }, { name: post.category, href: `/artikel/${slug}` }]} />
+          <Breadcrumbs items={[{ name: "Artikel", href: "/artikel" }, { name: post.title, href: `/artikel/${slug}` }]} />
           <h1 className="t-h2 mt-10">{post.title}</h1>
           <p className="lead mt-5">{post.description}</p>
           <p className="mt-6 font-pixel text-[11px] uppercase tracking-wider text-ink-500">
