@@ -7,3 +7,6 @@
 .DS_Store
 perbaikan-seo-dania.patch
 vps.txt
+# Panduan kerja SEO internal (repo publik, jangan di-commit)
+panduan-seo/
+panduan-seo-dania/
