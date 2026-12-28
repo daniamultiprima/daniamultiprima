@@ -6,6 +6,11 @@ import { HARGA_MULAI_LABEL } from "./site";
 // jasa website / aplikasi / konsultan IT / SEO / CCTV Medan → halamannya masing-masing di bawah ini.
 // Kantor pusat ada di Jl. Medan–Binjai Km 14,5, Diski, Sunggal, Deli Serdang (bukan di Kota Medan),
 // jadi teks memakai "Medan dan sekitarnya" untuk area layanan, bukan "kantor kami di Medan".
+//
+// Field opsional:
+//   paket     opsional, paket harga: [{ nama, harga, lama, isi: [] }]. harga = angka rupiah (mis. 2000000).
+//             Paket terkecil harus cocok dengan HARGA_MULAI di site.js. Kosong = tabel paket tidak tampil.
+//   hargaEkatalog  opsional, { harga, url }: baris "Harga E-Katalog" untuk instansi (harus sama dengan INAPROC hari itu).
 
 export const MEDAN_KECAMATAN = [
   "Medan Amplas", "Medan Area", "Medan Barat", "Medan Baru", "Medan Belawan", "Medan Deli", "Medan Denai",

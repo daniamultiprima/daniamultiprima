@@ -4,7 +4,7 @@ import JsonLd from "@/ui/JsonLd";
 import PixelIcon from "@/ui/PixelIcon";
 import Journey from "@/ui/Journey";
 import { Reveal, RevealGroup, RevealItem } from "@/ui/Motion";
-import { CaseGrid, CheckList, CTA, CtaButtons, FAQ, PageHero, PriceFrom, RelatedPosts, Section, SectionHead, Testimonials, Visual, priceOffer } from "@/ui/blocks";
+import { CaseGrid, CheckList, CTA, CtaButtons, FAQ, PageHero, PaketHarga, PriceFrom, RelatedPosts, Section, SectionHead, Testimonials, Visual, priceOffer } from "@/ui/blocks";
 import { POSTS, postsFor } from "../../artikel/posts";
 import { LAYANAN_TEKNIS, LAYANAN_UTAMA, SERVICE_PAGES, getServicePage } from "@/lib/service-pages";
 import { PROJECTS } from "@/lib/content";
@@ -180,6 +180,8 @@ export default async function ServiceDetail({ params }) {
           ))}
         </RevealGroup>
       </Section>
+
+      <PaketHarga paket={page.paket} hargaEkatalog={page.hargaEkatalog} />
 
       <Section tone="blue">
         <SectionHead kicker="Prosesnya" title={`Tahapan ${page.name}`} />

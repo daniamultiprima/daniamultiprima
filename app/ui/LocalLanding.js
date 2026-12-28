@@ -2,7 +2,7 @@ import Link from "next/link";
 import JsonLd from "./JsonLd";
 import Journey from "./Journey";
 import { Reveal, RevealGroup, RevealItem } from "./Motion";
-import { CaseGrid, CheckList, CTA, CtaButtons, FAQ, PageHero, PriceFrom, RelatedPosts, Section, SectionHead, Testimonials, Visual, priceOffer } from "./blocks";
+import { CaseGrid, CheckList, CTA, CtaButtons, FAQ, PageHero, PaketHarga, PriceFrom, RelatedPosts, Section, SectionHead, Testimonials, Visual, priceOffer } from "./blocks";
 import { POSTS } from "@/artikel/posts";
 import { PROJECTS } from "@/lib/content";
 import { MEDAN_KECAMATAN, MEDAN_PAGES, MEDAN_SEKITAR } from "@/lib/medan-pages";
@@ -122,6 +122,8 @@ export default function LocalLanding({ page }) {
           </Reveal>
         </div>
       </Section>
+
+      <PaketHarga paket={page.paket} hargaEkatalog={page.hargaEkatalog} tone="white" />
 
       <Section tone="blue">
         <SectionHead kicker="Prosesnya" title="Dari obrolan pertama sampai online" />

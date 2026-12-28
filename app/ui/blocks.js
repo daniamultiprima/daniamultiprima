@@ -326,6 +326,71 @@ export const priceOffer = (url) => ({
   priceSpecification: { "@type": "PriceSpecification", minPrice: HARGA_MULAI, priceCurrency: "IDR" },
 });
 
+// Tabel paket harga untuk halaman layanan dan halaman Medan.
+//   paket          [{ nama, harga, lama, isi: [] }]  harga berupa angka rupiah (mis. 2000000) atau teks
+//   hargaEkatalog  { harga, url }  baris "Harga E-Katalog" untuk instansi; url = halaman produk di INAPROC
+// Bila keduanya kosong, bagian ini tidak tampil sama sekali. Sengaja tidak membuat schema Offer.
+const rupiah = (v) => (typeof v === "number" ? `Rp${v.toLocaleString("id-ID")}` : v);
+const CELL = "border-2 border-ink px-3 py-3 align-top";
+export function PaketHarga({ paket, hargaEkatalog, tone = "paper" }) {
+  const list = (paket || []).filter((p) => p && p.nama && p.harga);
+  const ek = hargaEkatalog && hargaEkatalog.harga ? hargaEkatalog : null;
+  if (!list.length && !ek) return null;
+  return (
+    <Section tone={tone} dots={tone === "paper"}>
+      <SectionHead kicker="Harga" title="Paket dan harga" lead="Harga final tetap mengikuti kebutuhan Anda dan tertulis di proposal sebelum pekerjaan dimulai." />
+      <Reveal className="mt-10 overflow-x-auto md:mt-12">
+        <table className="w-full min-w-[640px] border-collapse bg-white text-left text-[15px] text-ink-700">
+          <thead className="bg-brand-100 text-ink">
+            <tr>
+              <th scope="col" className={CELL}>Paket</th>
+              <th scope="col" className={CELL}>Harga</th>
+              <th scope="col" className={CELL}>Lama kerja</th>
+              <th scope="col" className={CELL}>Isi paket</th>
+            </tr>
+          </thead>
+          <tbody>
+            {list.map((p) => (
+              <tr key={p.nama}>
+                <th scope="row" className={`${CELL} font-bold text-ink`}>{p.nama}</th>
+                <td className={`${CELL} whitespace-nowrap font-bold text-ink`}>{rupiah(p.harga)}</td>
+                <td className={CELL}>{p.lama || "–"}</td>
+                <td className={CELL}>
+                  {p.isi?.length ? (
+                    <ul className="list-disc space-y-1 pl-5">
+                      {p.isi.map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    "–"
+                  )}
+                </td>
+              </tr>
+            ))}
+            {ek && (
+              <tr>
+                <th scope="row" className={`${CELL} font-bold text-ink`}>Harga E-Katalog (instansi)</th>
+                <td className={`${CELL} whitespace-nowrap font-bold text-ink`}>{rupiah(ek.harga)}</td>
+                <td className={CELL}>–</td>
+                <td className={CELL}>
+                  {ek.url ? (
+                    <a href={ek.url} target="_blank" rel="noopener noreferrer" className="font-bold text-brand-800 hover:underline">
+                      Lihat di E-Katalog INAPROC →
+                    </a>
+                  ) : (
+                    "Pemesanan lewat E-Katalog INAPROC"
+                  )}
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </Reveal>
+    </Section>
+  );
+}
+
 /* ---------- FAQ & CTA ---------- */
 
 export function FAQ({ items }) {

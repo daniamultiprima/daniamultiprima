@@ -9,6 +9,9 @@ import { HARGA_MULAI_LABEL } from "./site";
 //   parent    slug halaman layanan induk (untuk halaman spesifik)
 //   highlight id proyek di content.js yang ditampilkan sebagai studi kasus
 //   process   langkah kerja khusus layanan ini (bila kosong, dipakai langkah umum)
+//   paket     opsional, paket harga: [{ nama, harga, lama, isi: [] }]. harga = angka rupiah (mis. 2000000).
+//             Paket terkecil harus cocok dengan HARGA_MULAI di site.js. Kosong = tabel paket tidak tampil.
+//   hargaEkatalog  opsional, { harga, url }: baris "Harga E-Katalog" untuk instansi (harus sama dengan INAPROC hari itu).
 //
 // Halaman SIMRS dipindah ke situs produknya, simrs.dania.id (audit SEO 21 Des 2026); /services/simrs dialihkan 301.
 
