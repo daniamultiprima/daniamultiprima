@@ -8,6 +8,8 @@
 //   images      tangkapan layar: [{ src: "/images/studi-kasus/jare-ai-1.png", alt: "…" }]
 //   year        tahun pengerjaan, mis. "2025"
 //   updated     tanggal isi terakhir diubah (YYYY-MM-DD) untuk sitemap
+//   published   tanggal halaman studi kasus pertama kali tayang (YYYY-MM-DD), untuk datePublished di schema.
+//               Isi hanya dengan tanggal asli dari pemilik; jangan tanggal perkiraan. Kosong = datePublished tidak ditulis.
 //
 // metaTitle, h1, metaDescription = judul, H1, dan deskripsi khusus halaman studi kasus (bila kosong, dibuat dari data proyek)
 // need     = kebutuhan klien (diturunkan dari deskripsi proyek)

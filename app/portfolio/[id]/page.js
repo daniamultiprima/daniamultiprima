@@ -60,6 +60,7 @@ export default async function CaseStudyPage({ params }) {
     url,
     mainEntityOfPage: url,
     image: `${url}/opengraph-image`,
+    ...(c.published ? { datePublished: c.published } : {}),
     ...(c.updated ? { dateModified: c.updated } : {}),
     author: { "@id": `${SITE.url}/#organization` },
     publisher: { "@id": `${SITE.url}/#organization` },
