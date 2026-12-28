@@ -94,6 +94,16 @@ export default async function ArticlePage({ params }) {
               <p className="mt-3 font-bold text-ink">{author.name}</p>
               {author.role && <p className="text-[14px] text-brand-700">{author.role}, PT Dania Multi Prima</p>}
               {author.bio && <p className="mt-3 text-[15px] leading-relaxed text-ink-600">{author.bio}</p>}
+              {author.url &&
+                (author.url.startsWith(SITE.url) ? (
+                  <Link href={author.url.slice(SITE.url.length) || "/"} className="mt-4 inline-block text-[15px] font-bold text-brand-800 hover:underline">
+                    Profil penulis dan tim DMP →
+                  </Link>
+                ) : (
+                  <a href={author.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-[15px] font-bold text-brand-800 hover:underline">
+                    Profil penulis →
+                  </a>
+                ))}
             </aside>
           )}
 

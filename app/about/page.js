@@ -95,7 +95,7 @@ export default function AboutPage() {
         </div>
       </Section>
       {TEAM.length > 0 && (
-        <Section tone="white">
+        <Section id="tim" tone="white">
           <SectionHead kicker="Tim inti" title="Orang di balik DMP" />
           <RevealGroup className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {TEAM.map((t) => (

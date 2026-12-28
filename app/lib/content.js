@@ -1,5 +1,5 @@
 // Seluruh konten situs di satu tempat, dipakai oleh halaman & structured data.
-import { SIMRS } from "./site";
+import { SIMRS, SITE } from "./site";
 
 export const STATS = [
   { value: "2017", label: "Berdiri sejak" },
@@ -235,7 +235,14 @@ export const LEGAL = {
 // Penulis artikel (orang sungguhan). Kunci dipakai di field `author` artikel. Contoh:
 // "nama-penulis": { name: "Nama Lengkap", role: "Jabatan di DMP", bio: "Pengalaman singkat…", url: "https://www.linkedin.com/in/…" }
 export const AUTHORS = {
-  "gusfahmi-alghazali": { name: "Gusfahmi Alghazali", role: "Direktur", bio: "Direktur PT Dania Multi Prima.", url: null },
+  // bio hanya dari fakta yang ada di situs; pengalaman pribadi & tautan profil menunggu data pemilik.
+  // url = halaman Tentang (memuat tim inti) sampai ada tautan profil pribadi.
+  "gusfahmi-alghazali": {
+    name: "Gusfahmi Alghazali",
+    role: "Direktur",
+    bio: "Gusfahmi Alghazali adalah Direktur PT Dania Multi Prima, software house dan konsultan IT yang berdiri sejak 2017 di Deli Serdang, Sumatera Utara. Ia memimpin perusahaan yang membangun sistem untuk kementerian, pemerintah daerah, rumah sakit, kampus, dan bisnis, termasuk chatbot WhatsApp AI Jare-AI untuk Kementerian Komunikasi & Digital dan SIMRS RSUD Drs. H. Amri Tambunan.",
+    url: `${SITE.url}/about`,
+  },
 };
 // Penulis bawaan untuk artikel yang tidak menyebut `author`
 export const DEFAULT_AUTHOR = "gusfahmi-alghazali";
