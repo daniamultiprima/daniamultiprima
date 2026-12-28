@@ -63,7 +63,7 @@ export default function AboutPage() {
             <h2 className="t-h2">Cerita singkat</h2>
             <p>
               Kami memulai sebagai software house kecil di Sumatera Utara. Sekarang sistem buatan kami dipakai kementerian, pemerintah daerah, rumah sakit,
-              kampus, dan perusahaan, dari chatbot AI layanan publik sampai SIMRS yang tersambung ke BPJS dan SATUSEHAT.
+              kampus, dan perusahaan, dari chatbot AI layanan publik sampai SIMRS dengan bridging BPJS dan dukungan SATUSEHAT.
             </p>
             <p>
               Cara kerja kami sederhana: dengarkan dulu, jelaskan dengan bahasa yang mudah dipahami, lalu bangun bertahap bersama klien. Kami lebih bangga

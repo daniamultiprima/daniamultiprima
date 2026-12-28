@@ -153,7 +153,7 @@ export function QueueMock({ className = "" }) {
           </div>
         ))}
         <p className="mt-2 flex items-center gap-1.5 text-[10px] font-semibold text-brand-800">
-          <PixelIcon name="badge" size={24} className="-my-1 text-brand-600" /> Terkirim ke SATUSEHAT · klaim BPJS: 126
+          <PixelIcon name="badge" size={24} className="-my-1 text-brand-600" /> Siap kirim SATUSEHAT · contoh tampilan
         </p>
       </div>
     </div>

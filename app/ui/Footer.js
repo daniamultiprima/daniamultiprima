@@ -80,7 +80,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <a href={`${SIMRS.url}/satusehat`} className="inline-block py-1 text-ink-300 hover:text-white">
-                    SIMRS terintegrasi SATUSEHAT
+                    SIMRS siap terhubung SATUSEHAT
                   </a>
                 </li>
               </ul>

@@ -54,7 +54,7 @@ export const socialLinks = () =>
 export const SIMRS = {
   name: "SIMRS DMP",
   url: "https://simrs.dania.id",
-  tagline: "Aplikasi SIMRS lengkap, sudah terhubung BPJS & SATUSEHAT",
+  tagline: "Aplikasi SIMRS lengkap, siap terhubung BPJS & SATUSEHAT",
   desc: "224 menu dari pendaftaran sampai akuntansi: rekam medis elektronik, bridging BPJS & antrean Mobile JKN, SATUSEHAT, telemedicine, pembayaran QRIS, dan jurnal akuntansi otomatis.",
   links: [
     { name: "Fitur lengkap SIMRS", path: "/fitur" },

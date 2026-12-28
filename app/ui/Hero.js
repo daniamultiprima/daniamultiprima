@@ -50,7 +50,7 @@ export default function Hero() {
             {[
               ["rocket", "35+ proyek selesai"],
               ["cart", "Terdaftar E-Katalog"],
-              ["hospital", "Penyedia SATUSEHAT"],
+              ["hospital", "Terdaftar SATUSEHAT"],
             ].map(([icon, label]) => (
               <li key={label} className="chip">
                 <PixelIcon name={icon} size={24} className="-my-1 scale-75 text-brand-600" />

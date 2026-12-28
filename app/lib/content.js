@@ -65,7 +65,7 @@ export const SERVICES = [
   { id: "integration", cat: "Enterprise", icon: "puzzle", title: "Integrasi Sistem & API", desc: "Menyambungkan aplikasi Anda dengan payment gateway, BPJS, SATUSEHAT, atau WhatsApp Business API.", slug: "integrasi-api" },
   { id: "erp", cat: "Enterprise", icon: "layers", title: "ERP & CRM", desc: "Keuangan, stok, penjualan, dan pelanggan dikelola dalam satu sistem yang saling terhubung.", slug: "erp-crm" },
   // SIMRS punya situs produk sendiri (simrs.dania.id)
-  { id: "simrs", cat: "Enterprise", icon: "hospital", title: "SIMRS & Rekam Medis", desc: "Sistem rumah sakit dan klinik dari pendaftaran sampai klaim BPJS, tersambung ke SATUSEHAT.", href: SIMRS.url },
+  { id: "simrs", cat: "Enterprise", icon: "hospital", title: "SIMRS & Rekam Medis", desc: "Sistem rumah sakit dan klinik dari pendaftaran sampai klaim BPJS, siap terhubung ke SATUSEHAT.", href: SIMRS.url },
   { id: "spbe", cat: "Enterprise", icon: "gov", title: "SPBE & Smart City", desc: "Aplikasi layanan publik, e-office, dan dashboard pimpinan daerah sesuai arsitektur SPBE.", slug: "spbe-smart-city" },
   { id: "eoffice", cat: "Enterprise", icon: "mail", title: "E-Office (TNDE)", desc: "Surat masuk, surat keluar, dan disposisi elektronik tanpa kertas untuk instansi dan kampus.", slug: "aplikasi-e-office" },
   { id: "presensi", cat: "Enterprise", icon: "pin", title: "E-Presensi ASN", desc: "Absensi pegawai berbasis lokasi GPS dan pengenalan wajah, lengkap dengan rekap untuk kepegawaian.", slug: "aplikasi-absensi-asn" },
