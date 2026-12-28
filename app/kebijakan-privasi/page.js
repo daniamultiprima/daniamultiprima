@@ -14,6 +14,7 @@ export const metadata = pageMeta({
   title: "Kebijakan Privasi",
   description: "Kebijakan privasi PT Dania Multi Prima: data apa yang kami proses, untuk apa, berapa lama disimpan, dan hak Anda sebagai subjek data menurut UU PDP.",
   path: "/kebijakan-privasi",
+  defaultImage: true,
 });
 
 const fmt = (d) => new Date(d).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });

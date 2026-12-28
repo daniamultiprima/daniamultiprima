@@ -12,6 +12,7 @@ export const metadata = pageMeta({
   title: "Syarat & Ketentuan",
   description: "Syarat dan ketentuan penggunaan situs serta layanan PT Dania Multi Prima: ruang lingkup, pembayaran, hak cipta, dan penyelesaian sengketa.",
   path: "/syarat-ketentuan",
+  defaultImage: true,
 });
 
 const fmt = (d) => new Date(d).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
