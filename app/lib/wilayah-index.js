@@ -1,6 +1,7 @@
 import DIKLIK from "./wilayah-diklik.json";
 import PERMINTAAN from "./wilayah-permintaan.json";
 import { KABS, isPrioritas } from "./regions";
+import { KOTA_KHUSUS } from "./kota-khusus";
 
 // Pengaturan indeks halaman kabupaten/kota (audit SEO 21 Des 2026, bagian A).
 //
@@ -26,7 +27,8 @@ const ADA_PERMINTAAN = new Set(PERMINTAAN.paths || []);
 export const DIKLIK_SIAP = CLICKED.size > 0;
 
 export function kabIndexed(k) {
-  if (isPrioritas(k) || CLICKED.has(k.href) || ADA_PERMINTAAN.has(k.href)) return true;
+  // Halaman yang ditulis khusus (lib/kota-khusus.js) selalu terindeks
+  if (KOTA_KHUSUS[k.kode] || isPrioritas(k) || CLICKED.has(k.href) || ADA_PERMINTAAN.has(k.href)) return true;
   if (!DIKLIK_SIAP) return true;
   return !(NOINDEX_PROVINSI.includes("semua") || NOINDEX_PROVINSI.includes(k.prov));
 }

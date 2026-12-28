@@ -3,6 +3,7 @@ import { SERVICE_PAGES } from "./lib/service-pages";
 import { MEDAN_PAGES } from "./lib/medan-pages";
 import { PROVINCES } from "./lib/regions";
 import { INDEXED_KABS } from "./lib/wilayah-index";
+import { KOTA_KHUSUS } from "./lib/kota-khusus";
 import { CASE_STUDIES } from "./lib/case-studies";
 import { POSTS } from "./artikel/posts";
 
@@ -27,7 +28,8 @@ export default function sitemap() {
     { path: "/solutions", priority: 0.7, changeFrequency: "monthly", date: D.utama },
     { path: "/wilayah", priority: 0.8, changeFrequency: "monthly", date: D.audit },
     ...PROVINCES.map((p) => ({ path: `/wilayah/${p.slug}`, priority: 0.6, changeFrequency: "monthly", date: D.audit })),
-    ...INDEXED_KABS.map((k) => ({ path: k.href, priority: k.kode === "12.71" ? 0.7 : 0.5, changeFrequency: "monthly", date: D.audit })),
+    // Kota dengan isi khusus memakai tanggal `updated`-nya sendiri (lib/kota-khusus.js)
+    ...INDEXED_KABS.map((k) => ({ path: k.href, priority: k.kode === "12.71" ? 0.7 : 0.5, changeFrequency: "monthly", date: KOTA_KHUSUS[k.kode]?.updated || D.audit })),
     { path: "/artikel", priority: 0.6, changeFrequency: "weekly", date: D.audit },
     ...POSTS.map((p) => ({ path: `/artikel/${p.slug}`, priority: 0.6, changeFrequency: "yearly", date: p.updated || p.date })),
     { path: "/about", priority: 0.5, changeFrequency: "yearly", date: D.utama },

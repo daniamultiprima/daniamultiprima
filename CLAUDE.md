@@ -9,6 +9,7 @@ Situs PT Dania Multi Prima (Next.js App Router, paket `dmp-website`). Domain uta
 - `app/lib/service-pages.js`: isi halaman `/services/[slug]`
 - `app/lib/medan-pages.js`: isi 5 halaman jasa Medan
 - `app/lib/case-studies.js`: isi halaman `/portfolio/[id]`
+- `app/lib/kota-khusus.js`: isi khusus halaman kota (kosong = templat umum)
 - `app/lib/regions.js` dan `regions-data.json`: 38 provinsi, 514 kabupaten/kota
 - `app/lib/wilayah-index.js`: pengaturan indeks halaman kota
 - `app/artikel/posts.js` dan `posts-2.js`: artikel
