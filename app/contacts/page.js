@@ -5,6 +5,7 @@ import ContactForm from "./ContactForm";
 import { Reveal } from "@/ui/Motion";
 import { FAQ, PageHero, Section, SectionHead } from "@/ui/blocks";
 import Journey from "@/ui/Journey";
+import Image from "next/image";
 import { SITE, faqLd, fullAddress, pageMeta, waLink } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -34,10 +35,20 @@ export default function ContactPage() {
     { q: "Saya di luar Sumatera Utara, apakah bisa dilayani?", a: "Bisa. Kami melayani klien dari seluruh Indonesia. Konsultasi dan rapat dilakukan online, dan tim kami datang ke lokasi saat implementasi bila diperlukan." },
     { q: "Apa saja yang perlu disiapkan sebelum menghubungi?", a: "Cukup gambaran masalah atau tujuan Anda. Bila ada, sertakan contoh website/aplikasi yang Anda suka, perkiraan jumlah pengguna, dan tenggat waktu." },
     { q: "Apakah instansi bisa meminta penawaran resmi?", a: "Bisa. Kirim permintaan lewat email untuk penawaran resmi bermeterai, atau pesan langsung melalui E-Katalog LKPP." },
-    { q: "Kapan jam layanan tim DMP?", a: "Senin–Sabtu pukul 09.00–17.00 WIB. Pesan yang masuk di luar jam kerja akan dibalas pada hari kerja berikutnya." },
+    {
+      q: "Kapan jam layanan tim DMP?",
+      a: `Senin–Sabtu pukul 09.00–17.00 WIB.${SITE.replyTime ? ` Pesan yang masuk pada jam kerja dibalas ${SITE.replyTime}.` : ""} Pesan yang masuk di luar jam kerja akan dibalas pada hari kerja berikutnya.`,
+    },
   ];
   const channels = [
-    { icon: "chat", title: "WhatsApp", value: SITE.phoneDisplay, note: "Cara tercepat menghubungi kami", href: waLink(), external: true },
+    {
+      icon: "chat",
+      title: "WhatsApp",
+      value: SITE.phoneDisplay,
+      note: SITE.replyTime ? `Cara tercepat: dibalas ${SITE.replyTime} pada jam kerja` : "Cara tercepat menghubungi kami",
+      href: waLink(),
+      external: true,
+    },
     { icon: "phone", title: "Telepon", value: SITE.phoneDisplay, note: SITE.hours, href: `tel:${SITE.phoneE164}` },
     { icon: "mail", title: "Email", value: SITE.email, note: "Untuk penawaran resmi & kerja sama", href: `mailto:${SITE.email}` },
   ];
@@ -68,11 +79,29 @@ export default function ContactPage() {
             ))}
             <Reveal delay={0.2} className="px-box">
               <div className="bg-ink px-3 py-2 font-pixel text-[11px] uppercase tracking-wider text-white">alamat kantor pusat</div>
+              {SITE.officePhoto && (
+                <div className="relative aspect-[16/10] border-b-[3px] border-ink">
+                  <Image src={SITE.officePhoto.src} alt={SITE.officePhoto.alt} fill sizes="(min-width:1024px) 420px, 90vw" className="object-cover" />
+                </div>
+              )}
               <p className="p-4 text-[15px] text-ink-600">
                 {fullAddress}
+                {SITE.address.landmark && (
+                  <>
+                    <br />
+                    Patokan: {SITE.address.landmark}
+                  </>
+                )}
                 <br />
                 {SITE.hours}
               </p>
+              {SITE.profiles.googleBusiness && (
+                <div className="px-4 pb-4">
+                  <a href={SITE.profiles.googleBusiness} target="_blank" rel="noopener noreferrer" className="btn btn-light btn-sm">
+                    Buka di Google Maps →
+                  </a>
+                </div>
+              )}
               <p className="border-t-[3px] border-ink p-4 text-[14px] text-ink-500">
                 Pertemuan tatap muka diatur dengan janji terlebih dahulu. Untuk klien di Medan dan sekitarnya, tim kami yang datang ke kantor
                 Anda. Lihat juga <Link href="/wilayah/sumatera-utara/kota-medan" className="font-bold text-brand-800 hover:underline">proyek kami di Medan</Link>{" "}

@@ -8,12 +8,18 @@ export const SITE = {
   waNumber: "628138050510",
   email: "company@dania.id",
   hours: "Senin–Sabtu, 09.00–17.00 WIB",
+  // Waktu balas pesan pada jam kerja (dari pemilik, 28 Des 2026). null = tidak ditampilkan.
+  replyTime: "maksimal 30 menit",
+  // Foto depan kantor untuk halaman Kontak, mis. { src: "/images/kantor-depan.jpg", alt: "…" }. null = tidak ditampilkan.
+  officePhoto: null,
   address: {
     street: "Jl. Medan-Binjai, Km 14.5, Diski, Sunggal",
     locality: "Deli Serdang",
     region: "Sumatera Utara",
     postalCode: "20351",
     country: "ID",
+    // Patokan lokasi untuk tamu (dari pemilik, 28 Des 2026)
+    landmark: "Perumahan Grand Banten Diski",
   },
   // Titik kantor pusat dari Google Maps
   geo: { lat: 3.6047284163459925, lng: 98.55457777204025 },
