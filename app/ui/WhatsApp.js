@@ -1,9 +1,15 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { waLink } from "@/lib/site";
 
+// Pesan awal menyebut halaman asal, supaya terlihat halaman mana yang menghasilkan kontak
 export default function WhatsAppFloat() {
+  const path = usePathname();
+  const pesan = path && path !== "/" ? `Halo DMP, saya dari halaman dania.id${path} dan ingin konsultasi.` : undefined;
   return (
     <a
-      href={waLink()}
+      href={waLink(pesan)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat WhatsApp dengan tim DMP"

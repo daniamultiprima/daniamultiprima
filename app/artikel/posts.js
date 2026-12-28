@@ -126,7 +126,7 @@ const POSTS_1 = [
   {
     slug: "cara-memilih-software-house",
     title: "Cara Memilih Software House atau Jasa Pembuatan Aplikasi: 9 Hal yang Perlu Dicek",
-    seoTitle: "Cara Memilih Software House: 9 Hal yang Perlu Dicek",
+    seoTitle: "Cara Memilih Software House: 9 Hal yang Dicek",
     description:
       "Panduan praktis memilih software house: portofolio, kontrak, kepemilikan source code, keamanan, sampai dukungan setelah aplikasi jadi.",
     date: "2026-10-30",

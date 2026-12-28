@@ -5,7 +5,7 @@ export const POSTS_2 = [
   {
     slug: "apa-itu-software-house",
     title: "Apa Itu Software House? Bedanya dengan Freelancer dan Konsultan IT",
-    seoTitle: "Apa Itu Software House? Arti, Tugas, dan Bedanya dengan Freelancer",
+    seoTitle: "Apa Itu Software House? Arti, Tugas & Contohnya",
     description: "Penjelasan sederhana tentang software house, apa yang dikerjakan, bedanya dengan freelancer dan konsultan IT, serta kapan Anda membutuhkannya.",
     date: "2026-10-30",
     read: 5,
@@ -75,7 +75,7 @@ export const POSTS_2 = [
   {
     slug: "website-atau-aplikasi",
     title: "Website atau Aplikasi: Mana yang Sebenarnya Dibutuhkan Bisnis Anda?",
-    seoTitle: "Website atau Aplikasi? Cara Memilih yang Tepat untuk Bisnis",
+    seoTitle: "Website atau Aplikasi? Cara Memilih yang Tepat",
     description: "Perbandingan sederhana website dan aplikasi mobile: kegunaan, biaya perawatan, dan contoh kasus, supaya Anda tidak membangun yang belum perlu.",
     date: "2026-10-30",
     read: 5,
@@ -119,61 +119,179 @@ export const POSTS_2 = [
   },
   {
     slug: "apa-itu-spbe",
-    title: "Apa Itu SPBE? Panduan Singkat untuk Pemerintah Daerah",
-    seoTitle: "Apa Itu SPBE? Panduan Singkat untuk Pemerintah Daerah",
-    description: "Pengertian Sistem Pemerintahan Berbasis Elektronik (SPBE), dasar hukumnya, dan langkah praktis yang bisa dimulai pemerintah daerah.",
+    title: "Apa Itu SPBE dan Apa Bedanya dengan Pemerintah Digital (Pemdi)?",
+    seoTitle: "Apa Itu SPBE dan Bedanya dengan Pemerintah Digital",
+    description:
+      "Penjelasan singkat SPBE, dasar hukumnya, dan perubahannya menjadi Pemerintah Digital sejak 2026, untuk OPD dan pemerintah daerah.",
     date: "2026-10-30",
-    read: 6,
+    updated: "2026-12-28",
+    read: 7,
     category: "Pemerintahan",
     related: "/services/spbe-smart-city",
     Body: () => (
       <>
         <p>
           <strong>SPBE (Sistem Pemerintahan Berbasis Elektronik)</strong> adalah penyelenggaraan pemerintahan yang memanfaatkan teknologi informasi
-          untuk memberikan layanan kepada pengguna, baik masyarakat maupun instansi lain. Dasar hukumnya adalah Peraturan Presiden Nomor 95 Tahun 2018
-          tentang Sistem Pemerintahan Berbasis Elektronik.
+          untuk memberikan layanan kepada masyarakat, pelaku usaha, dan instansi lain. Dasar hukumnya Peraturan Presiden Nomor 95 Tahun 2018. Mulai
+          2026, cara menilainya berganti: indeks SPBE digantikan <strong>Indeks Pemerintah Digital (Pemdi)</strong>.
         </p>
-        <h2>Kenapa SPBE penting bagi pemda?</h2>
+        <h2>Kenapa SPBE berganti menjadi Pemerintah Digital?</h2>
         <p>
-          Tujuannya sederhana: layanan yang lebih cepat, transparan, dan tidak tumpang-tindih. Banyak daerah memiliki puluhan aplikasi yang tidak saling
-          terhubung, sehingga data harus diinput berulang dan sulit dipantau pimpinan. SPBE mendorong aplikasi dan data dikelola secara terpadu.
+          Penggantian ini diamanatkan Peraturan Presiden Nomor 12 Tahun 2025 tentang RPJMN 2025–2029, lalu diatur lebih rinci dalam{" "}
+          <a href="https://menpan.go.id/site/berita-terkini/tingkatkan-dampak-dan-kualitas-layanan-publik-kementerian-panrb-laksanakan-evaluasi-kinerja-pemerintah-digital" target="_blank" rel="noopener noreferrer">
+            Peraturan Menteri PANRB Nomor 8 Tahun 2026
+          </a>{" "}
+          tentang Evaluasi Kinerja Pemerintah Digital. Aturan itu menggantikan Peraturan Menteri PANRB Nomor 59 Tahun 2020 yang selama ini menjadi
+          pedoman evaluasi SPBE.
         </p>
         <p>
-          Pemerintah juga menerbitkan Peraturan Presiden Nomor 82 Tahun 2023 tentang Percepatan Transformasi Digital dan Keterpaduan Layanan Digital
-          Nasional, yang menekankan keterpaduan layanan digital antar instansi.
+          Perubahan terbesarnya ada pada sudut pandang. SPBE banyak menilai apakah kebijakan, aplikasi, dan infrastrukturnya sudah ada. Pemdi lebih
+          banyak menanyakan apakah layanan digital itu dipakai dan memuaskan penggunanya.
         </p>
-        <h2>Pelaksanaan SPBE dievaluasi</h2>
+        <h2>Beda SPBE dan Pemerintah Digital</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Hal</th>
+              <th>SPBE</th>
+              <th>Pemerintah Digital</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Yang ditekankan</td>
+              <td>Kesiapan teknologi dan kematangan layanan</td>
+              <td>Dampak layanan dan kepuasan pengguna</td>
+            </tr>
+            <tr>
+              <td>Waktu penilaian</td>
+              <td>Serentak dalam satu periode</td>
+              <td>Lebih fleksibel, hasil bisa diperbarui</td>
+            </tr>
+            <tr>
+              <td>Hubungan dengan indeks lain</td>
+              <td>Dinilai sendiri</td>
+              <td>Memakai nilai dari instansi lain, misalnya Indeks Satu Data Indonesia</td>
+            </tr>
+            <tr>
+              <td>Pedoman evaluasi</td>
+              <td>Permenpan RB 59/2020</td>
+              <td>Permenpan RB 8/2026</td>
+            </tr>
+          </tbody>
+        </table>
+        <h2>Apa saja yang dinilai dalam Indeks Pemdi?</h2>
         <p>
-          Pelaksanaan SPBE di instansi pusat dan pemerintah daerah dievaluasi secara berkala oleh Kementerian Pendayagunaan Aparatur Negara dan
-          Reformasi Birokrasi (KemenPAN-RB), dan hasilnya berupa indeks SPBE. Karena itu, aplikasi yang dibangun sebaiknya tidak berdiri sendiri, tetapi
-          mendukung tata kelola, integrasi data, dan keamanan informasi.
+          Menurut{" "}
+          <a href="https://layananegov.rejanglebongkab.go.id/wp-content/uploads/2026/07/Paparan-Asdep-Strategi-Kebijakan-Evaluasi-Kinerja-Pemdi_compressed.pdf" target="_blank" rel="noopener noreferrer">
+            paparan Kementerian PANRB, Juni 2026
+          </a>
+          , ada tujuh aspek dengan total 20 indikator:
         </p>
-        <h2>Langkah praktis yang bisa dimulai</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Aspek</th>
+              <th>Bobot</th>
+              <th>Indikator</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Kepuasan pengguna</td>
+              <td>25%</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <td>Data</td>
+              <td>15%</td>
+              <td>4</td>
+            </tr>
+            <tr>
+              <td>Keamanan</td>
+              <td>15%</td>
+              <td>4</td>
+            </tr>
+            <tr>
+              <td>Keterpaduan layanan</td>
+              <td>15%</td>
+              <td>4</td>
+            </tr>
+            <tr>
+              <td>Tata kelola dan manajemen</td>
+              <td>10%</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <td>Penyelenggara</td>
+              <td>10%</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <td>Teknologi</td>
+              <td>10%</td>
+              <td>2</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Satu aspek saja, yaitu kepuasan pengguna, sudah menyumbang seperempat nilai. Aplikasi yang jarang dipakai warga akan sulit mendongkrak indeks.</p>
+        <h2>Tahapan evaluasinya</h2>
         <ol>
           <li>
-            <strong>Inventarisasi aplikasi</strong> yang sudah ada di setiap OPD: siapa pemiliknya, di mana servernya, dan data apa yang disimpan.
+            <strong>Penilaian mandiri</strong> oleh tim asesor internal instansi.
           </li>
           <li>
-            <strong>Prioritaskan layanan</strong> yang paling sering dipakai warga, misalnya pengaduan, perizinan, atau informasi publik.
+            <strong>Penilaian dokumen</strong> oleh asesor eksternal.
           </li>
           <li>
-            <strong>Satukan data</strong> lewat integrasi (API) supaya pimpinan bisa melihat dashboard tanpa menunggu rekap manual.
+            <strong>Interviu</strong> untuk memperjelas hasil penilaian dokumen.
           </li>
           <li>
-            <strong>Perhatikan keamanan</strong>: hak akses, backup, dan pengujian keamanan sebelum aplikasi dipakai publik.
-          </li>
-          <li>
-            <strong>Latih ASN</strong> sebagai pengguna dan admin agar sistem benar-benar dipakai.
+            <strong>Visitasi</strong> bila masih perlu pembuktian di lapangan.
           </li>
         </ol>
-        <h2>Pengadaan</h2>
+        <p>Pada 2026, penilaian mandiri berlangsung 29 Juni sampai 7 Agustus. Jadwal tahun berikutnya perlu dicek di situs Kementerian PANRB.</p>
+        <h2>Langkah yang bisa disiapkan pemda dari sekarang</h2>
+        <ol>
+          <li>
+            <strong>Data semua aplikasi</strong> di setiap OPD: siapa pemiliknya, di mana servernya, data apa yang disimpan, dan berapa pemakainya.
+          </li>
+          <li>
+            <strong>Ukur kepuasan pengguna</strong> di dalam aplikasi, misalnya lewat survei singkat setelah layanan selesai, dan sediakan kanal bantuan.
+          </li>
+          <li>
+            <strong>Hubungkan data antar-OPD</strong> lewat API supaya warga tidak mengisi data yang sama berulang kali.
+          </li>
+          <li>
+            <strong>Rapikan keamanan</strong>: hak akses, cadangan data, uji keamanan, dan tim tanggap insiden. Baca juga{" "}
+            <Link href="/artikel/uu-pdp-untuk-perusahaan">hal yang perlu disiapkan untuk UU PDP</Link>.
+          </li>
+          <li>
+            <strong>Simpan bukti dukung</strong> sejak awal tahun, bukan menjelang penilaian: kebijakan, laporan, tangkapan layar, dan hasil survei.
+          </li>
+          <li>
+            <strong>Latih ASN</strong> sebagai pengguna dan admin agar sistemnya benar-benar dipakai.
+          </li>
+        </ol>
+        <h2>Pertanyaan yang sering muncul</h2>
+        <h3>Apakah istilah SPBE sudah tidak berlaku?</h3>
         <p>
-          Layanan pengembangan aplikasi dapat diadakan melalui E-Katalog LKPP bila penyedia terdaftar. Pastikan dokumen kebutuhan (KAK/TOR) menjelaskan
-          ruang lingkup, integrasi, dan dukungan setelah aplikasi berjalan.
+          Istilahnya masih dipakai sehari-hari dan di banyak dokumen. Yang berganti adalah instrumen penilaiannya. Arsitektur, peta rencana, dan aplikasi
+          yang sudah dibangun untuk SPBE tetap berguna sebagai bukti dukung.
+        </p>
+        <h3>Apakah pemda harus membuat aplikasi baru?</h3>
+        <p>
+          Belum tentu. Sering kali yang dibutuhkan adalah menggabungkan aplikasi yang tumpang-tindih dan menghubungkan datanya, bukan menambah aplikasi.
+        </p>
+        <h3>Bagaimana cara pengadaannya?</h3>
+        <p>
+          Pengembangan aplikasi dan pendampingan bisa dibeli lewat E-Katalog INAPROC bila penyedianya terdaftar. Pastikan KAK menjelaskan ruang lingkup,
+          integrasi, dan dukungan setelah aplikasi berjalan.
         </p>
         <p>
-          Kami membantu pemerintah daerah membangun dashboard pimpinan, e-office, dan layanan publik. Lihat{" "}
-          <Link href="/services/spbe-smart-city">layanan SPBE & Smart City</Link>.
+          Kami membantu pemerintah daerah membangun <Link href="/services/dashboard-analitik">dashboard pimpinan</Link>,{" "}
+          <Link href="/services/aplikasi-e-office">e-office</Link>, dan layanan publik online. Lihat{" "}
+          <Link href="/services/spbe-smart-city">layanan SPBE dan Pemerintah Digital</Link>.
         </p>
         <p className="text-[14px] text-ink-400">Catatan: ringkasan umum, bukan nasihat hukum. Rujuk teks resmi peraturan untuk ketentuan lengkap.</p>
       </>

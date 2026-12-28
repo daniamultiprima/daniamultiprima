@@ -19,7 +19,7 @@ import { HOME_TITLE, SITE, faqLd, fullAddress, pageMeta } from "./lib/site";
 // Beranda = halaman utama untuk "software house medan" dan nama merek (audit SEO 21 Des 2026).
 // Isi unik dari /software-house-medan (sekarang dialihkan 301 ke sini) dipindah ke bagian #software-house-medan.
 export const metadata = pageMeta({
-  title: { absolute: HOME_TITLE },
+  title: HOME_TITLE, // memuat nama merek, jadi akhiran tidak ditambahkan (lihat pageMeta)
   ogTitle: "PT Dania Multi Prima – Software House & Konsultan IT Medan",
   description:
     "PT Dania Multi Prima (DMP), software house & konsultan IT Medan sejak 2017: pembuatan website, aplikasi, dan chatbot AI untuk instansi & bisnis se-Indonesia.",

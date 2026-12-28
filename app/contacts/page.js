@@ -8,7 +8,7 @@ import Journey from "@/ui/Journey";
 import { SITE, faqLd, fullAddress, pageMeta, waLink } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Kontak & Konsultasi Gratis",
+  title: "Kontak PT Dania Multi Prima",
   description:
     "Hubungi PT Dania Multi Prima di +62 813-8050-510 (WhatsApp) untuk konsultasi gratis pembuatan website, aplikasi, AI, SIMRS, dan SPBE dari seluruh Indonesia.",
   path: "/contacts",
@@ -46,7 +46,7 @@ export default function ContactPage() {
       <JsonLd data={[ld, faqLd(faqs)]} />
       <PageHero
         crumbs={[{ name: "Kontak", href: "/contacts" }]}
-        title="Mari bicara soal kebutuhan Anda"
+        title="Kontak dan konsultasi gratis"
         lead="Konsultasi pertama gratis. Ngobrol online dari kota mana pun di Indonesia, atau bertemu tatap muka di lokasi Anda dengan janji terlebih dahulu."
       />
       <Section dots>

@@ -22,7 +22,7 @@ export const MEDAN_PAGES = [
     hargaMulai: true,
     short: "Pembuatan Website",
     visual: "browser",
-    metaTitle: "Jasa Pembuatan Website Medan: Company Profile & Toko Online",
+    metaTitle: "Jasa Pembuatan Website Medan: Harga & Contoh",
     metaDescription:
       "Jasa pembuatan website di Medan: company profile, toko online, sekolah, dan instansi yang cepat dan siap SEO. Bisa bertemu langsung, konsultasi gratis.",
     h1: "Jasa Pembuatan Website di Medan",
@@ -77,7 +77,7 @@ export const MEDAN_PAGES = [
     hargaMulai: true,
     short: "Pembuatan Aplikasi",
     visual: "phone",
-    metaTitle: "Jasa Pembuatan Aplikasi Medan: Android, iOS & Web Custom",
+    metaTitle: "Jasa Pembuatan Aplikasi Medan: Android, iOS & Web",
     metaDescription:
       "Jasa pembuatan aplikasi Android, iOS, dan web custom di Medan. Dari aplikasi kasir dan absensi sampai sistem rumah sakit. Konsultasi gratis.",
     h1: "Jasa Pembuatan Aplikasi di Medan",
@@ -131,7 +131,7 @@ export const MEDAN_PAGES = [
     hargaMulai: true,
     short: "Konsultan IT",
     visual: "chat",
-    metaTitle: "Konsultan IT Medan: Perencanaan Sistem, AI & Keamanan Siber",
+    metaTitle: "Konsultan IT Medan untuk Bisnis & Instansi",
     metaDescription:
       "Konsultan IT di Medan: audit sistem, perencanaan teknologi, penerapan AI, keamanan siber, dan dokumen pengadaan. Konsultasi pertama gratis.",
     h1: "Konsultan IT di Medan",
@@ -182,9 +182,9 @@ export const MEDAN_PAGES = [
     hargaMulai: true,
     short: "Jasa SEO",
     visual: "browser",
-    metaTitle: "Jasa SEO Medan: Optimasi Website & Google Business Profile",
+    metaTitle: "Jasa SEO Medan: Website & Google Maps",
     metaDescription:
-      "Jasa SEO di Medan untuk website perusahaan dan instansi: audit teknis, kecepatan, konten berbasis kata kunci, dan Google Business Profile. Konsultasi gratis.",
+      "Jasa SEO Medan untuk website dan Google Bisnis: audit teknis, konten, dan optimasi Google Maps. Laporan bulanan yang mudah dibaca.",
     h1: "Jasa SEO di Medan",
     lead: "Kami benahi teknis website, isi halaman, dan profil Google Business Anda supaya muncul saat calon pelanggan di Medan mencari layanan Anda.",
     intro: [
@@ -236,10 +236,10 @@ export const MEDAN_PAGES = [
     hargaMulai: true,
     short: "Pemasangan CCTV",
     visual: "security",
-    metaTitle: "Jasa Pemasangan CCTV Medan: Kantor, Gudang & Instansi",
+    metaTitle: "Jasa Pasang CCTV Medan: Kantor, Gudang & Instansi",
     metaDescription:
       "Jasa pemasangan CCTV di Medan dan sekitarnya untuk kantor, sekolah, gudang, dan instansi: survei titik kamera, pantau dari HP, dan rekaman yang aman.",
-    h1: "Jasa Pemasangan CCTV di Medan",
+    h1: "Jasa pasang CCTV di Medan",
     lead: "Survei langsung ke lokasi Anda di Medan dan sekitarnya, kamera dipasang di titik yang tepat, dan rekaman bisa dipantau dari HP dengan aman.",
     intro: [
       "Banyak CCTV terpasang tapi tidak berguna saat dibutuhkan: rekamannya sudah tertimpa, sudut kameranya salah, atau tidak ada yang tahu kata sandinya. Karena itu pemasangan kami selalu dimulai dengan survei ke lokasi untuk menentukan area yang benar-benar perlu diawasi.",

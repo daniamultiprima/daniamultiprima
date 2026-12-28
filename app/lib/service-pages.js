@@ -17,10 +17,10 @@ export const SERVICE_PAGES = [
     slug: "konsultan-it",
     icon: "handshake",
     name: "Konsultan IT",
-    metaTitle: "Konsultan IT untuk Perusahaan & Instansi di Indonesia",
+    metaTitle: "Jasa Konsultan IT untuk Perusahaan & Instansi",
     metaDescription:
       "Jasa konsultan IT untuk bisnis dan instansi: audit sistem, perencanaan teknologi, transformasi digital, dan pendampingan proyek. Konsultasi gratis.",
-    h1: "Konsultan IT untuk bisnis dan instansi",
+    h1: "Jasa konsultan IT untuk perusahaan dan instansi",
     lead: "Kami bantu Anda memilih teknologi yang tepat, menghitung anggaran yang masuk akal, dan memastikan proyek IT benar-benar selesai.",
     intro: [
       "Banyak proyek IT gagal bukan karena teknologinya, tapi karena perencanaannya. Fitur terlalu banyak, anggaran tidak realistis, atau vendor tidak paham proses bisnis. Sebagai konsultan IT yang sudah bekerja sejak 2017, kami duduk di sisi Anda sejak awal.",
@@ -51,12 +51,12 @@ export const SERVICE_PAGES = [
     slug: "konsultan-ai",
     icon: "sparkles",
     name: "Konsultan AI",
-    metaTitle: "Konsultan AI & Jasa Pembuatan Chatbot AI Indonesia",
+    metaTitle: "Konsultan AI Indonesia untuk Bisnis & Instansi",
     metaDescription:
       "Jasa konsultan AI dan pembuatan AI: chatbot WhatsApp, AI Agent, RAG, dan integrasi ChatGPT/Gemini untuk bisnis dan instansi di seluruh Indonesia.",
-    h1: "Konsultan AI yang fokus pada hasil nyata",
+    h1: "Konsultan AI untuk bisnis dan instansi",
     lead: "Chatbot, AI Agent, dan otomasi berbasis AI yang memakai data Anda sendiri, bukan sekadar demo yang keren di presentasi.",
-    updated: "2026-12-21",
+    updated: "2026-12-28",
     highlight: "jare-ai",
     related: ["chatbot-whatsapp-ai", "ai-agent"],
     intro: [
@@ -95,13 +95,13 @@ export const SERVICE_PAGES = [
   {
     slug: "pembuatan-aplikasi",
     hargaMulai: true,
-    updated: "2026-12-21",
+    updated: "2026-12-28",
     icon: "mobile",
     name: "Jasa Pembuatan Aplikasi",
     metaTitle: "Jasa Pembuatan Aplikasi Android, iOS & Web",
     metaDescription:
       "Jasa pembuatan aplikasi Android, iOS, dan web custom: ERP, kasir, sistem akademik, hingga layanan publik untuk klien di seluruh Indonesia.",
-    h1: "Jasa pembuatan aplikasi yang benar-benar dipakai",
+    h1: "Jasa pembuatan aplikasi Android, iOS, dan web",
     related: ["pembuatan-sistem-informasi", "desain-ui-ux", "pembuatan-lms", "maintenance-website-aplikasi"],
     lead: "Aplikasi Android, iOS, dan web yang dibuat mengikuti cara kerja tim Anda: cepat, ringan, dan mudah dipelajari.",
     intro: [
@@ -132,13 +132,13 @@ export const SERVICE_PAGES = [
   {
     slug: "pembuatan-website",
     hargaMulai: true,
-    updated: "2026-12-21",
+    updated: "2026-12-28",
     icon: "web",
     name: "Jasa Pembuatan Website",
-    metaTitle: "Jasa Pembuatan Website Perusahaan & Instansi",
+    metaTitle: "Jasa Website Perusahaan & Instansi: Harga & Proses",
     metaDescription:
-      "Jasa pembuatan website company profile, toko online, dan portal instansi yang cepat, aman, dan siap SEO, untuk klien di seluruh Indonesia.",
-    h1: "Website perusahaan yang cepat, rapi, dan mudah ditemukan",
+      "Jasa website untuk perusahaan, sekolah, dan instansi mulai Rp2 juta. Cepat, rapi di HP, dan mudah ditemukan di Google. Konsultasi gratis.",
+    h1: "Jasa pembuatan website perusahaan dan instansi",
     related: ["pembuatan-toko-online", "desain-ui-ux", "maintenance-website-aplikasi"],
     lead: "Company profile, toko online, dan portal instansi yang terbuka dalam hitungan detik dan siap bersaing di Google.",
     intro: [
@@ -169,35 +169,37 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "spbe-smart-city",
-    updated: "2026-12-21",
+    updated: "2026-12-28",
     icon: "gov",
     name: "SPBE & Smart City",
-    metaTitle: "Aplikasi SPBE & Smart City untuk Pemerintah Daerah",
+    metaTitle: "Aplikasi SPBE & Pemerintah Digital untuk Pemda",
     metaDescription:
-      "Pengembang aplikasi SPBE dan Smart City: dashboard eksekutif, e-office, layanan pengaduan warga, dan absensi ASN. Terdaftar di E-Katalog LKPP.",
-    h1: "Aplikasi SPBE & Smart City untuk pemerintah daerah",
+      "Aplikasi SPBE dan Pemerintah Digital untuk pemda: dashboard pimpinan, e-office, pengaduan warga, dan absensi ASN. Bisa dibeli lewat E-Katalog.",
+    h1: "Aplikasi SPBE, Pemerintah Digital, dan smart city untuk pemda",
     related: ["aplikasi-e-office", "aplikasi-absensi-asn", "aplikasi-ppdb-spmb", "pembuatan-sistem-informasi"],
     lead: "Layanan publik lebih cepat, data pimpinan lebih akurat, dan proses birokrasi lebih ringan.",
     intro: [
       "Kami sudah membangun sistem untuk Pemkab Serdang Bedagai, Pemko Binjai, Pemko Tanjung Balai, Pemkab Agam, dan DPRD Deli Serdang. Mulai dari dashboard keuangan daerah sampai aplikasi pengaduan warga.",
+      "Mulai 2026, penilaian SPBE digantikan Evaluasi Kinerja Pemerintah Digital (Permenpan RB Nomor 8 Tahun 2026). Bobot terbesarnya ada di kepuasan pengguna layanan digital, disusul data, keamanan, dan keterpaduan layanan. Karena itu kami merancang aplikasi yang bisa bertukar data, punya catatan keamanan, dan menyediakan kanal bantuan serta survei bagi penggunanya.",
       "Setiap aplikasi dirancang mengikuti arsitektur SPBE dan bisa diadakan melalui E-Katalog LKPP, sehingga proses pengadaan lebih sederhana bagi instansi.",
     ],
     problems: [
       { t: "Data dinas tersebar", d: "Pimpinan sulit mendapat angka terbaru untuk mengambil keputusan." },
       { t: "Surat-menyurat masih kertas", d: "Disposisi lambat dan dokumen mudah tercecer." },
-      { t: "Indeks SPBE perlu naik", d: "Butuh aplikasi yang terintegrasi dan sesuai standar." },
+      { t: "Indeks Pemerintah Digital perlu disiapkan", d: "Bukti dukung tersebar, aplikasi belum terhubung, dan kepuasan pengguna belum diukur." },
     ],
     features: [
       { icon: "chart", t: "Dashboard eksekutif", d: "PAD, serapan anggaran, dan kinerja OPD dalam satu layar." },
       { icon: "chat", t: "Pengaduan & layanan warga", d: "Warga melapor dari HP, langsung diteruskan ke dinas terkait." },
       { icon: "mail", t: "E-Office (TNDE)", d: "Tata naskah dinas elektronik, disposisi tanpa kertas." },
       { icon: "pin", t: "Absensi ASN berbasis lokasi", d: "GPS dan pengenalan wajah untuk kedisiplinan pegawai." },
-      { icon: "school", t: "PPDB / SPMB online", d: "Penerimaan murid baru dengan hitung zonasi otomatis." },
+      { icon: "school", t: "PPDB / SPMB online", d: "Penerimaan murid baru dengan hitung jarak domisili otomatis." },
       { icon: "cart", t: "Bisa lewat E-Katalog", d: "Pengadaan resmi melalui INAPROC." },
     ],
     projects: ["dashboard-sergai", "emas-binjai", "spmb-tjb"],
     faqs: [
       { q: "Apakah bisa dibeli lewat E-Katalog?", a: "Bisa. PT Dania Multi Prima terdaftar sebagai penyedia di E-Katalog LKPP (INAPROC)." },
+      { q: "Apakah indeks SPBE masih dipakai?", a: "Sejak 2026 instrumen evaluasinya berganti menjadi Indeks Pemerintah Digital (Pemdi) menurut Permenpan RB Nomor 8 Tahun 2026. Istilah SPBE masih banyak dipakai sehari-hari, dan pekerjaan yang sudah dilakukan untuk SPBE tetap berguna sebagai bukti dukung." },
       { q: "Apakah aplikasinya sesuai arsitektur SPBE?", a: "Ya. Kami merancang aplikasi agar mendukung interoperabilitas, keamanan, dan tata kelola sesuai arsitektur SPBE nasional." },
       { q: "Apakah server bisa dipasang di data center pemda?", a: "Bisa. Aplikasi dapat dipasang di server milik pemerintah daerah maupun di cloud sesuai kebijakan instansi." },
       { q: "Apakah ada pelatihan untuk ASN?", a: "Ada. Setiap implementasi disertai pelatihan pengguna dan admin, serta pendampingan setelah aplikasi berjalan." },
@@ -205,13 +207,13 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "keamanan-siber",
-    updated: "2026-12-21",
+    updated: "2026-12-28",
     icon: "shield",
     name: "Keamanan Siber",
-    metaTitle: "Konsultan Keamanan Siber & Penetration Testing",
+    metaTitle: "Jasa Keamanan Siber untuk Perusahaan & Instansi",
     metaDescription:
       "Jasa audit keamanan sistem, penetration testing, hardening server, dan pendampingan kepatuhan UU PDP untuk perusahaan dan instansi di Indonesia.",
-    h1: "Keamanan siber yang bisa diukur, bukan sekadar janji",
+    h1: "Jasa keamanan siber untuk perusahaan dan instansi",
     related: ["jasa-pentest"],
     lead: "Kami temukan celah sebelum orang lain menemukannya, lalu bantu menutupnya sampai tuntas.",
     intro: [
@@ -249,7 +251,7 @@ export const SERVICE_PAGES = [
     metaTitle: "Jasa Instalasi Jaringan LAN, WiFi & Fiber Optik",
     metaDescription:
       "Jasa instalasi jaringan komputer untuk kantor, sekolah, rumah sakit, dan instansi: LAN, WiFi, fiber optik, Mikrotik & Cisco, lengkap dengan dokumentasi.",
-    h1: "Instalasi jaringan LAN, WiFi & fiber optik yang stabil",
+    h1: "Jasa instalasi jaringan LAN, WiFi, dan fiber optik",
     lead: "Internet kantor sering putus atau WiFi lemot di ruangan tertentu? Kami rancang ulang jaringannya supaya stabil, aman, dan mudah dirawat.",
     intro: [
       "Jaringan adalah fondasi semua sistem lain. Aplikasi sebagus apa pun terasa lambat kalau kabelnya asal tarik, perangkatnya tidak dikonfigurasi, atau WiFi dipasang tanpa survei. Kami mulai dari survei lokasi, lalu merancang topologi yang sesuai dengan luas gedung dan jumlah pengguna.",
@@ -281,10 +283,10 @@ export const SERVICE_PAGES = [
     teknis: true,
     icon: "cctv",
     name: "Pemasangan CCTV & CCTV Pintar",
-    metaTitle: "Jasa Pemasangan CCTV Kantor & CCTV Pintar (AI)",
+    metaTitle: "Jasa Pasang CCTV Kantor & CCTV Pintar (AI)",
     metaDescription:
       "Pemasangan CCTV untuk kantor, sekolah, gudang, dan area publik: bisa dipantau dari HP, rekaman aman, plus analitik video dan pengenalan wajah.",
-    h1: "Pemasangan CCTV yang bisa dipantau dari mana saja",
+    h1: "Jasa pasang CCTV kantor dan CCTV pintar",
     lead: "Dari beberapa kamera di toko sampai puluhan titik di gedung instansi, rekaman tersimpan aman dan bisa dilihat dari HP.",
     intro: [
       "Banyak CCTV terpasang tapi tidak berguna saat dibutuhkan: rekamannya sudah tertimpa, sudut kameranya salah, atau tidak ada yang tahu kata sandinya. Kami merencanakan posisi kamera berdasarkan area yang benar-benar perlu diawasi, memilih resolusi dan kapasitas penyimpanan yang cukup, lalu mengatur akses dari HP dengan aman.",
@@ -316,10 +318,10 @@ export const SERVICE_PAGES = [
     teknis: true,
     icon: "server",
     name: "Server, VPS & Cloud",
-    metaTitle: "Jasa Setup Server, VPS & Cloud (AWS, GCP) dan Backup",
+    metaTitle: "Jasa Setup Server, VPS & Cloud",
     metaDescription:
       "Setup dan pengelolaan server fisik, VPS, dan cloud AWS/GCP: instalasi, keamanan, backup otomatis, pemantauan 24 jam, dan migrasi aplikasi.",
-    h1: "Server dan cloud yang aman, cepat, dan selalu ter-backup",
+    h1: "Jasa setup server, VPS, dan cloud",
     lead: "Kami siapkan servernya, amankan, pasang backup otomatis, lalu pantau supaya website dan aplikasi Anda tetap hidup.",
     intro: [
       "Website atau aplikasi yang sering down biasanya bukan salah kodenya, tapi servernya: kapasitas pas-pasan, tidak ada pemantauan, dan backup tidak pernah diuji. Kami membantu memilih antara server fisik di kantor, VPS, atau cloud seperti AWS dan Google Cloud berdasarkan kebutuhan dan anggaran, bukan tren.",
@@ -348,14 +350,14 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "it-support",
-    updated: "2026-12-21",
+    updated: "2026-12-28",
     teknis: true,
     icon: "wrench",
     name: "IT Support & Maintenance",
-    metaTitle: "Jasa IT Support & Maintenance untuk Kantor dan Instansi",
+    metaTitle: "Jasa IT Support Bulanan untuk Kantor & Instansi",
     metaDescription:
       "Kontrak IT support bulanan untuk kantor, sekolah, klinik, dan instansi: perawatan komputer, jaringan, server, dan aplikasi dengan waktu respons yang jelas.",
-    h1: "IT support bulanan, supaya sistem Anda tidak jalan sendiri",
+    h1: "Jasa IT support bulanan untuk kantor dan instansi",
     related: ["maintenance-website-aplikasi"],
     lead: "Satu kontak untuk semua urusan IT: komputer, jaringan, server, sampai aplikasi. Ada jadwal perawatan dan waktu respons yang jelas.",
     intro: [
@@ -388,10 +390,10 @@ export const SERVICE_PAGES = [
     teknis: true,
     icon: "layers",
     name: "Aplikasi ERP & CRM",
-    metaTitle: "Jasa Pembuatan Aplikasi ERP & CRM Sesuai Bisnis Anda",
+    metaTitle: "Jasa Pembuatan Aplikasi ERP & CRM",
     metaDescription:
       "Pembuatan aplikasi ERP dan CRM custom: keuangan, stok, pembelian, penjualan, SDM, dan data pelanggan dalam satu sistem yang saling terhubung.",
-    h1: "ERP & CRM yang mengikuti cara kerja bisnis Anda",
+    h1: "Jasa pembuatan aplikasi ERP dan CRM",
     lead: "Keuangan, stok, penjualan, SDM, dan pelanggan dalam satu sistem. Tidak perlu lagi merekap manual dari banyak file Excel.",
     intro: [
       "ERP (Enterprise Resource Planning) menyatukan proses inti perusahaan, seperti pembelian, gudang, penjualan, keuangan, dan SDM, dalam satu basis data. CRM (Customer Relationship Management) mencatat setiap interaksi dengan pelanggan, dari prospek sampai purnajual. Keduanya membuat laporan tersedia kapan saja tanpa menunggu rekap akhir bulan.",
@@ -423,10 +425,10 @@ export const SERVICE_PAGES = [
     teknis: true,
     icon: "puzzle",
     name: "Integrasi Sistem & API",
-    metaTitle: "Jasa Integrasi API: Payment Gateway, BPJS & WhatsApp",
+    metaTitle: "Jasa Integrasi API, Payment Gateway & WhatsApp",
     metaDescription:
       "Jasa integrasi sistem dan API: payment gateway & QRIS, BPJS, SATUSEHAT, WhatsApp Business API, marketplace, dan sistem internal agar data tidak diketik ulang.",
-    h1: "Integrasi sistem & API, supaya data tidak diketik dua kali",
+    h1: "Jasa integrasi API dan payment gateway",
     lead: "Kami sambungkan aplikasi Anda dengan payment gateway, BPJS, SATUSEHAT, WhatsApp, atau sistem lain, lengkap dengan pencatatan dan penanganan galat.",
     intro: [
       "Banyak organisasi punya beberapa aplikasi yang tidak saling bicara. Akibatnya petugas mengetik data yang sama berulang kali, dan angka di satu sistem berbeda dengan sistem lain. Integrasi lewat API (Application Programming Interface) membuat data mengalir otomatis antarsistem.",
@@ -461,7 +463,7 @@ export const SERVICE_PAGES = [
     metaTitle: "Jasa SEO Website: Teknis, Konten & Google Bisnis",
     metaDescription:
       "Jasa SEO untuk website perusahaan dan instansi: perbaikan teknis, kecepatan, konten berbasis kata kunci, Google Search Console, dan Google Business Profile.",
-    h1: "Jasa SEO agar website Anda ditemukan calon klien di Google",
+    h1: "Jasa SEO website untuk perusahaan",
     lead: "Kami benahi teknis website, kecepatan, dan isinya supaya Google paham siapa Anda dan siapa yang sedang mencari Anda.",
     intro: [
       "SEO (Search Engine Optimization) bukan trik mengakali Google. Isinya pekerjaan yang terukur: website yang cepat dan mudah dibaca mesin pencari, halaman yang menjawab pertanyaan calon pelanggan, dan profil bisnis yang konsisten di seluruh internet.",
@@ -493,10 +495,10 @@ export const SERVICE_PAGES = [
     teknis: true,
     icon: "training",
     name: "Pelatihan IT & AI",
-    metaTitle: "Pelatihan IT & AI untuk Karyawan Perusahaan dan ASN",
+    metaTitle: "Pelatihan IT untuk Karyawan Perusahaan & ASN",
     metaDescription:
       "Pelatihan IT praktis untuk karyawan dan ASN: pemanfaatan AI seperti ChatGPT dan Gemini, keamanan siber dasar, olah data spreadsheet, dan pelatihan aplikasi.",
-    h1: "Pelatihan IT & AI yang langsung bisa dipraktikkan",
+    h1: "Pelatihan IT untuk karyawan perusahaan dan ASN",
     lead: "Workshop untuk tim perusahaan dan ASN, dari literasi digital dasar sampai memakai AI untuk pekerjaan sehari-hari.",
     intro: [
       "Teknologi baru hanya bermanfaat kalau orangnya bisa memakainya. Pelatihan kami disusun dari pekerjaan nyata peserta, seperti surat dan laporan, data dan tabel, layanan publik, atau penjualan, bukan teori yang cepat terlupa.",
@@ -528,10 +530,10 @@ export const SERVICE_PAGES = [
     teknis: true,
     icon: "chart",
     name: "Dashboard & Analitik Data",
-    metaTitle: "Jasa Pembuatan Dashboard & Analitik Data Real-time",
+    metaTitle: "Jasa Pembuatan Dashboard Analitik & Eksekutif",
     metaDescription:
       "Pembuatan dashboard eksekutif dan analitik data: angka dari berbagai sistem dirangkum real-time dalam satu layar untuk pimpinan perusahaan dan daerah.",
-    h1: "Dashboard yang merangkum data penting dalam satu layar",
+    h1: "Jasa pembuatan dashboard analitik dan eksekutif",
     lead: "Pimpinan tidak perlu menunggu laporan akhir bulan. Angka penting tampil real-time, dari HP maupun layar ruang rapat.",
     intro: [
       "Datanya biasanya sudah ada, tetapi tersebar di banyak aplikasi dan file Excel. Dashboard menarik data itu secara otomatis, merapikannya, lalu menampilkannya sebagai angka dan grafik yang mudah dibaca, sehingga keputusan bisa diambil berdasarkan kondisi terbaru.",
@@ -560,14 +562,14 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "internet-of-things",
-    updated: "2026-12-21",
+    updated: "2026-12-28",
     teknis: true,
     icon: "iot",
     name: "Internet of Things (IoT)",
-    metaTitle: "Solusi IoT: Sensor, Nurse Call & Monitoring Real-time",
+    metaTitle: "Jasa Pembuatan IoT: Sensor & Nurse Call",
     metaDescription:
       "Solusi Internet of Things untuk rumah sakit, gedung, pabrik, dan perkebunan: sensor, nurse call, pemantauan aset, dan peringatan otomatis secara real-time.",
-    h1: "Internet of Things untuk memantau aset dan lingkungan secara real-time",
+    h1: "Jasa pembuatan sistem IoT, sensor, dan nurse call",
     lead: "Sensor dan perangkat yang terhubung mengirim data langsung ke dashboard dan WhatsApp, sehingga masalah diketahui sebelum membesar.",
     intro: [
       "Internet of Things (IoT) adalah perangkat fisik, seperti sensor suhu, tombol panggil, meteran, atau pelacak GPS, yang terhubung ke internet dan mengirim data secara otomatis. Hasilnya, kondisi di lapangan bisa dipantau dari jauh tanpa dicek manual satu per satu.",
@@ -603,12 +605,12 @@ export const SERVICE_PAGES = [
     parent: "pembuatan-aplikasi",
     icon: "database",
     name: "Jasa Pembuatan Sistem Informasi",
-    metaTitle: "Jasa Pembuatan Sistem Informasi untuk Instansi & Kampus",
+    metaTitle: "Jasa Pembuatan Sistem Informasi Instansi & Kampus",
     metaDescription:
       "Jasa pembuatan sistem informasi berbasis web untuk instansi, kampus, dan perusahaan: pendataan, alur persetujuan, laporan otomatis, dan hak akses per pengguna.",
-    h1: "Jasa pembuatan sistem informasi yang mengikuti alur kerja Anda",
+    h1: "Jasa pembuatan sistem informasi untuk instansi dan kampus",
     lead: "Data yang tadinya tersebar di Excel dan kertas dikumpulkan dalam satu aplikasi web, lengkap dengan alur persetujuan dan laporan otomatis.",
-    updated: "2026-12-21",
+    updated: "2026-12-28",
     intro: [
       "Sistem informasi adalah aplikasi yang mengumpulkan, mengolah, dan menyajikan data untuk satu urusan tertentu, misalnya penilaian dosen, penelitian, pajak daerah, atau persediaan barang. Bedanya dengan spreadsheet: data tersimpan di satu tempat, setiap orang hanya bisa mengubah bagiannya sendiri, dan laporan tersusun otomatis.",
       "Kami pernah membangun sistem penilaian angka kredit dan remunerasi dosen untuk Universitas Sumatera Utara, sistem pemantauan penelitian dan pengabdian masyarakat untuk Poltekbang Medan, serta rekonsiliasi data Pajak Penerangan Jalan untuk Bapenda Deli Serdang. Polanya sama: pahami dulu alur kerja dan aturan yang berlaku, baru rancang sistemnya.",
@@ -640,12 +642,12 @@ export const SERVICE_PAGES = [
     parent: "spbe-smart-city",
     icon: "pin",
     name: "Aplikasi Absensi ASN (E-Presensi)",
-    metaTitle: "Aplikasi Absensi ASN & E-Presensi GPS dan Wajah untuk Pemda",
+    metaTitle: "Aplikasi Absensi ASN: GPS & Pengenalan Wajah",
     metaDescription:
       "Pembuatan aplikasi absensi ASN (e-presensi) berbasis lokasi GPS dan pengenalan wajah untuk pemerintah daerah, lengkap dengan rekap kehadiran untuk kepegawaian.",
     h1: "Aplikasi absensi ASN berbasis lokasi dan pengenalan wajah",
     lead: "Pegawai absen dari HP di lokasi kerja yang sudah ditentukan, wajah dicocokkan, dan rekap kehadiran tersedia otomatis untuk bagian kepegawaian.",
-    updated: "2026-12-21",
+    updated: "2026-12-28",
     intro: [
       "Mesin sidik jari di kantor tidak cocok untuk pegawai yang bertugas di lapangan, dan absensi manual mudah dititipkan. Aplikasi e-presensi memecahkan keduanya: pegawai absen lewat HP, sistem memeriksa apakah posisinya berada di area kerja yang diizinkan, lalu mencocokkan wajahnya.",
       "Kami membangun E-Absensi untuk Pemko Binjai dengan pendekatan ini, yaitu absensi berbasis lokasi GPS dan pengenalan wajah. Aplikasi seperti ini kami sesuaikan dengan aturan jam kerja, dinas luar, cuti, dan format laporan yang dipakai masing-masing instansi.",
@@ -677,12 +679,12 @@ export const SERVICE_PAGES = [
     parent: "spbe-smart-city",
     icon: "mail",
     name: "Aplikasi E-Office (TNDE)",
-    metaTitle: "Aplikasi E-Office & Tata Naskah Dinas Elektronik (TNDE)",
+    metaTitle: "Aplikasi E-Office & Surat Dinas (TNDE)",
     metaDescription:
       "Pembuatan aplikasi e-office dan Tata Naskah Dinas Elektronik (TNDE): surat masuk, surat keluar, dan disposisi tanpa kertas untuk instansi, DPRD, dan kampus.",
     h1: "Aplikasi e-office untuk surat dan disposisi tanpa kertas",
     lead: "Surat masuk dicatat sekali, disposisi berjalan dari HP pimpinan, dan setiap naskah bisa dilacak posisinya.",
-    updated: "2026-12-21",
+    updated: "2026-12-28",
     intro: [
       "Di banyak kantor, satu surat bisa berpindah meja berhari-hari sebelum sampai ke pejabat yang harus menindaklanjuti. E-office atau Tata Naskah Dinas Elektronik (TNDE) mengganti alur kertas itu dengan alur digital: surat dipindai dan dicatat, pimpinan memberi disposisi dari HP, dan semua pihak bisa melihat statusnya.",
       "Kami membangun Si-Kakakade, aplikasi e-office untuk disposisi surat masuk dan keluar di DPRD Deli Serdang, serta sistem surat dan disposisi digital untuk Politeknik Negeri Medan. Setiap instansi punya format naskah dan jenjang disposisi sendiri, jadi aplikasi kami sesuaikan dengan aturan yang berlaku di tempat Anda.",
@@ -714,12 +716,12 @@ export const SERVICE_PAGES = [
     parent: "spbe-smart-city",
     icon: "school",
     name: "Aplikasi PPDB / SPMB Online",
-    metaTitle: "Aplikasi PPDB / SPMB Online dengan Hitung Zonasi Otomatis",
+    metaTitle: "Aplikasi SPMB Online: Hitung Jarak Domisili Otomatis",
     metaDescription:
-      "Pembuatan aplikasi PPDB / SPMB online untuk dinas pendidikan: pendaftaran murid baru SD dan SMP, perhitungan jarak zonasi otomatis, verifikasi, dan pengumuman.",
-    h1: "Aplikasi PPDB / SPMB online dengan perhitungan zonasi otomatis",
+      "Aplikasi SPMB/PPDB online untuk SD, SMP, dan SMA: hitung jarak domisili otomatis, seleksi per jalur, dan pengumuman. Dipakai Pemko Tanjungbalai.",
+    h1: "Aplikasi SPMB (PPDB) online dengan hitung jarak domisili otomatis",
     lead: "Orang tua mendaftar dari rumah, jarak rumah ke sekolah dihitung otomatis, dan dinas pendidikan bisa memantau kuota setiap sekolah.",
-    updated: "2026-12-21",
+    updated: "2026-12-28",
     intro: [
       "Penerimaan murid baru (dulu PPDB, kini SPMB) melibatkan banyak pendaftar dalam waktu singkat. Jalur zonasi atau domisili menuntut perhitungan jarak yang adil dan bisa dipertanggungjawabkan, sementara orang tua ingin prosesnya cepat dan transparan.",
       "Kami membangun aplikasi penerimaan murid baru online untuk SD dan SMP se-Kota Tanjung Balai, dengan perhitungan jarak zonasi otomatis memakai Google Maps. Aturan jalur, kuota, dan jadwal kami sesuaikan dengan petunjuk teknis yang ditetapkan dinas pendidikan setiap tahun.",
@@ -751,12 +753,12 @@ export const SERVICE_PAGES = [
     parent: "pembuatan-aplikasi",
     icon: "school",
     name: "Jasa Pembuatan LMS & E-Learning",
-    metaTitle: "Jasa Pembuatan LMS & Platform E-Learning Custom",
+    metaTitle: "Jasa Pembuatan LMS & Platform E-Learning",
     metaDescription:
-      "Jasa pembuatan LMS (Learning Management System) dan e-learning untuk lembaga kursus, sekolah, kampus, dan perusahaan: kelas online, kuis, ujian, dan pembayaran.",
+      "Jasa pembuatan LMS untuk kursus, sekolah, kampus, dan pelatihan karyawan: kelas online, kuis, sertifikat, dan pembayaran. Konsultasi gratis.",
     h1: "Jasa pembuatan LMS dan platform e-learning",
     lead: "Kelas online, materi, kuis, ujian, dan laporan perkembangan peserta dalam satu platform milik Anda sendiri.",
-    updated: "2026-12-21",
+    updated: "2026-12-28",
     intro: [
       "LMS (Learning Management System) adalah platform untuk menjalankan pembelajaran online: guru mengunggah materi dan tugas, peserta belajar dan mengerjakan kuis, lalu admin memantau perkembangan semuanya. Lembaga kursus juga bisa menjual kelas langsung dari platform tersebut.",
       "Kami membangun platform kursus online untuk AJ ThinkLab, lengkap dengan dashboard guru, murid, dan admin serta pembayaran Stripe, dan sistem ujian berbasis komputer (CBT) dengan soal acak dan penilaian otomatis untuk SMKN 1 Binjai.",
@@ -791,9 +793,9 @@ export const SERVICE_PAGES = [
     metaTitle: "Jasa Pembuatan Toko Online & Website E-Commerce",
     metaDescription:
       "Jasa pembuatan toko online milik sendiri: katalog produk, keranjang, pembayaran online, ongkos kirim, dan stok otomatis, termasuk pembayaran internasional.",
-    h1: "Jasa pembuatan toko online milik Anda sendiri",
+    h1: "Jasa pembuatan toko online dan website e-commerce",
     lead: "Katalog, keranjang, pembayaran, dan stok dalam satu website yang cepat, tanpa bergantung sepenuhnya pada marketplace.",
-    updated: "2026-12-21",
+    updated: "2026-12-28",
     intro: [
       "Marketplace membantu menjangkau pembeli, tapi aturan, biaya, dan data pelanggannya dikendalikan pihak lain. Toko online milik sendiri memberi Anda kendali atas tampilan, harga, promosi, dan hubungan dengan pelanggan, dan bisa berjalan berdampingan dengan marketplace.",
       "Kami membangun toko online untuk Amberjaini (fashion anak, pembayaran PayPal dan kartu kredit untuk pasar luar negeri), Autolinx (sparepart mobil dengan pembayaran internasional), dan Lagizha (busana muslimah dengan stok otomatis).",
@@ -828,9 +830,9 @@ export const SERVICE_PAGES = [
     metaTitle: "Jasa Maintenance Website & Aplikasi Bulanan",
     metaDescription:
       "Jasa maintenance website dan aplikasi: pembaruan keamanan, backup, perbaikan bug, pemantauan, dan pengembangan fitur, termasuk untuk sistem buatan vendor lain.",
-    h1: "Maintenance website dan aplikasi supaya tetap aman dan jalan",
+    h1: "Jasa maintenance website dan aplikasi",
     lead: "Pembaruan keamanan, backup, perbaikan bug, dan penambahan fitur kecil dengan waktu respons yang disepakati.",
-    updated: "2026-12-21",
+    updated: "2026-12-28",
     intro: [
       "Website dan aplikasi bukan barang sekali jadi. Plugin dan pustaka perlu diperbarui, sertifikat dan server perlu dipantau, dan selalu ada bug kecil atau penyesuaian yang muncul setelah sistem dipakai. Tanpa perawatan, celah keamanan menumpuk dan sistem pelan-pelan ditinggalkan penggunanya.",
       "Kontrak maintenance kami mencakup pemeriksaan rutin, backup yang diuji, perbaikan bug, dan pengembangan kecil sesuai kuota yang disepakati. Kami juga menerima perawatan sistem buatan vendor lain, setelah mempelajari kode dan dokumentasinya.",
@@ -865,9 +867,9 @@ export const SERVICE_PAGES = [
     metaTitle: "Jasa Desain UI/UX Aplikasi & Website",
     metaDescription:
       "Jasa desain UI/UX untuk aplikasi dan website: riset pengguna, alur, wireframe, prototipe yang bisa dicoba, dan desain siap dikembangkan.",
-    h1: "Desain UI/UX yang membuat aplikasi mudah dipakai",
+    h1: "Jasa desain UI/UX aplikasi dan website",
     lead: "Alur dan tampilan dirancang dan dicoba lebih dulu, sebelum satu baris kode pun ditulis.",
-    updated: "2026-12-21",
+    updated: "2026-12-28",
     intro: [
       "Banyak aplikasi gagal bukan karena fiturnya kurang, tapi karena penggunanya bingung. UI (user interface) adalah tampilannya, sedangkan UX (user experience) adalah pengalaman memakainya: berapa langkah yang dibutuhkan, apa yang membingungkan, dan di mana orang berhenti.",
       "Kami merancang alur dari tugas yang paling sering dilakukan pengguna, membuat prototipe yang bisa diklik, lalu mengujinya dengan calon pengguna sungguhan. Perbaikan di tahap ini jauh lebih murah daripada mengubah aplikasi yang sudah dibangun.",
@@ -899,12 +901,12 @@ export const SERVICE_PAGES = [
     parent: "keamanan-siber",
     icon: "search",
     name: "Jasa Penetration Testing",
-    metaTitle: "Jasa Pentest (Penetration Testing) Web, Mobile & API",
+    metaTitle: "Jasa Pentest Web, Mobile & API",
     metaDescription:
       "Jasa penetration testing untuk aplikasi web, mobile, API, dan jaringan dengan metode OWASP. Laporan temuan berurutan risiko, rekomendasi, dan uji ulang.",
-    h1: "Jasa penetration testing untuk aplikasi web, mobile, dan API",
+    h1: "Jasa pentest (penetration testing) web, mobile, dan API",
     lead: "Kami menguji sistem Anda seperti penyerang, secara legal dan terkontrol, lalu menjelaskan celahnya dan cara menutupnya.",
-    updated: "2026-12-21",
+    updated: "2026-12-28",
     intro: [
       "Penetration testing (pentest) adalah simulasi serangan yang dilakukan dengan izin tertulis untuk menemukan celah keamanan sebelum dimanfaatkan pihak lain. Hasilnya bukan sekadar daftar temuan, tapi bukti bahwa celah itu benar-benar bisa dieksploitasi dan seberapa besar dampaknya.",
       "Kami menguji aplikasi web, aplikasi mobile, API, dan jaringan dengan metode standar industri seperti OWASP. Ruang lingkup, jadwal, dan batasan pengujian disepakati tertulis lebih dulu. Untuk sistem yang sedang dipakai, pengujian bisa dilakukan di lingkungan staging agar layanan tidak terganggu.",
@@ -936,12 +938,12 @@ export const SERVICE_PAGES = [
     parent: "konsultan-ai",
     icon: "bot",
     name: "Jasa Pembuatan Chatbot WhatsApp AI",
-    metaTitle: "Jasa Pembuatan Chatbot WhatsApp AI untuk Bisnis & Instansi",
+    metaTitle: "Jasa Chatbot WhatsApp AI untuk Bisnis & Instansi",
     metaDescription:
       "Jasa pembuatan chatbot WhatsApp AI dengan WhatsApp Business API resmi: menjawab 24 jam dari data Anda sendiri (RAG) dan meneruskan ke petugas bila perlu.",
     h1: "Jasa pembuatan chatbot WhatsApp AI",
     lead: "Asisten di WhatsApp yang menjawab pelanggan atau warga 24 jam memakai data resmi Anda, dan menyerahkan ke petugas saat perlu.",
-    updated: "2026-12-21",
+    updated: "2026-12-28",
     highlight: "jare-ai",
     intro: [
       "Hampir semua pelanggan dan warga di Indonesia memakai WhatsApp, sehingga admin sering kewalahan menjawab pertanyaan yang sama berulang kali. Chatbot WhatsApp berbasis AI memahami pertanyaan yang ditulis bebas, mencari jawabannya di dokumen resmi Anda, lalu membalas dengan bahasa yang mudah dipahami.",
@@ -976,10 +978,10 @@ export const SERVICE_PAGES = [
     name: "AI Agent untuk Bisnis",
     metaTitle: "Jasa Pembuatan AI Agent untuk Bisnis & Instansi",
     metaDescription:
-      "Jasa pembuatan AI agent untuk bisnis dan instansi: AI yang menjalankan tugas berulang seperti merangkum dokumen, menyusun draf laporan, dan mengisi data ke sistem.",
-    h1: "AI agent yang mengerjakan tugas berulang di bisnis Anda",
+      "Jasa pembuatan AI agent yang merangkum dokumen, mengisi data, dan menyusun laporan secara otomatis, untuk bisnis dan instansi. Konsultasi gratis.",
+    h1: "Jasa pembuatan AI agent untuk bisnis dan instansi",
     lead: "Bukan sekadar menjawab pertanyaan: AI agent menjalankan langkah-langkah kerja, memakai sistem Anda, dan meminta persetujuan manusia di titik penting.",
-    updated: "2026-12-21",
+    updated: "2026-12-28",
     intro: [
       "Chatbot menjawab pertanyaan, sedangkan AI agent menjalankan tugas. Contohnya membaca email atau dokumen yang masuk, mengambil data yang dibutuhkan, mengisinya ke sistem, lalu menyusun draf laporan untuk diperiksa. Pekerjaan administratif yang berulang bisa jauh lebih cepat selesai.",
       "Kunci AI agent yang aman adalah batasan yang jelas: tugas apa yang boleh dikerjakan, sistem mana yang boleh diakses, dan langkah mana yang wajib disetujui manusia. Kami merancang batasan itu bersama Anda, memulai dari satu proses yang sempit, lalu memperluasnya setelah hasilnya terbukti.",

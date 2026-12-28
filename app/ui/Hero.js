@@ -42,7 +42,7 @@ export default function Hero() {
               <MessageCircle size={18} strokeWidth={2.5} /> Konsultasi gratis
             </a>
             <Link href="/portfolio" className="btn btn-light group">
-              Lihat hasil kerja <ArrowRight size={18} strokeWidth={2.5} className="transition-transform group-hover:translate-x-1" />
+              Lihat portofolio kami <ArrowRight size={18} strokeWidth={2.5} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
 

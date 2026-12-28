@@ -9,8 +9,9 @@ import { LAYANAN_SPESIFIK, getServicePage } from "@/lib/service-pages";
 import { SITE, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Layanan IT: Website, Aplikasi, AI, SPBE & Keamanan Siber",
-  description: `${SERVICES.length} layanan IT: pembuatan website & aplikasi, sistem informasi, chatbot AI, SPBE, jaringan, server, keamanan siber, dan pengadaan perangkat IT untuk seluruh Indonesia.`,
+  title: "Layanan IT: Website, Aplikasi, AI & Keamanan Siber",
+  description:
+    "Layanan IT lengkap: website, aplikasi, chatbot AI, Pemerintah Digital, jaringan, server, dan keamanan siber untuk bisnis dan instansi se-Indonesia.",
   path: "/services",
 });
 
@@ -38,7 +39,7 @@ export default function ServicesPage() {
       <JsonLd data={catalogLd} />
       <PageHero
         crumbs={[{ name: "Layanan", href: "/services" }]}
-        title="Layanan IT, dari website sampai server"
+        title="Layanan IT untuk bisnis dan instansi"
         lead="Satu tim untuk seluruh kebutuhan teknologi: bikin website dan aplikasi, menerapkan AI, memasang jaringan, sampai pengadaan perangkat lewat E-Katalog."
       >
         <CtaButtons />

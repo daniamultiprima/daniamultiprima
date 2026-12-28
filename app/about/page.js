@@ -7,7 +7,7 @@ import { LEGAL, TEAM, WHY } from "@/lib/content";
 import { SITE, fullAddress, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Tentang Kami: Software House & Konsultan IT Sejak 2017",
+  title: "Tentang PT Dania Multi Prima (DMP)",
   description: "Profil PT Dania Multi Prima, software house dan konsultan IT sejak 2017 untuk pemerintah, rumah sakit, kampus, dan bisnis di seluruh Indonesia.",
   path: "/about",
 });
@@ -54,7 +54,7 @@ export default function AboutPage() {
       <JsonLd data={ld} />
       <PageHero
         crumbs={[{ name: "Tentang", href: "/about" }]}
-        title="Tim teknologi yang bekerja untuk seluruh Indonesia"
+        title="Tentang PT Dania Multi Prima"
         lead="PT Dania Multi Prima berdiri sejak 2017. Kami membantu instansi dan bisnis memakai teknologi dengan cara yang sederhana, aman, dan benar-benar berguna."
       />
       <Section dots>

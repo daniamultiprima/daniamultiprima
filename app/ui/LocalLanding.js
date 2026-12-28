@@ -7,10 +7,10 @@ import { POSTS } from "@/artikel/posts";
 import { PROJECTS } from "@/lib/content";
 import { MEDAN_KECAMATAN, MEDAN_PAGES, MEDAN_SEKITAR } from "@/lib/medan-pages";
 import { KABS } from "@/lib/regions";
-import { SITE, TITLE_SUFFIX, faqLd, fullAddress, pageMeta, waLink } from "@/lib/site";
+import { SITE, faqLd, fullAddress, pageMeta, waLink } from "@/lib/site";
 
 export function localMeta(page) {
-  return pageMeta({ title: { absolute: `${page.metaTitle}${TITLE_SUFFIX}` }, ogTitle: page.metaTitle, description: page.metaDescription, path: `/${page.slug}` });
+  return pageMeta({ title: page.metaTitle, description: page.metaDescription, path: `/${page.slug}` });
 }
 
 export default function LocalLanding({ page }) {

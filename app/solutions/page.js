@@ -31,7 +31,7 @@ export default function SolutionsPage() {
       <JsonLd data={ld} />
       <PageHero
         crumbs={[{ name: "Solusi", href: "/solutions" }]}
-        title="Solusi yang paham cara kerja sektor Anda"
+        title="Solusi IT untuk pemerintah, rumah sakit, kampus, dan bisnis"
         lead="Pemerintah, rumah sakit, kampus, dan bisnis punya aturan dan kebiasaan kerja yang berbeda. Sistem yang kami bangun menyesuaikan itu."
       >
         <div className="mt-8 max-w-2xl space-y-4 text-[16px] leading-relaxed text-ink-600">

@@ -5,7 +5,7 @@ import { PROJECTS } from "@/lib/content";
 import { SITE, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Portofolio Proyek Website, Aplikasi, SIMRS & AI",
+  title: "Portofolio Website, Aplikasi, SIMRS & AI",
   description:
     "Hasil kerja PT Dania Multi Prima: chatbot AI Kementerian Komdigi, SIMRS RSUD, dashboard keuangan daerah, aplikasi smart city, sistem kampus, dan toko online.",
   path: "/portfolio",
@@ -32,7 +32,7 @@ export default function PortfolioPage() {
       <JsonLd data={ld} />
       <PageHero
         crumbs={[{ name: "Portofolio", href: "/portfolio" }]}
-        title="Hasil kerja kami"
+        title="Portofolio proyek website, aplikasi, dan AI"
         lead="Sistem untuk kementerian, pemerintah daerah, rumah sakit, kampus, dan perusahaan. Saring berdasarkan sektor untuk melihat contoh yang paling dekat dengan kebutuhan Anda."
       >
         <div className="mt-12">

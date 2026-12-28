@@ -24,8 +24,8 @@ export async function generateMetadata({ params }) {
   const p = c && projectOf(id);
   if (!p) return {};
   return pageMeta({
-    title: `Studi Kasus ${p.title} – ${p.client}`,
-    description: `${p.desc} Studi kasus proyek PT Dania Multi Prima untuk ${p.client}: kebutuhan, solusi, dan teknologi yang dipakai.`,
+    title: c.metaTitle || `Studi Kasus ${p.title} – ${p.client}`,
+    description: c.metaDescription || `${p.desc} Studi kasus proyek PT Dania Multi Prima untuk ${p.client}: kebutuhan, solusi, dan teknologi yang dipakai.`,
     path: `/portfolio/${id}`,
   });
 }
@@ -76,7 +76,7 @@ export default async function CaseStudyPage({ params }) {
           { name: p.title, href: `/portfolio/${id}` },
         ]}
         kicker={`Studi kasus · ${p.cat}`}
-        title={p.title}
+        title={c.h1 || p.title}
         lead={p.desc}
       >
         <dl className="mt-8 grid gap-4 text-[15px] sm:grid-cols-3">

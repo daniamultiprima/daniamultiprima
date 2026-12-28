@@ -33,7 +33,7 @@ export const CERTIFICATIONS = [
     icon: "hospital",
     title: "SATUSEHAT Kemenkes",
     org: "Penyedia Rekam Medis Elektronik",
-    desc: "Terverifikasi di platform SATUSEHAT sebagai penyedia sistem RME, jadi data pasien rumah sakit dan klinik bisa tersambung ke Kemenkes.",
+    desc: "Terdaftar di platform SATUSEHAT sebagai penyedia sistem RME. Sistem kami disiapkan agar data pasien rumah sakit dan klinik bisa tersambung ke Kemenkes.",
     ref: "Terdaftar di daftar sistem RME",
     href: "https://satusehat.kemkes.go.id/platform/system-rme-list/1224",
   },

@@ -98,7 +98,7 @@ export function PageHero({ crumbs, title, lead, children, visual, kicker }) {
   );
 }
 
-export function CtaButtons({ message, secondary = { href: "/portfolio", label: "Lihat hasil kerja" } }) {
+export function CtaButtons({ message, secondary = { href: "/portfolio", label: "Lihat portofolio kami" } }) {
   return (
     <div className="mt-9 flex flex-col gap-4 sm:flex-row">
       <a href={waLink(message)} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
@@ -181,7 +181,7 @@ export function Credentials() {
             <span className="grid h-14 w-14 place-items-center bg-brand-100 text-brand-700">
               <PixelIcon name={c.icon} size={48} />
             </span>
-            <span className="rotate-[-4deg] border-[3px] border-brand-600 px-2 py-1 font-pixel text-[11px] uppercase text-brand-700">Terverifikasi</span>
+            <span className="rotate-[-4deg] border-[3px] border-brand-600 px-2 py-1 font-pixel text-[11px] uppercase text-brand-700">Terdaftar</span>
           </div>
           <h3 className="t-h3 mt-6">{c.title}</h3>
           <p className="mt-1 text-[14px] font-semibold text-ink-500">{c.org}</p>

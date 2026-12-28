@@ -42,7 +42,7 @@ export const HARGA_MULAI_LABEL = `Rp${(HARGA_MULAI / 1000000).toLocaleString("id
 // Akhiran judul halaman: nama lengkap merek, bukan singkatan "DMP" yang juga dipakai perusahaan lain
 export const TITLE_SUFFIX = " | Dania Multi Prima";
 // Judul beranda: nama lengkap + keyword utama (software house & konsultan IT Medan)
-export const HOME_TITLE = "PT Dania Multi Prima (DMP) – Software House & Konsultan IT Medan untuk Seluruh Indonesia";
+export const HOME_TITLE = "Software House & Konsultan IT Medan – PT Dania Multi Prima";
 
 const SOCIAL_LABEL = { instagram: "Instagram", linkedin: "LinkedIn", facebook: "Facebook", youtube: "YouTube" };
 export const socialLinks = () =>
@@ -98,7 +98,7 @@ export const organizationLd = {
   foundingDate: String(SITE.foundingYear),
   telephone: SITE.phoneE164,
   email: SITE.email,
-  priceRange: "Rp",
+  priceRange: `Mulai ${HARGA_MULAI_LABEL}`,
   address: {
     "@type": "PostalAddress",
     streetAddress: SITE.address.street,
@@ -194,7 +194,8 @@ export function faqLd(faqs) {
 export function pageMeta({ title, description, path = "/", ogTitle, noindex = false }) {
   const url = `${SITE.url}${path === "/" ? "" : path}`;
   return {
-    title,
+    // Akhiran merek dibuang bila judul jadi lebih dari 65 karakter (supaya tidak terpotong di Google) atau sudah memuat nama merek
+    title: title.length + TITLE_SUFFIX.length > 65 || title.includes(SITE.shortName) ? { absolute: title } : title,
     description,
     alternates: { canonical: url },
     ...(noindex ? { robots: { index: false, follow: true, googleBot: { index: false, follow: true } } } : {}),

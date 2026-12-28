@@ -10,7 +10,7 @@ const DOMAIN = SITE.url.replace("https://", "");
 
 export const metadata = pageMeta({
   title: "Syarat & Ketentuan",
-  description: "Syarat dan ketentuan PT Dania Multi Prima: penggunaan situs, penawaran dan harga, pembayaran, hak kekayaan intelektual, garansi, kerahasiaan, dan penyelesaian sengketa.",
+  description: "Syarat dan ketentuan penggunaan situs serta layanan PT Dania Multi Prima: ruang lingkup, pembayaran, hak cipta, dan penyelesaian sengketa.",
   path: "/syarat-ketentuan",
 });
 

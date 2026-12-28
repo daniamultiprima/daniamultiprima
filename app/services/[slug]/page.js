@@ -111,7 +111,7 @@ export default async function ServiceDetail({ params }) {
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <h2 className="t-h2">Gambaran singkat</h2>
+            <h2 className="t-h2">Tentang {page.name}</h2>
             <div className="mt-6 space-y-5 text-[17px] leading-relaxed text-ink-600">
               {page.intro.map((p) => (
                 <p key={p.slice(0, 30)}>{p}</p>
@@ -165,7 +165,7 @@ export default async function ServiceDetail({ params }) {
       )}
 
       <Section tone="white">
-        <SectionHead kicker="Cakupan" title={`Yang Anda dapatkan`} />
+        <SectionHead kicker="Cakupan" title={`Yang termasuk dalam ${page.name}`} />
         <RevealGroup className="mt-10 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
           {page.features.map((f) => (
             <RevealItem key={f.t} className="px-box flex h-full gap-4 p-5 md:block md:p-6">
@@ -182,7 +182,7 @@ export default async function ServiceDetail({ params }) {
       </Section>
 
       <Section tone="blue">
-        <SectionHead kicker="Prosesnya" title="Sederhana dan terbuka" />
+        <SectionHead kicker="Prosesnya" title={`Tahapan ${page.name}`} />
         <div className="mt-12">
           <Journey steps={page.process || STEPS} />
         </div>
