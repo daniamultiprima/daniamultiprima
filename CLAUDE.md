@@ -47,6 +47,11 @@ Situs PT Dania Multi Prima (Next.js App Router, paket `dmp-website`). Domain uta
 - Jangan memasang schema rating, bintang, atau jumlah ulasan.
 - Jangan menghapus `public/847ff53c1bc6c9a6c36070048d80a1ff.txt` (kunci IndexNow).
 
+## Build statis (Cloudflare)
+
+- Setiap `opengraph-image.js` baru wajib punya `export const dynamic = "force-static";`, agar gambarnya ikut dibuat sebagai berkas statis oleh `npm run build:statis`.
+- Setiap perubahan `headers()` atau `redirects()` di `next.config.mjs` harus disalin ke `cloudflare/_headers` atau `cloudflare/_redirects`. Build statis tidak memakai keduanya dari `next.config.mjs`.
+
 ## Git
 
 - Repo ini terbuka untuk umum di GitHub. Jangan commit folder `panduan-seo/`, kunci rahasia, harga internal, atau data klien yang belum diizinkan tayang.
