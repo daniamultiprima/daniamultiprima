@@ -9,7 +9,8 @@
 //   year        tahun pengerjaan, mis. "2025"
 //   updated     tanggal isi terakhir diubah (YYYY-MM-DD) untuk sitemap
 //   published   tanggal halaman studi kasus pertama kali tayang (YYYY-MM-DD), untuk datePublished di schema.
-//               Isi hanya dengan tanggal asli dari pemilik; jangan tanggal perkiraan. Kosong = datePublished tidak ditulis.
+//               Isi hanya dengan tanggal asli; jangan tanggal perkiraan. Kosong = datePublished tidak ditulis.
+//               10 halaman pertama tayang 2026-12-21 (commit 6eaf238, di-push 21 Des 2026 22.53 WIB).
 //
 // metaTitle, h1, metaDescription = judul, H1, dan deskripsi khusus halaman studi kasus (bila kosong, dibuat dari data proyek)
 // need     = kebutuhan klien (diturunkan dari deskripsi proyek)
@@ -36,6 +37,7 @@ export const CASE_STUDIES = [
       "Pertanyaan yang tidak bisa dijawab diteruskan ke petugas",
       "Melayani masyarakat 24 jam, termasuk di luar jam kerja",
     ],
+    published: "2026-12-21",
     updated: "2026-12-28",
   },
   {
@@ -55,6 +57,7 @@ export const CASE_STUDIES = [
       "Kasir dan klaim BPJS",
       "Bridging BPJS V-Claim untuk klaim dan cek rujukan otomatis",
     ],
+    published: "2026-12-21",
     updated: "2026-12-28",
   },
   {
@@ -72,6 +75,7 @@ export const CASE_STUDIES = [
       "Perubahan data langsung tampil di layar (Socket.io)",
       "Ringkasan dalam satu layar yang mudah dibaca bupati",
     ],
+    published: "2026-12-21",
     updated: "2026-12-28",
   },
   {
@@ -88,6 +92,7 @@ export const CASE_STUDIES = [
       "Progres proyek infrastruktur telekomunikasi terpantau secara real-time",
       "Ringkasan analitik untuk pengambilan keputusan",
     ],
+    published: "2026-12-21",
     updated: "2026-12-28",
   },
   {
@@ -104,6 +109,7 @@ export const CASE_STUDIES = [
       "Angka kredit dihitung otomatis",
       "Hasilnya dipakai untuk kenaikan pangkat dan remunerasi dosen",
     ],
+    published: "2026-12-21",
     updated: "2026-12-28",
   },
   {
@@ -116,6 +122,7 @@ export const CASE_STUDIES = [
     service: "pembuatan-lms",
     need: "Lembaga kursus bahasa Inggris membutuhkan platform kelas online milik sendiri, termasuk pembayaran kursus secara online.",
     solution: ["Platform kursus online (LMS)", "Dashboard terpisah untuk guru, murid, dan admin", "Pembayaran kursus dengan Stripe"],
+    published: "2026-12-21",
     updated: "2026-12-28",
   },
   {
@@ -128,6 +135,7 @@ export const CASE_STUDIES = [
     service: "aplikasi-ppdb-spmb",
     need: "Penerimaan murid baru SD dan SMP se-kota membutuhkan pendaftaran online dan perhitungan jarak zonasi yang konsisten untuk semua pendaftar.",
     solution: ["Pendaftaran murid baru online untuk SD dan SMP se-kota", "Jarak zonasi dihitung otomatis lewat Google Maps", "Pemetaan berbasis GIS"],
+    published: "2026-12-21",
     updated: "2026-12-28",
   },
   {
@@ -140,6 +148,7 @@ export const CASE_STUDIES = [
     service: "spbe-smart-city",
     need: "Pemerintah kota ingin warga bisa menyampaikan keluhan langsung ke dinas yang menanganinya, tanpa harus datang ke kantor.",
     solution: ["Aplikasi warga (super-app) di Android dan web", "Laporan keluhan diteruskan langsung ke dinas terkait", "Dilengkapi peta (GIS)"],
+    published: "2026-12-21",
     updated: "2026-12-28",
   },
   {
@@ -152,6 +161,7 @@ export const CASE_STUDIES = [
     service: "aplikasi-absensi-asn",
     need: "Pemerintah kota membutuhkan absensi pegawai yang memastikan pegawai benar-benar berada di lokasi kerja saat absen.",
     solution: ["Aplikasi absensi pegawai di Android", "Pemeriksaan lokasi berbasis GPS", "Pengenalan wajah (biometrik)"],
+    published: "2026-12-21",
     updated: "2026-12-28",
   },
   {
@@ -164,6 +174,7 @@ export const CASE_STUDIES = [
     service: "aplikasi-e-office",
     need: "DPRD Deli Serdang membutuhkan alur surat masuk, surat keluar, dan disposisi yang tidak lagi bergantung pada kertas.",
     solution: ["Tata naskah dinas elektronik (Si-Kakakade)", "Disposisi surat masuk dan keluar secara digital", "Dokumen surat dalam format PDF"],
+    published: "2026-12-21",
     updated: "2026-12-28",
   },
 ];
