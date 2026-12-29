@@ -84,4 +84,19 @@ const nextConfig = {
   },
 };
 
+// STATIS=1 (npm run build:statis) menghasilkan situs statis penuh di out/ untuk Cloudflare.
+// Di mode itu headers() dan redirects() tidak didukung; gantinya cloudflare/_headers dan cloudflare/_redirects.
+// Tanpa STATIS, build tetap sama seperti sebelumnya, jadi project Vercel tidak terpengaruh.
+if (process.env.STATIS === "1") {
+  delete nextConfig.headers;
+  delete nextConfig.redirects;
+  nextConfig.output = "export";
+  nextConfig.images = {
+    loader: "custom",
+    loaderFile: "./app/lib/gambar-loader.js",
+    imageSizes: [96, 192, 384],
+    deviceSizes: [640, 828, 1200, 1920],
+  };
+}
+
 export default nextConfig;

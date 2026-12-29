@@ -1,6 +1,8 @@
 import { OG_SIZE, OG_TYPE, ogImage } from "@/lib/og";
 import { getPost } from "../posts";
 import { POSTS } from "../posts";
+
+export const dynamic = "force-static";
 export const generateStaticParams = () => POSTS.map((p) => ({ slug: p.slug }));
 
 export const size = OG_SIZE;

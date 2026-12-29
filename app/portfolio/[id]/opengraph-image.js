@@ -2,6 +2,8 @@ import { OG_SIZE, OG_TYPE, ogImage } from "@/lib/og";
 import { PROJECTS } from "@/lib/content";
 import { CASE_STUDIES } from "@/lib/case-studies";
 
+export const dynamic = "force-static";
+
 export const generateStaticParams = () => CASE_STUDIES.map((c) => ({ id: c.id }));
 
 export const size = OG_SIZE;

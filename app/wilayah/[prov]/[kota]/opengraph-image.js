@@ -1,6 +1,8 @@
 import { OG_SIZE, OG_TYPE, ogImage } from "@/lib/og";
 import { getKab } from "@/lib/regions";
 import { KABS } from "@/lib/regions";
+
+export const dynamic = "force-static";
 export const generateStaticParams = () => KABS.map((k) => ({ prov: k.province.slug, kota: k.slug }));
 
 export const size = OG_SIZE;

@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:statis": "node scripts/build-statis.mjs",
     "start": "next start -p 4444",
     "lint": "eslint .",
     "indexnow": "node scripts/indexnow.mjs",

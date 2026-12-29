@@ -1,0 +1,6 @@
+# Pengalihan untuk Cloudflare. Harus sama dengan daftar MOVED di next.config.mjs.
+/contact /contacts 301
+/software-house-medan / 301
+/services/simrs https://simrs.dania.id/ 301
+/artikel/rekam-medis-elektronik-satusehat https://simrs.dania.id/artikel/rekam-medis-elektronik-permenkes-24-2022 301
+/search / 301

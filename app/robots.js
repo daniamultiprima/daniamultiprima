@@ -1,5 +1,7 @@
 import { SITE } from "./lib/site";
 
+export const dynamic = "force-static";
+
 // Mesin pencari & asisten AI disebut eksplisit agar jelas boleh merayapi (Google, Bing, ChatGPT, Claude, Gemini, Perplexity)
 const BOT = [
   "Googlebot",

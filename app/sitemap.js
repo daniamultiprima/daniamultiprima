@@ -7,6 +7,8 @@ import { KOTA_KHUSUS } from "./lib/kota-khusus";
 import { CASE_STUDIES } from "./lib/case-studies";
 import { POSTS } from "./artikel/posts";
 
+export const dynamic = "force-static";
+
 // lastmod = tanggal isi halaman itu benar-benar berubah (audit SEO 21 Des 2026: jangan satu tanggal untuk semua URL).
 // Saat mengubah isi sebuah halaman, perbarui tanggalnya di sini, atau field `updated` di data
 // (layanan: service-pages.js · halaman Medan: medan-pages.js · artikel: posts.js · studi kasus: case-studies.js).
