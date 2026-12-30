@@ -33,8 +33,8 @@ export const KOTA_KHUSUS = {
   "35.78": {
     metaTitle: "Jasa Pembuatan Website Surabaya: Harga & Proses",
     h1: "Jasa pembuatan website di Surabaya",
-    metaDescription: `Jasa pembuatan website di Surabaya untuk toko, pabrik, hotel, dan restoran, mulai ${HARGA_MULAI_LABEL}. Dikerjakan jarak jauh, konsultasi gratis.`,
-    lead: `Company profile, toko online, dan sistem web untuk usaha di Surabaya, mulai dari ${HARGA_MULAI_LABEL}. Kami bekerja jarak jauh dari kantor pusat di Deli Serdang, Sumatera Utara.`,
+    metaDescription: `Jasa pembuatan website di Surabaya untuk toko, pabrik, hotel, dan restoran, mulai ${HARGA_MULAI_LABEL}. Konsultasi gratis, harga pasti tertulis di proposal.`,
+    lead: `Company profile, toko online, dan sistem web untuk usaha di Surabaya, mulai dari ${HARGA_MULAI_LABEL}. Konsultasi gratis, progres bisa dipantau lewat demo online, dan harga pasti tertulis di proposal sebelum pekerjaan dimulai.`,
     isi: [
       {
         judul: "Siapa yang kami layani dan bagaimana kerjanya",
@@ -74,7 +74,7 @@ export const KOTA_KHUSUS = {
             atau menu, harga, lokasi di peta, jam buka, dan tombol pesan lewat WhatsApp. Bila usaha Anda punya beberapa cabang di Surabaya, satu
             halaman per cabang memudahkan pengunjung menemukan lokasi terdekat.
           </>,
-          "Di luar tiga sektor itu, kami juga melayani sekolah dan layanan kesehatan. Website klinik, misalnya klinik gigi, biasanya berisi profil dokter, jadwal praktik, dan pendaftaran online. Untuk bidang kesehatan gigi, kami pernah membangun sistem informasi rumah sakit untuk RSGM USU di Medan.",
+          "Di luar tiga sektor itu, kami juga melayani sekolah dan layanan kesehatan. Website klinik, misalnya klinik gigi, biasanya berisi profil dokter, jadwal praktik, dan pendaftaran online.",
         ],
       },
       {
