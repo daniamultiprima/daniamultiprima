@@ -2,8 +2,6 @@ import dns from "dns";
 dns.setDefaultResultOrder("ipv4first");
 
 const isDev = process.env.NODE_ENV !== "production";
-// Domain utama situs (sama dengan SITE.url di app/lib/site.js)
-const SITE_URL = "https://dania.id";
 // ID Google Analytics 4 (properti situs DMP). Hanya aktif di build produksi agar kunjungan saat pengembangan tidak tercatat.
 // Bisa ditimpa lewat environment variable NEXT_PUBLIC_GA_ID di Vercel.
 const gaId = process.env.NEXT_PUBLIC_GA_ID || (isDev ? "" : "G-W4Y1Z30VYB");
@@ -70,17 +68,7 @@ const nextConfig = {
       // URL target SearchAction lama di schema (halaman pencarian tidak pernah ada)
       ["/search", "/"],
     ];
-    // Pindah domain dmp.bio → dania.id (23 Des 2026). dmp.bio tetap terpasang di project Vercel ini agar tautan lama
-    // (backlink, bookmark, hasil Google) tidak putus; 301 per-path memindahkan sinyal SEO ke halaman yang sama di dania.id.
-    const OLD_HOSTS = ["dmp.bio", "www.dmp.bio"];
-    const abs = (to) => (to.startsWith("http") ? to : `${SITE_URL}${to}`);
-    return [
-      // URL lama di domain lama langsung ke tujuan akhirnya (satu kali pengalihan, bukan dua)
-      ...OLD_HOSTS.flatMap((host) => MOVED.map(([source, to]) => ({ source, has: [{ type: "host", value: host }], destination: abs(to), statusCode: 301 }))),
-      // Semua URL lain di domain lama → path yang sama di domain baru
-      ...OLD_HOSTS.map((host) => ({ source: "/:path*", has: [{ type: "host", value: host }], destination: `${SITE_URL}/:path*`, statusCode: 301 })),
-      ...MOVED.map(([source, destination]) => ({ source, destination, statusCode: 301 })),
-    ];
+    return MOVED.map(([source, destination]) => ({ source, destination, statusCode: 301 }));
   },
 };
 

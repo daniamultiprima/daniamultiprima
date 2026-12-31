@@ -43,7 +43,6 @@ Situs PT Dania Multi Prima (Next.js App Router, paket `dmp-website`). Domain uta
 - Halaman baru: minimal 2 tautan masuk dari isi halaman lain dan 3 tautan keluar.
 - Setiap perubahan isi yang nyata disertai perubahan `updated`. Perubahan kecil atau tampilan tidak.
 - Alamat tidak pernah diubah. Kalau terpaksa, tanya pemilik dan siapkan pengalihan 301.
-- Jangan menghapus aturan pengalihan dmp.bio di `next.config.mjs`.
 - Jangan memasang schema rating, bintang, atau jumlah ulasan.
 - Jangan menghapus `public/847ff53c1bc6c9a6c36070048d80a1ff.txt` (kunci IndexNow).
 
