@@ -1,4 +1,5 @@
-import { HARGA_MULAI_LABEL } from "./site";
+import Link from "next/link";
+import { HARGA_MULAI_LABEL, SITE } from "./site";
 
 // Halaman lokal Medan. Masing-masing menargetkan satu kelompok kata kunci
 // dan punya isi sendiri (jenis pekerjaan, contoh proyek, FAQ lokal).
@@ -11,6 +12,11 @@ import { HARGA_MULAI_LABEL } from "./site";
 //   paket     opsional, paket harga: [{ nama, harga, lama, isi: [] }]. harga = angka rupiah (mis. 2000000).
 //             Paket terkecil harus cocok dengan HARGA_MULAI di site.js. Kosong = tabel paket tidak tampil.
 //   hargaEkatalog  opsional, { harga, url }: baris "Harga E-Katalog" untuk instansi (harus sama dengan INAPROC hari itu).
+//   updated   opsional, tanggal isi terakhir diubah (YYYY-MM-DD), dipakai sebagai lastmod di sitemap.
+//   introJudul  opsional, judul bagian pembuka (bawaan: "Kenapa … perlu digarap serius").
+//   isi       opsional, bagian berjudul: [{ judul, paragraf: [teks atau JSX] }], tampil sesudah bagian pembuka.
+//   contohSitus  opsional, [{ id, kota, kebutuhan, dibangun, href? }]: kartu contoh proyek pengganti grid proyek.
+//             kota null = kota klien tidak tercatat di repo, ditulis apa adanya.
 
 export const MEDAN_KECAMATAN = [
   "Medan Amplas", "Medan Area", "Medan Barat", "Medan Baru", "Medan Belawan", "Medan Deli", "Medan Denai",
@@ -25,16 +31,71 @@ export const MEDAN_PAGES = [
   {
     slug: "jasa-pembuatan-website-medan",
     hargaMulai: true,
+    updated: "2026-12-31",
     short: "Pembuatan Website",
     visual: "browser",
     metaTitle: "Jasa Pembuatan Website Medan: Harga & Contoh",
     metaDescription:
-      "Jasa pembuatan website di Medan: company profile, toko online, sekolah, dan instansi yang cepat dan siap SEO. Bisa bertemu langsung, konsultasi gratis.",
+      "Jasa pembuatan website di Medan: company profile, toko online, sekolah, dan instansi, mulai Rp2 juta. Tim datang ke lokasi Anda, konsultasi gratis.",
     h1: "Jasa Pembuatan Website di Medan",
-    lead: "Website yang cepat dibuka di HP, rapi, dan mudah ditemukan di Google. Dikerjakan tim yang berkantor di Jalan Medan–Binjai, jadi rapat tatap muka di Medan dan sekitarnya mudah diatur.",
+    lead: `Website company profile, toko online, dan portal instansi untuk usaha di Medan dan sekitarnya, mulai dari ${HARGA_MULAI_LABEL}. Tim kami berkantor di Jalan Medan–Binjai dan bisa datang ke kantor Anda untuk rapat.`,
+    introJudul: "Jasa website di Medan: apa yang Anda dapat",
     intro: [
-      "Bagi banyak orang, website adalah tempat pertama mereka menilai sebuah usaha atau instansi. Website yang lambat, berantakan di HP, atau tidak muncul di Google membuat calon pelanggan pindah ke tempat lain.",
-      "PT Dania Multi Prima membuat website untuk perusahaan, sekolah, DPRD, toko online, sampai brand yang menjual ke luar negeri. Kantor pusat kami di Jalan Medan–Binjai Km 14,5 (Diski, Sunggal, Deli Serdang), jadi klien di Medan dan sekitarnya bisa rapat tatap muka, sementara klien di kota lain kami layani secara online.",
+      `PT Dania Multi Prima (DMP) membuat website untuk perusahaan, sekolah, instansi, dan toko di Medan dan sekitarnya. Harga website company profile sederhana mulai dari ${HARGA_MULAI_LABEL}. Biaya akhirnya tertulis di proposal setelah konsultasi gratis, sebelum pekerjaan dimulai.`,
+      "Kantor pusat kami ada di Jalan Medan–Binjai Km 14,5, Diski, Sunggal, Deli Serdang. Karena dekat, rapat tatap muka dengan klien di Medan, Deli Serdang, Binjai, dan sekitarnya mudah diatur. Tim kami yang datang ke kantor Anda, bukan sebaliknya.",
+      "Setiap website kami bangun supaya cepat dibuka di HP, rapi di semua layar, dan punya dasar SEO yang benar. SEO (search engine optimization) adalah cara menyusun website agar mudah dipahami dan ditampilkan Google.",
+    ],
+    isi: [
+      {
+        judul: "Website company profile Medan: isi yang biasanya dibutuhkan",
+        paragraf: [
+          "Website company profile adalah website yang memperkenalkan perusahaan Anda: siapa Anda, apa yang Anda kerjakan, dan cara menghubungi Anda. Jenis ini cocok untuk kontraktor, distributor, klinik, kantor jasa, dan perusahaan perkebunan di Medan dan sekitarnya.",
+          "Isinya biasanya halaman beranda, tentang perusahaan, layanan atau produk, portofolio, dan kontak. Tombol WhatsApp dan peta Google Maps membuat calon klien bisa langsung menghubungi atau menemukan lokasi Anda. Bila perusahaan Anda punya sertifikat, izin usaha, atau daftar klien yang boleh ditampilkan, bagian itu menambah kepercayaan calon klien.",
+          "Satu halaman untuk satu layanan lebih baik daripada semua layanan dijejalkan di satu halaman. Dengan begitu, orang yang mencari satu layanan tertentu di Google langsung masuk ke halaman yang tepat.",
+        ],
+      },
+      {
+        judul: "Buat website di Medan: yang perlu Anda siapkan",
+        paragraf: [
+          "Anda tidak perlu paham teknis untuk memulai. Yang paling membantu adalah logo, foto usaha atau produk, dan teks singkat tentang layanan Anda. Kalau teksnya belum ada, kita susun bersama saat konsultasi.",
+          "Anda juga perlu memutuskan nama domain, misalnya namausaha.com atau namausaha.co.id. Domain dan hosting bisa kami siapkan, atau website dipasang di domain dan hosting yang sudah Anda miliki.",
+          "Siapkan juga dua atau tiga contoh website yang Anda suka. Contoh itu mempercepat diskusi desain, karena kita bisa membahas bagian mana yang cocok untuk usaha Anda dan mana yang tidak.",
+        ],
+      },
+      {
+        judul: "Keuntungan bekerja dengan tim di Medan dan sekitarnya",
+        paragraf: [
+          `Kantor kami di Diski berada di Jalan Medan–Binjai, dengan patokan ${SITE.address.landmark}. Klien di 21 kecamatan Kota Medan, serta di Binjai, Deli Serdang, Langkat, Serdang Bedagai, Karo, Tebing Tinggi, Pematangsiantar, Asahan, dan Tanjungbalai bisa bertemu langsung dengan tim kami.`,
+          "Rapat tatap muka biasanya dipakai untuk tiga hal: rapat awal untuk memahami kebutuhan, presentasi desain, dan pelatihan cara mengelola website setelah selesai. Di luar itu, pekerjaan berjalan lewat WhatsApp dan rapat online supaya Anda tidak perlu sering meluangkan waktu.",
+          `Untuk membuat janji, kirim pesan WhatsApp berisi nama usaha, lokasi, dan waktu yang Anda inginkan. Pada jam kerja (${SITE.hours}), pesan kami balas ${SITE.replyTime}. Klien di kota lain di Indonesia kami layani secara online.`,
+        ],
+      },
+      {
+        judul: "Harga jasa website di Medan",
+        paragraf: [
+          <>
+            Kami tidak memakai paket harga tetap. Harga dihitung dari fitur, jumlah menu dan halaman, alur kerja yang perlu dibuat, dan teknologi yang
+            dipakai. Website company profile sederhana mulai dari {HARGA_MULAI_LABEL}. Toko online dan portal instansi lebih tinggi karena fiturnya
+            lebih banyak. Gambaran kisaran harga di pasar ada di artikel{" "}
+            <Link href="/artikel/biaya-pembuatan-website-medan">biaya pembuatan website di Medan</Link>.
+          </>,
+          <>
+            Pembayaran mengikuti termin di perjanjian, misalnya uang muka, pembayaran per tahap, dan pelunasan saat serah terima. Pembayaran yang sah
+            hanya ke rekening di invoice resmi PT Dania Multi Prima. Rinciannya ada di <Link href="/syarat-ketentuan">syarat dan ketentuan</Link>.
+          </>,
+        ],
+      },
+      {
+        judul: "Setelah website online",
+        paragraf: [
+          "Website didaftarkan ke Google Search Console, layanan gratis dari Google untuk memantau apakah halaman Anda sudah terbaca dan muncul di pencarian. Anda juga mendapat panel admin dan pelatihan singkat untuk mengubah berita, produk, atau foto sendiri.",
+          <>
+            Setelah serah terima, ada garansi perbaikan bug pada pekerjaan kami, dengan lama dan cakupan yang tertulis di proposal. Untuk perawatan rutin
+            sesudahnya, tersedia layanan <Link href="/services/maintenance-website-aplikasi">maintenance website dan aplikasi</Link>. Bila Anda ingin
+            website lebih mudah ditemukan untuk kata kunci yang persaingannya ketat, lihat <Link href="/jasa-seo-medan">jasa SEO di Medan</Link>.
+          </>,
+        ],
+      },
     ],
     types: [
       { t: "Website company profile", d: "Profil perusahaan, layanan, portofolio, dan kontak. Cocok untuk perusahaan, kontraktor, klinik, dan kantor jasa." },
@@ -67,13 +128,24 @@ export const MEDAN_PAGES = [
       "Integrasi tambahan seperti payment gateway, ongkir, atau sistem internal",
       "Domain, hosting, dan kontrak perawatan bulanan",
     ],
+    // Contoh situs klien: kebutuhan dan yang dibangun diambil dari PROJECTS dan case-studies.js.
+    // kota hanya diisi bila tercatat di repo (PROJECT_AT di regions.js); selain itu null.
+    contohSitus: [
+      { id: "smp-web", kota: "Kota Medan", kebutuhan: "Sekolah butuh tempat resmi untuk profil sekolah, informasi guru, dan pendaftaran murid baru.", dibangun: "Website sekolah dengan panel admin (CMS) berisi profil sekolah, info guru, dan pendaftaran murid baru." },
+      { id: "dprd-portal", kota: "Kabupaten Deli Serdang", kebutuhan: "Dewan butuh website resmi untuk menyampaikan profil, jadwal rapat, risalah, dan berita kegiatan.", dibangun: "Portal informasi dengan CMS dan dasar SEO, berisi profil, jadwal rapat, risalah, dan berita kegiatan dewan." },
+      { id: "spmb-tjb", kota: "Kota Tanjungbalai", kebutuhan: "Penerimaan murid baru SD dan SMP se-kota membutuhkan pendaftaran online dan perhitungan jarak zonasi yang konsisten untuk semua pendaftar.", dibangun: "Situs pendaftaran murid baru dengan Next.js. Jarak zonasi dihitung otomatis lewat Google Maps.", href: "/portfolio/spmb-tjb" },
+      { id: "dds-web", kota: null, kebutuhan: "Perusahaan kelapa sawit butuh company profile yang modern dan ramah SEO.", dibangun: "Website korporat dengan Next.js dan dasar SEO." },
+      { id: "amber-ecom", kota: null, kebutuhan: "Brand fashion anak ingin menjual ke pasar luar negeri dengan pembayaran internasional.", dibangun: "Toko online dengan pembayaran PayPal dan kartu kredit.", href: "/services/pembuatan-toko-online" },
+    ],
     projects: ["dds-web", "dprd-portal", "smp-web", "amber-ecom", "lagizha"],
     faqs: [
-      { q: "Berapa biaya pembuatan website di Medan?", a: `Mulai dari ${HARGA_MULAI_LABEL} untuk website company profile sederhana. Toko online dan portal instansi lebih tinggi karena fiturnya lebih banyak. Kirim kebutuhan Anda lewat WhatsApp, kami balas dengan rincian biaya dan jadwal.` },
+      { q: "Berapa biaya jasa pembuatan website di Medan?", a: `Mulai dari ${HARGA_MULAI_LABEL} untuk website company profile sederhana. Kami tidak memakai paket harga tetap. Harga dihitung dari fitur, jumlah menu, alur kerja, dan teknologi yang dipakai, lalu ditulis di proposal setelah konsultasi gratis.` },
       { q: "Berapa lama website selesai dibuat?", a: "Website company profile umumnya selesai dalam 2–4 minggu setelah materi lengkap. Toko online dan website custom biasanya 4–8 minggu." },
-      { q: "Apakah bisa bertemu langsung di Medan?", a: "Bisa. Untuk klien di Medan dan sekitarnya, tim kami datang ke kantor Anda untuk rapat, presentasi desain, dan pelatihan. Buat janji lewat WhatsApp agar tim yang tepat bisa menemui Anda." },
-      { q: "Apakah website saya pasti muncul di halaman 1 Google?", a: "Tidak ada pihak yang bisa menjamin posisi di Google. Yang kami pastikan adalah fondasi teknis SEO yang benar dan konten yang disusun untuk kata kunci bisnis Anda. Untuk persaingan ketat, kami juga menyediakan layanan optimasi SEO lanjutan." },
-      { q: "Apakah saya bisa mengubah isi website sendiri?", a: "Bisa. Kami sediakan panel admin dan pelatihan singkat agar Anda bisa memperbarui berita, produk, atau foto tanpa harus menghubungi developer." },
+      { q: "Apa saja isi website company profile?", a: "Umumnya beranda, tentang perusahaan, layanan atau produk, portofolio, dan kontak, ditambah tombol WhatsApp dan Google Maps. Halaman lain seperti sertifikat, karier, atau berita bisa ditambahkan sesuai kebutuhan." },
+      { q: "Apakah bisa bertemu langsung di Medan?", a: "Bisa. Kantor pusat kami di Jalan Medan–Binjai Km 14,5, Diski, Deli Serdang. Untuk klien di Medan dan sekitarnya, tim kami datang ke kantor Anda untuk rapat awal, presentasi desain, dan pelatihan. Buat janji lewat WhatsApp." },
+      { q: "Apa yang perlu saya siapkan untuk buat website?", a: "Logo, foto usaha atau produk, teks singkat tentang layanan, dan nama domain yang Anda inginkan. Kalau teks belum ada, kita susun bersama saat konsultasi." },
+      { q: "Bagaimana cara pembayarannya?", a: "Pembayaran mengikuti termin di perjanjian, misalnya uang muka, pembayaran per tahap, dan pelunasan saat serah terima. Pembayaran yang sah hanya ke rekening di invoice resmi PT Dania Multi Prima." },
+      { q: "Apakah website saya pasti muncul di halaman 1 Google?", a: "Tidak ada pihak yang bisa menjamin posisi di Google. Yang kami pastikan adalah fondasi teknis SEO yang benar dan konten yang disusun untuk kata kunci bisnis Anda. Untuk persaingan ketat, tersedia layanan SEO lanjutan." },
       { q: "Website lama saya lambat, apakah bisa diperbaiki?", a: "Bisa. Kami audit dulu penyebabnya, lalu sarankan apakah cukup dioptimasi atau lebih hemat dibangun ulang." },
     ],
   },

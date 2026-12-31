@@ -15,6 +15,8 @@ export function localMeta(page) {
 
 export default function LocalLanding({ page }) {
   const projects = page.projects.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean);
+  // Kartu contoh situs (opsional, lib/medan-pages.js): kebutuhan, yang dibangun, dan kota asli proyek
+  const contoh = (page.contohSitus || []).map((c) => ({ c, p: PROJECTS.find((x) => x.id === c.id) })).filter((x) => x.p);
   const others = MEDAN_PAGES.filter((p) => p.slug !== page.slug);
   const url = `${SITE.url}/${page.slug}`;
   const crumbName = page.h1;
@@ -51,7 +53,7 @@ export default function LocalLanding({ page }) {
       <Section dots>
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <h2 className="t-h2">Kenapa {page.short.toLowerCase()} perlu digarap serius</h2>
+            <h2 className="t-h2">{page.introJudul || `Kenapa ${page.short.toLowerCase()} perlu digarap serius`}</h2>
             <div className="mt-6 space-y-5 text-[17px] leading-relaxed text-ink-600">
               {page.intro.map((p) => (
                 <p key={p.slice(0, 30)}>{p}</p>
@@ -80,6 +82,21 @@ export default function LocalLanding({ page }) {
           </Reveal>
         </div>
       </Section>
+
+      {page.isi?.length > 0 && (
+        <Section>
+          <Reveal className="prose-px max-w-3xl text-[17px] leading-relaxed text-ink-600">
+            {page.isi.map((b) => (
+              <div key={b.judul}>
+                <h2>{b.judul}</h2>
+                {b.paragraf.map((t, i) => (
+                  <p key={i}>{t}</p>
+                ))}
+              </div>
+            ))}
+          </Reveal>
+        </Section>
+      )}
 
       <Section tone="white">
         <SectionHead kicker="Yang bisa kami buatkan" title={`Jenis ${page.short.toLowerCase()} yang kami kerjakan`} />
@@ -132,7 +149,35 @@ export default function LocalLanding({ page }) {
         </div>
       </Section>
 
-      {projects.length > 0 && (
+      {contoh.length > 0 ? (
+        <Section tone="white">
+          <SectionHead kicker="Contoh situs klien" title="Lima situs yang sudah kami bangun" />
+          <RevealGroup className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
+            {contoh.map(({ c, p }) => (
+              <RevealItem key={c.id} className="px-box flex h-full flex-col p-5 md:p-6">
+                <span className="font-pixel text-[11px] uppercase tracking-wider text-brand-700">{c.kota || "Kota klien belum dicantumkan"}</span>
+                <h3 className="t-h3 mt-2 max-md:!text-[18px]">{p.title}</h3>
+                <p className="mt-1 text-[14px] font-semibold text-ink-500">{p.client}</p>
+                <dl className="mt-4 flex-1 space-y-3 text-[15px] leading-relaxed text-ink-600">
+                  <div>
+                    <dt className="font-bold text-ink">Kebutuhan</dt>
+                    <dd>{c.kebutuhan}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-bold text-ink">Yang kami bangun</dt>
+                    <dd>{c.dibangun}</dd>
+                  </div>
+                </dl>
+                {c.href && (
+                  <Link href={c.href} className="mt-4 text-[14px] font-bold text-brand-700 hover:underline">
+                    {c.href.startsWith("/portfolio") ? "Baca studi kasusnya →" : "Lihat layanannya →"}
+                  </Link>
+                )}
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </Section>
+      ) : projects.length > 0 && (
         <Section tone="white">
           <SectionHead kicker="Contoh proyek" title="Yang sudah kami kerjakan" />
           <div className="mt-12">
