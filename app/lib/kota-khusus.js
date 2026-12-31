@@ -26,6 +26,10 @@ const luar = { target: "_blank", rel: "noopener noreferrer" };
 const BPS_PDRB_SBY =
   "https://surabayakota.bps.go.id/id/publication/2025/04/11/7eb9cffe0913e5236b774e31/produk-domestik-regional-bruto-kota-surabaya-menurut-lapangan-usaha-2020-2024.html";
 const SIER = "https://sier.id/";
+const BPS_PDRB_BATAM =
+  "https://batamkota.bps.go.id/id/publication/2025/04/11/75dca836a8a3f51c5e97396d/produk-domestik-regional-bruto-kota-batam-menurut-lapangan-usaha-2020-2024.html";
+const BP_BATAM_UMUM = "https://bpbatam.go.id/tentang-batam/gambaran-umum/";
+const BP_BATAM = "https://bpbatam.go.id/";
 
 export const KOTA_KHUSUS = {
   // Kota Surabaya. Angka sektor dari BPS Kota Surabaya, PDRB menurut lapangan usaha 2020–2024 (rilis 11 April 2025),
@@ -139,6 +143,124 @@ export const KOTA_KHUSUS = {
       },
     ],
     updated: "2026-12-30",
+  },
+
+  // Kota Batam. Angka sektor dari BPS Kota Batam, PDRB menurut lapangan usaha 2020–2024 (rilis 11 April 2025),
+  // hlm. 82–84: peranan 2024 industri pengolahan 56,83%, konstruksi 20,41%, perdagangan 6,33%.
+  // KPBPB dari halaman Gambaran Umum BP Batam; 31 kawasan industri dan 1.300+ perusahaan dari beranda BP Batam (31 Des 2026).
+  "21.71": {
+    metaTitle: "Jasa Pembuatan Website Batam: Harga & Proses",
+    h1: "Jasa pembuatan website di Batam",
+    metaDescription: `Jasa pembuatan website di Batam untuk pabrik, kontraktor, dan toko, mulai ${HARGA_MULAI_LABEL}. Konsultasi gratis, harga pasti tertulis di proposal.`,
+    lead: `Company profile, toko online, dan sistem web untuk usaha di Batam, mulai dari ${HARGA_MULAI_LABEL}. Konsultasi gratis, progres bisa dipantau lewat demo online, dan harga pasti tertulis di proposal sebelum pekerjaan dimulai.`,
+    isi: [
+      {
+        judul: "Siapa yang kami layani dan bagaimana kerjanya",
+        paragraf: [
+          "PT Dania Multi Prima (DMP) membuat website untuk perusahaan, pelaku usaha, sekolah, dan instansi di Batam. Bentuknya bisa company profile, toko online, katalog produk, atau sistem web untuk urusan internal. Kantor pusat kami ada di Diski, Sunggal, Deli Serdang, Sumatera Utara. Kami tidak punya kantor cabang di Batam. Karena itu, pekerjaan untuk klien di Batam berjalan jarak jauh: rapat online, demo progres rutin, dan dokumen kerja bersama.",
+          `Harga website company profile sederhana mulai dari ${HARGA_MULAI_LABEL}. Kami tidak memakai paket harga tetap. Biaya dihitung dari fitur, jumlah menu dan halaman, alur kerja yang perlu dibuat, dan teknologi yang dipakai. Angka pastinya tertulis di proposal setelah konsultasi gratis, sebelum pekerjaan dimulai.`,
+        ],
+      },
+      {
+        judul: "Website untuk tiga sektor terbesar di Batam",
+        paragraf: [
+          <>
+            Ekonomi Batam bertumpu pada industri. Menurut publikasi BPS Kota Batam,{" "}
+            <a href={BPS_PDRB_BATAM} {...luar}>
+              PDRB Kota Batam Menurut Lapangan Usaha 2020–2024
+            </a>
+            , industri pengolahan menyumbang 56,83 persen PDRB Batam pada 2024. Berikutnya konstruksi (20,41 persen) serta perdagangan besar dan
+            eceran (6,33 persen). PDRB (produk domestik regional bruto) adalah nilai tambah seluruh kegiatan ekonomi di suatu daerah. Angka 2024
+            itu masih berstatus angka sangat sementara.
+          </>,
+          <>
+            <strong>Industri pengolahan.</strong> Batam ditetapkan sebagai Kawasan Perdagangan Bebas dan Pelabuhan Bebas (KPBPB), seperti dijelaskan
+            di{" "}
+            <a href={BP_BATAM_UMUM} {...luar}>
+              halaman gambaran umum BP Batam
+            </a>
+            .{" "}
+            <a href={BP_BATAM} {...luar}>
+              Situs BP Batam
+            </a>{" "}
+            juga mencatat 31 kawasan industri dan business park, serta lebih dari 1.300 perusahaan berskala global. Bagi pabrik dan pemasoknya,
+            website biasanya berisi profil perusahaan, kemampuan produksi, daftar produk atau jasa, sertifikat mutu, halaman karier, dan kontak
+            bagian penjualan. Bila calon pembeli atau kantor induk Anda berada di luar negeri, siapkan juga versi bahasa Inggris.
+          </>,
+          <>
+            <strong>Konstruksi.</strong> Kontraktor, pengembang properti, dan pemasok bahan bangunan butuh portofolio proyek dengan foto dan
+            keterangan singkat, daftar layanan, sertifikat usaha, dan kontak yang jelas. Untuk pengembang perumahan, satu halaman per proyek berisi
+            tipe unit, denah, lokasi di peta, dan formulir minat memudahkan calon pembeli membandingkan pilihan.
+          </>,
+          <>
+            <strong>Perdagangan.</strong> Distributor, toko, dan pemasok kebutuhan pabrik butuh katalog produk yang mudah dicari, daftar harga untuk
+            mitra, dan formulir permintaan penawaran. Untuk menjual langsung ke konsumen, toko online dengan keranjang, ongkos kirim, dan pembayaran
+            online lebih cocok. Rinciannya ada di halaman <Link href="/services/pembuatan-toko-online">jasa pembuatan toko online</Link>.
+          </>,
+        ],
+      },
+      {
+        judul: "Contoh pekerjaan dan lokasinya",
+        paragraf: [
+          "Tiga contoh di bagian bawah halaman ini bukan proyek di Batam. Kami menampilkannya karena jenis pekerjaannya sama dengan yang biasa dibutuhkan perusahaan di Batam.",
+          "Portal Informasi DPRD Deli Serdang, Sumatera Utara, berisi profil dewan, jadwal rapat, risalah, dan berita kegiatan. Website korporat PT Dat Daramenta Sejahtera, perusahaan kelapa sawit, adalah company profile yang dibangun dengan Next.js dan dasar SEO. Toko online Amberjaini menjual busana anak ke pasar luar negeri dengan pembayaran PayPal dan kartu kredit.",
+        ],
+      },
+      {
+        judul: "Cara kerja jarak jauh dengan klien di Batam",
+        paragraf: [
+          `Konsultasi pertama berjalan lewat WhatsApp atau rapat video. Kami menanyakan tujuan website, siapa calon pembacanya, bahasa yang dibutuhkan, dan materi yang sudah ada. Pada jam kerja (${SITE.hours}), pesan WhatsApp kami balas ${SITE.replyTime}.`,
+          "Setelah proposal disetujui, pekerjaan dibagi per tahap. Di setiap tahap kami menunjukkan progres lewat demo online. Masukan Anda dicatat dan dikerjakan sebelum pekerjaan masuk ke tahap berikutnya. Bila keputusan perlu persetujuan kantor induk, demo bisa dijadwalkan agar pihak tersebut ikut melihat.",
+          "Pembuatan website hampir selalu bisa selesai tanpa tatap muka. Bila proyek membutuhkan implementasi atau pelatihan di lokasi, misalnya sistem yang dipakai banyak staf, tim kami datang ke Batam. Kebutuhan kunjungan dibahas saat konsultasi, supaya sudah jelas sebelum pekerjaan dimulai.",
+          <>
+            Setelah website selesai, Anda mendapat panel admin untuk mengubah konten sendiri. Domain dan hosting bisa kami siapkan, atau website
+            dipasang di domain dan hosting yang sudah Anda miliki. Perawatan rutin sesudahnya tersedia lewat layanan{" "}
+            <Link href="/services/maintenance-website-aplikasi">maintenance website dan aplikasi</Link>.
+          </>,
+        ],
+      },
+      {
+        judul: "Layanan lain untuk perusahaan di Batam",
+        paragraf: [
+          <>
+            <Link href="/services/pembuatan-aplikasi">Jasa pembuatan aplikasi</Link>: aplikasi Android, iOS, dan web untuk urusan internal,
+            misalnya stok gudang, pesanan, atau laporan produksi.
+          </>,
+          <>
+            <Link href="/services/chatbot-whatsapp-ai">Chatbot WhatsApp AI</Link>: asisten di nomor WhatsApp bisnis Anda yang menjawab
+            pertanyaan berulang seperti harga, stok, dan jam buka, lalu menyerahkan percakapan ke petugas saat perlu.
+          </>,
+          <>
+            <Link href="/services/jasa-seo">Jasa SEO</Link>: perbaikan teknis, kecepatan, dan isi website supaya lebih mudah ditemukan orang
+            yang mencari produk atau jasa Anda di Google.
+          </>,
+        ],
+      },
+    ],
+    contoh: ["dprd-portal", "dds-web", "amber-ecom"],
+    faqs: [
+      {
+        q: "Berapa biaya jasa pembuatan website di Batam?",
+        a: `Mulai dari ${HARGA_MULAI_LABEL} untuk website company profile sederhana. Kami tidak memakai paket harga tetap. Biaya dihitung dari fitur, jumlah menu, alur kerja, dan teknologi yang dipakai, lalu ditulis di proposal setelah konsultasi gratis.`,
+      },
+      {
+        q: "Berapa lama pembuatan website?",
+        a: "Website company profile umumnya 2–4 minggu sejak materi (teks dan foto) lengkap. Toko online umumnya 4–8 minggu. Aplikasi atau sistem yang lebih besar 2–6 bulan, tergantung jumlah fitur dan integrasinya.",
+      },
+      {
+        q: "Apakah DMP punya kantor di Batam?",
+        a: "Tidak. Kantor pusat kami ada di Diski, Sunggal, Deli Serdang, Sumatera Utara, dan kami tidak punya kantor cabang di Batam. Klien di Batam kami layani lewat rapat online dan demo progres rutin. Bila dibutuhkan implementasi atau pelatihan di lokasi, tim kami datang ke Batam.",
+      },
+      {
+        q: "Bagaimana cara pembayarannya?",
+        a: "Pembayaran mengikuti termin yang disepakati dalam perjanjian, misalnya uang muka sebelum pekerjaan dimulai, pembayaran per tahap, dan pelunasan saat serah terima. Pembayaran yang sah hanya ke rekening yang tercantum di invoice resmi PT Dania Multi Prima.",
+      },
+      {
+        q: "Bagaimana perawatan website setelah selesai?",
+        a: "Setelah serah terima, ada garansi perbaikan bug pada pekerjaan kami. Lama dan cakupannya tertulis di proposal. Setelah masa garansi, Anda bisa memakai layanan maintenance bulanan untuk pembaruan keamanan, backup, perbaikan bug, dan penambahan fitur kecil.",
+      },
+    ],
+    updated: "2026-12-31",
   },
 };
 
