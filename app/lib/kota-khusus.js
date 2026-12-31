@@ -24,16 +24,16 @@ const luar = { target: "_blank", rel: "noopener noreferrer" };
 
 // Sumber resmi yang dibuka saat menulis (30 Des 2026).
 const BPS_PDRB_SBY =
-  "https://surabayakota.bps.go.id/id/publication/2025/04/11/7eb9cffe0913e5236b774e31/produk-domestik-regional-bruto-kota-surabaya-menurut-lapangan-usaha-2020-2024.html";
+  "https://surabayakota.bps.go.id/id/publication/2026/04/06/7e6dcbd2d5d3fa18a3eca973/produk-domestik-regional-bruto-kota-surabaya-menurut-lapangan-usaha-2021-2025.html";
 const SIER = "https://sier.id/";
-const BPS_PDRB_BATAM =
-  "https://batamkota.bps.go.id/id/publication/2025/04/11/75dca836a8a3f51c5e97396d/produk-domestik-regional-bruto-kota-batam-menurut-lapangan-usaha-2020-2024.html";
+const CALK_BATAM_2025 =
+  "https://ipkd.batam.go.id/web/wp-content/uploads/2026/06/Bab-II-CaLK-Ekonomi-Makro-Kebijakan-Keuangan-Dan-Pencapaian-Target-APBD-Kota-Batam-Audited.pdf";
 const BP_BATAM_UMUM = "https://bpbatam.go.id/tentang-batam/gambaran-umum/";
 const BP_BATAM = "https://bpbatam.go.id/";
 
 export const KOTA_KHUSUS = {
-  // Kota Surabaya. Angka sektor dari BPS Kota Surabaya, PDRB menurut lapangan usaha 2020–2024 (rilis 11 April 2025),
-  // hlm. 46–48: peranan 2024 perdagangan 27,75%, industri pengolahan 19,07%, akomodasi & makan minum 16,34%.
+  // Kota Surabaya. Angka sektor dari BPS Kota Surabaya, PDRB menurut lapangan usaha 2021–2025 (rilis 6 April 2026),
+  // hlm. 46–48: peranan 2025 perdagangan 26,97%, industri pengolahan 19,59%, akomodasi & makan minum 16,71%.
   "35.78": {
     metaTitle: "Jasa Pembuatan Website Surabaya: Harga & Proses",
     h1: "Jasa pembuatan website di Surabaya",
@@ -53,11 +53,11 @@ export const KOTA_KHUSUS = {
           <>
             Ekonomi Surabaya paling banyak digerakkan oleh perdagangan, industri, serta hotel dan kuliner. Menurut publikasi BPS Kota Surabaya,{" "}
             <a href={BPS_PDRB_SBY} {...luar}>
-              PDRB Kota Surabaya Menurut Lapangan Usaha 2020–2024
+              PDRB Kota Surabaya Menurut Lapangan Usaha 2021–2025
             </a>
-            , peranan terbesar pada 2024 dipegang perdagangan besar dan eceran (27,75 persen), lalu industri pengolahan (19,07 persen), serta
-            penyediaan akomodasi dan makan minum (16,34 persen). PDRB (produk domestik regional bruto) adalah nilai tambah seluruh kegiatan
-            ekonomi di suatu daerah. Angka 2024 itu masih berstatus angka sangat sementara.
+            , peranan terbesar pada 2025 dipegang perdagangan besar dan eceran (26,97 persen), lalu industri pengolahan (19,59 persen), serta
+            penyediaan akomodasi dan makan minum (16,71 persen). PDRB (produk domestik regional bruto) adalah nilai tambah seluruh kegiatan
+            ekonomi di suatu daerah. Angka 2025 itu masih berstatus angka sangat sementara.
           </>,
           <>
             <strong>Perdagangan.</strong> Distributor, grosir, dan toko butuh katalog produk yang mudah dicari, daftar harga untuk mitra atau
@@ -142,11 +142,11 @@ export const KOTA_KHUSUS = {
         a: "Setelah serah terima, ada garansi perbaikan bug pada pekerjaan kami. Lama dan cakupannya tertulis di proposal. Setelah masa garansi, Anda bisa memakai layanan maintenance bulanan untuk pembaruan keamanan, backup, perbaikan bug, dan penambahan fitur kecil.",
       },
     ],
-    updated: "2026-12-30",
+    updated: "2026-12-31",
   },
 
-  // Kota Batam. Angka sektor dari BPS Kota Batam, PDRB menurut lapangan usaha 2020–2024 (rilis 11 April 2025),
-  // hlm. 82–84: peranan 2024 industri pengolahan 56,83%, konstruksi 20,41%, perdagangan 6,33%.
+  // Kota Batam. Angka sektor dari data BPS di CaLK Pemerintah Kota Batam Tahun 2025 (Bab II, Tabel 2.2):
+  // peranan 2025 industri pengolahan 57,01%, konstruksi 20,23%, perdagangan 6,58% (angka sangat sementara).
   // KPBPB dari halaman Gambaran Umum BP Batam; 31 kawasan industri dan 1.300+ perusahaan dari beranda BP Batam (31 Des 2026).
   "21.71": {
     metaTitle: "Jasa Pembuatan Website Batam: Harga & Proses",
@@ -165,12 +165,12 @@ export const KOTA_KHUSUS = {
         judul: "Website untuk tiga sektor terbesar di Batam",
         paragraf: [
           <>
-            Ekonomi Batam bertumpu pada industri. Menurut publikasi BPS Kota Batam,{" "}
-            <a href={BPS_PDRB_BATAM} {...luar}>
-              PDRB Kota Batam Menurut Lapangan Usaha 2020–2024
+            Ekonomi Batam bertumpu pada industri. Menurut data BPS yang dimuat dalam{" "}
+            <a href={CALK_BATAM_2025} {...luar}>
+              Catatan atas Laporan Keuangan Pemerintah Kota Batam Tahun 2025
             </a>
-            , industri pengolahan menyumbang 56,83 persen PDRB Batam pada 2024. Berikutnya konstruksi (20,41 persen) serta perdagangan besar dan
-            eceran (6,33 persen). PDRB (produk domestik regional bruto) adalah nilai tambah seluruh kegiatan ekonomi di suatu daerah. Angka 2024
+            , industri pengolahan menyumbang 57,01 persen PDRB Batam pada 2025. Berikutnya konstruksi (20,23 persen) serta perdagangan besar dan
+            eceran (6,58 persen). PDRB (produk domestik regional bruto) adalah nilai tambah seluruh kegiatan ekonomi di suatu daerah. Angka 2025
             itu masih berstatus angka sangat sementara.
           </>,
           <>
@@ -234,6 +234,10 @@ export const KOTA_KHUSUS = {
             <Link href="/services/jasa-seo">Jasa SEO</Link>: perbaikan teknis, kecepatan, dan isi website supaya lebih mudah ditemukan orang
             yang mencari produk atau jasa Anda di Google.
           </>,
+          <>
+            <Link href="/services/konsultan-it">Konsultan IT dan digital</Link>: membantu memetakan kebutuhan, memilih teknologi, dan menghitung
+            anggaran sebelum sistem dibangun.
+          </>,
         ],
       },
     ],
@@ -246,6 +250,10 @@ export const KOTA_KHUSUS = {
       {
         q: "Berapa lama pembuatan website?",
         a: "Website company profile umumnya 2–4 minggu sejak materi (teks dan foto) lengkap. Toko online umumnya 4–8 minggu. Aplikasi atau sistem yang lebih besar 2–6 bulan, tergantung jumlah fitur dan integrasinya.",
+      },
+      {
+        q: "Apakah website bisa dibuat dalam bahasa Indonesia dan Inggris?",
+        a: "Bisa. Fitur multi-bahasa dan siapa yang menyiapkan terjemahannya ikut memengaruhi biaya dan lama pengerjaan. Keduanya dibahas saat konsultasi, lalu ditulis di proposal.",
       },
       {
         q: "Apakah DMP punya kantor di Batam?",
