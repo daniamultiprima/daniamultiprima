@@ -16,7 +16,7 @@ import { HARGA_MULAI_LABEL, SITE } from "./site";
 //   introJudul  opsional, judul bagian pembuka (bawaan: "Kenapa … perlu digarap serius").
 //   isi       opsional, bagian berjudul: [{ judul, paragraf: [teks atau JSX] }], tampil sesudah bagian pembuka.
 //   contohSitus  opsional, [{ id, kota, kebutuhan, dibangun, href? }]: kartu contoh proyek pengganti grid proyek.
-//             kota null = kota klien tidak tercatat di repo, ditulis apa adanya.
+//             kota null = kota klien tidak tercatat di repo, baris kota tidak ditampilkan.
 
 export const MEDAN_KECAMATAN = [
   "Medan Amplas", "Medan Area", "Medan Barat", "Medan Baru", "Medan Belawan", "Medan Deli", "Medan Denai",

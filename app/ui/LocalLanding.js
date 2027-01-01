@@ -155,8 +155,8 @@ export default function LocalLanding({ page }) {
           <RevealGroup className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
             {contoh.map(({ c, p }) => (
               <RevealItem key={c.id} className="px-box flex h-full flex-col p-5 md:p-6">
-                <span className="font-pixel text-[11px] uppercase tracking-wider text-brand-700">{c.kota || "Kota klien belum dicantumkan"}</span>
-                <h3 className="t-h3 mt-2 max-md:!text-[18px]">{p.title}</h3>
+                {c.kota && <span className="mb-2 font-pixel text-[11px] uppercase tracking-wider text-brand-700">{c.kota}</span>}
+                <h3 className="t-h3 max-md:!text-[18px]">{p.title}</h3>
                 <p className="mt-1 text-[14px] font-semibold text-ink-500">{p.client}</p>
                 <dl className="mt-4 flex-1 space-y-3 text-[15px] leading-relaxed text-ink-600">
                   <div>
